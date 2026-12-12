@@ -464,3 +464,8 @@ html, body { background: var(--bg); }
 @media (max-width: 600px) { .blog .why-shots { grid-template-columns: 1fr; } }
 /* Hierarchy: Old/New experience labels a step below the part headings */
 .blog .tag em { font-size: 18px; }
+
+/* Numbered markers on the sketches: plain paper fill instead of aqua */
+.oi .mk circle { fill: #fffdf8; }
+.oi .mk-n { background: #fffdf8; }
+.oi .mk-bg { fill: #fffdf8; }
