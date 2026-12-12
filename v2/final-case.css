@@ -478,3 +478,15 @@ html, body { background: var(--bg); }
 .craft-page .craft-shots .craft-art video { cursor: auto; }
 .craft-page .craft-shots .craft-art img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 760px) { .craft-page .craft-shots { left: 0; transform: none; width: 100%; gap: 12px; } .craft-page .craft-shots .craft-art { border-radius: 8px; } .craft-page .craft-list { gap: 80px; } }
+
+/* Case studies: pictures and videos break out of the text column on wide screens, like the Visual craft gallery */
+@media (min-width: 1181px) {
+  .blog .shot-ui, .blog .shot, .blog .quotes {
+    position: relative; left: 50%; transform: translateX(-50%);
+    width: max(100%, min(1000px, calc(100vw - 480px)));
+  }
+  .blog .shot-ui, .blog .shot img, .blog .shot video { border-radius: 12px; }
+  .blog .shot-ui + .shot-ui { margin-top: 20px; }
+  .blog .phase .shot-ui, .blog .shot { margin-top: 32px; }
+}
+.blog .shot img, .blog .shot video { display: block; width: 100%; height: auto; }
