@@ -723,3 +723,6 @@ html[data-theme="dark"] body .timeline li .when.is-now { color: var(--accent); }
 .hero h1,
 .pop,
 .foot-quote { font-family: "Libre Baskerville", Georgia, serif; }
+
+/* Headings in upright Libre Baskerville (regular, not italic) */
+body :is(.sec-head h2, .foot-quote) { font-style: normal; letter-spacing: -0.01em; }

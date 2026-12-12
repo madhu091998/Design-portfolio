@@ -579,3 +579,6 @@ html[data-theme="dark"] body .try-card .try-btn span { color: #ececec; }
 .blog .case-t,
 .blog .signoff,
 .blog .closer p { font-family: "Libre Baskerville", Georgia, serif; }
+
+/* Headings in upright Libre Baskerville (regular, not italic) */
+body.blog :is(.hero h1, .cs-h2, .cs-h3, .part-h, .case-t, .ps-name, .mp-t, .sw-h em, .tag em, .craft-page h1, .closer p, .foot-quote) { font-style: normal; letter-spacing: -0.01em; }
