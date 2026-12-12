@@ -491,7 +491,7 @@
       }
       lb.hidden = false; document.documentElement.classList.add("lb-open"); lb.querySelector(".lb-close").focus();
     }
-    document.querySelectorAll(".shot-ui, .old-flow").forEach(function (fig) {
+    document.querySelectorAll(".shot-ui, .old-flow, .quotes .q-card").forEach(function (fig) {
       var b = document.createElement("button"); b.type = "button"; b.className = "xp"; b.setAttribute("aria-label", "Expand"); b.innerHTML = EXP;
       b.addEventListener("click", function (e) { e.stopPropagation(); open(fig, b); });
       fig.appendChild(b);

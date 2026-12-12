@@ -454,3 +454,13 @@ html, body { background: var(--bg); }
 .blog .ct-compare td { color: #5c5c5c; }
 .blog .ct-compare td.good { color: #151515; }
 .blog .ct-compare td.good::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 0; border-radius: 50%; background: #2f9e6a; }
+
+/* Balance: the feedback screenshots sit two to a row (click to enlarge), so they support the story instead of taking over the top of the page */
+.blog .why-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.blog .why-shots > .q-card:first-child, .blog .why-shots > figcaption { grid-column: 1 / -1; }
+.blog .why-shots .q-pair { display: contents; }
+.blog .quotes .q-card { position: relative; cursor: zoom-in; }
+.blog .quotes .q-card:hover .xp { opacity: 1; }
+@media (max-width: 600px) { .blog .why-shots { grid-template-columns: 1fr; } }
+/* Hierarchy: Old/New experience labels a step below the part headings */
+.blog .tag em { font-size: 18px; }
