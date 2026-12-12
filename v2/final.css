@@ -673,3 +673,42 @@ body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .bri
 /* Cat click: a transition to a pressed state and back (interruptible), instead of a keyframe that restarts on every click */
 body .cs-cat.cs-bump .cs-ink { animation: none; }
 body .cs-cat.cs-press .cs-ink { transform: translateY(-3px) scale(1.07); transition-duration: .12s; }
+
+/* ===== Dark theme (toggle in the top bar; html[data-theme="dark"]) ===== */
+.top-actions { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #151515; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.theme-btn:hover { background: #f7f7f7; }
+.theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .i-sun { display: none; }
+html[data-theme="dark"] .theme-btn .i-sun { display: block; }
+html[data-theme="dark"] .theme-btn .i-moon { display: none; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0f0f; --ink: #ececec; --text: #b5b5b5; --muted: #8a8a8a; --body: #b5b5b5;
+  --line: rgba(255, 255, 255, .1); --link: rgba(236, 236, 236, .3); --accent: #8aa0ff;
+  --card: #1a1a1a; --seafoam: #1a1a1a; --d-ink: #ececec; --d-grey: #8a8a8a;
+}
+html[data-theme="dark"], html[data-theme="dark"] body { background: #0f0f0f; color: #b5b5b5; }
+html[data-theme="dark"] ::selection { background: rgba(138, 160, 255, .35); color: #fff; }
+html[data-theme="dark"] body .theme-btn, html[data-theme="dark"] body .resume-btn { background: #1a1a1a; color: #ececec; border-color: rgba(255, 255, 255, .12); box-shadow: none; }
+html[data-theme="dark"] body .theme-btn:hover, html[data-theme="dark"] body .resume-btn:hover { background: #242424; }
+html[data-theme="dark"] body .sidenav a { color: #7a7a7a; }
+html[data-theme="dark"] body .sidenav a.on, html[data-theme="dark"] body .sidenav a:hover { color: #ececec; }
+html[data-theme="dark"] body :is(.foot-quote, .foot-h) { color: #ececec; }
+html[data-theme="dark"] body :is(.foot-quote em, .foot-made, .foot-col a, .foot-base span) { color: #8a8a8a; }
+html[data-theme="dark"] body .foot-col a:hover { color: #ececec; }
+html[data-theme="dark"] body :is(.intro .who b, .sec-head h2, .tile .cap b, .work-hero .cap b, .grid.work-more .cap b, .timeline b, .timeline .what b) { color: #ececec; }
+html[data-theme="dark"] body :is(.intro .bio p, .intro .bio a, .sec-head p, .tile .brief, .work-hero .tile .brief, .grid.work-more .tile .brief, .about-text p, .about-text a) { color: #b5b5b5; }
+html[data-theme="dark"] body :is(.intro .bio a, .about-text a) { text-decoration-color: rgba(181, 181, 181, .4); }
+html[data-theme="dark"] body :is(.intro .bio a, .about-text a):hover { color: #ececec; text-decoration-color: #ececec; }
+html[data-theme="dark"] body :is(.intro .who span, .intro .links a, .intro .links a + a::before, .tile .cap span, .work-hero .cap span, .grid.work-more .cap span, .sec-head h2 span, .timeline .when, .timeline .what) { color: #8a8a8a; }
+html[data-theme="dark"] body .intro .links a:hover { color: #ececec; }
+html[data-theme="dark"] body .timeline .when.is-now { color: var(--accent); }
+html[data-theme="dark"] body .sec-head h2 span::after { color: #4a4a4a; }
+html[data-theme="dark"] body .tile:hover .cap b { text-decoration-color: #ececec; }
+html[data-theme="dark"] body .cs-cat { color: #9a9a9a; }
+html[data-theme="dark"] body .foot-cats .fc-ground { stroke: #3a3a3a; }
+html[data-theme="dark"] body .intro .who .avatar-ink { stroke: #8a8a8a; }
+html[data-theme="dark"] body .site-foot { border-top-color: rgba(255, 255, 255, .1); }
+html[data-theme="dark"] body .snaps figcaption { color: #8a8a8a; }
+html[data-theme="dark"] body .timeline li .when.is-now { color: var(--accent); }
