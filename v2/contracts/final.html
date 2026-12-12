@@ -30,9 +30,9 @@
   <a href="#did">What I did</a>
   <a href="#pivot">Dropping DocuSign</a>
   <a href="#ai">Bringing in AI</a>
-  <a href="#template">Templates</a>
   <a href="#experience">What shipped</a>
   <a href="#ai-wrong">When AI gets it wrong</a>
+  <a href="#approaches">What I tried first</a>
   <a href="#changed">What changed</a>
   <a href="#takeaway">What I took away</a>
 </nav>
@@ -123,31 +123,18 @@
   </section>
 
   <section class="sec" id="ai" aria-labelledby="ai-h">
-    <h2 class="cs-h2 reveal" id="ai-h">Describe it instead of mapping it</h2>
+    <h2 class="cs-h2 reveal" id="ai-h">Bringing AI into the workflow</h2>
     <div class="prose reveal">
-      <p>The hardest part was getting the right numbers into each contract. My first design let admins pick where every value came from: an object, a field, some filters. That worked for a name or an email. It fell apart for something like a quarterly sales target, which needed several filters and a calculation.</p>
+      <p>Around this time, engineering was developing Eva, Everstage's AI assistant, which could turn simple instructions into queries to fetch data.</p>
     </div>
-    <figure class="shot-ui reveal"><img src="../../assets/contracts/data-mapping-frame.webp" width="2000" height="1000" loading="lazy" alt="The manual data mapping panel for a Variable pay placeholder: map it from a datasheet field or describe how to calculate it, then pick a source object and a datasheet."></figure>
+    <div class="qb reveal"><p class="qb-l">This opened up a new possibility:</p><p class="qb-q">What if admins could simply describe the information they needed instead of manually choosing where to get it?</p></div>
     <div class="prose reveal">
-      <p>Around the same time, engineering was building Eva, Everstage's AI assistant, which could turn plain instructions into data queries.</p>
+      <p>Eva could generate queries to fetch the right values for each salesperson. These queries could be saved and reused for future contracts.</p>
     </div>
-    <div class="qb reveal"><p class="qb-l">That opened up a simpler idea:</p><p class="qb-q">What if admins could just describe the value they needed, instead of working out where it comes from?</p></div>
+    <div class="qb reveal"><p class="qb-l">But this raised another question:</p><p class="qb-q">How could admins verify the information and handle incorrect or missing values?</p></div>
     <div class="prose reveal">
-      <p>An admin writes "This salesperson's Q2 sales target", and Eva works out the query. The query is saved with the template, so it runs again for the next batch of contracts.</p>
+      <p>A key part of the design was making AI useful while keeping admins in control.</p>
     </div>
-    <div class="qb reveal"><p class="qb-l">But it raised a harder question:</p><p class="qb-q">How do admins check what Eva fetched, and fix it when it's wrong?</p></div>
-    <div class="prose reveal">
-      <p>That question shaped most of the design.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="template" aria-labelledby="template-h">
-    <h2 class="cs-h2 reveal" id="template-h">One template, many contracts</h2>
-    <div class="prose reveal">
-      <p>At first I put creating a contract and sending it in one flow. Then I thought about a salesperson who joins mid-year. The admin would have to build the whole contract again for one person.</p>
-      <p>So templates became their own thing. Admins set one up once, send it whenever they need to, and see every contract that went out from it.</p>
-    </div>
-    <figure class="shot-ui reveal"><img src="../../assets/contracts/template-steps.webp" width="1200" height="760" loading="lazy" alt="The template setup screen: a draft contract with steps down the left for Basic details, Recipients, Document and placeholders, Data mapping, Email content, and Preview and send."></figure>
   </section>
 
   <section class="sec" id="experience" aria-labelledby="experience-h">
@@ -290,6 +277,29 @@
       </div>
     </div>
     <figure class="shot-ui reveal"><img src="../../assets/contracts/outdated-values.webp?v=2" width="2400" height="1347" loading="lazy" alt="Identify and refresh outdated values before sending."></figure>
+  </section>
+
+  <section class="sec" id="approaches" aria-labelledby="approaches-h">
+    <h2 class="cs-h2 reveal" id="approaches-h">What I tried first</h2>
+    <div class="prose reveal">
+      <p>Some early approaches changed as I understood the use cases better.</p>
+    </div>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">01</span>One flow or reusable templates?</h3>
+      <div class="prose">
+        <p>At first I put creating a contract and sending it in one flow. But if a salesperson joined mid-year, admins would have to build the whole contract again for one more person.</p>
+        <p class="sol">So templates became their own thing. Admins set one up once, send it whenever they need to, and see every contract that went out from it.</p>
+      </div>
+    </div>
+    <figure class="shot-ui reveal"><img src="../../assets/contracts/template-steps.webp" width="1200" height="760" loading="lazy" alt="The template setup screen: a draft contract with steps down the left for Basic details, Recipients, Document and placeholders, Data mapping, Email content, and Preview and send."></figure>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">02</span>How to fill contract details</h3>
+      <div class="prose">
+        <p>My first design let admins pick where each value came from. But values like a quarterly sales target needed several filters and calculations, which made setup complicated.</p>
+        <p class="sol">The AI being built alongside the redesign opened up a simpler approach.</p>
+      </div>
+    </div>
+    <figure class="shot-ui reveal"><img src="../../assets/contracts/data-mapping-frame.webp" width="2000" height="1000" loading="lazy" alt="The manual data mapping panel for a Variable pay placeholder: map it from a datasheet field or describe how to calculate it, then pick a source object and a datasheet."></figure>
   </section>
 
   <section class="sec" id="changed" aria-labelledby="changed-h">
