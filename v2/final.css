@@ -1,18 +1,18 @@
 /* "Final" version: the Bio layout with the danmiloch.com palette.
    White page, warm grey-brown text, dark brown ink, one orange-red accent. */
 :root {
-  --bg: #ffffff;
+  --bg: #f6f6f3;
   --ink: #3e3728;
   --text: #766e5d;
   --muted: #958c7a;
   --line: rgba(62, 55, 40, 0.12);
-  --accent: #8b2f5f;
+  --accent: #2347d6;
   --link: rgba(62, 55, 40, 0.28);
   --seafoam: #f7f8f6;
   --card: #f7f8f6;
 }
 html, body { background: var(--bg); }
-::selection { background: rgba(139, 47, 95, 0.16); }
+::selection { background: rgba(35, 71, 214, 0.16); }
 
 /* Hand-drawn "m" logo in the top bar */
 .wordmark .m-logo { display: block; }
@@ -149,9 +149,9 @@ html, body { background: var(--bg); }
 .cafe-svg .whisk { stroke-width: .8; opacity: .7; }
 .cafe-svg .eye { fill: #3e3728; }
 .cafe-svg .spot { cursor: pointer; outline: none; }
-.cafe-svg .hint { fill: rgba(139, 47, 95, .06); stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2.5 2.5; transition: fill .2s ease; }
+.cafe-svg .hint { fill: rgba(35, 71, 214, .06); stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2.5 2.5; transition: fill .2s ease; }
 .cafe-svg .hint-plus { stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; }
-.cafe-svg .spot:hover .hint, .cafe-svg .spot:focus-visible .hint { fill: rgba(139, 47, 95, .16); }
+.cafe-svg .spot:hover .hint, .cafe-svg .spot:focus-visible .hint { fill: rgba(35, 71, 214, .16); }
 .cafe-svg .spot:focus-visible .cat { outline: none; filter: drop-shadow(0 0 2px var(--accent)); }
 .cafe-svg .cat { transform-box: fill-box; transform-origin: 50% 100%; }
 .cafe-svg .cat.pop { animation: cat-pop .55s cubic-bezier(.3, 1.6, .5, 1); }
@@ -188,7 +188,7 @@ html, body { background: var(--bg); }
 .cafe-svg .spot:hover .ghost .coat, .cafe-svg .spot:focus-visible .ghost .coat { fill-opacity: .45; stroke: var(--ink); }
 .cafe-svg .spot:hover .ghost .line, .cafe-svg .spot:hover .ghost .eye { opacity: .5; }
 @media (hover: none) { .cafe-svg .ghost { opacity: .45; } }
-.cafe-svg .spot { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='%238b2f5f'%3E%3Cellipse cx='13' cy='16.5' rx='5.2' ry='4.4'/%3E%3Ccircle cx='6.6' cy='10.6' r='2.3'/%3E%3Ccircle cx='10.6' cy='6.6' r='2.3'/%3E%3Ccircle cx='15.4' cy='6.6' r='2.3'/%3E%3Ccircle cx='19.4' cy='10.6' r='2.3'/%3E%3C/g%3E%3C/svg%3E") 13 13, pointer; }
+.cafe-svg .spot { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='%232347d6'%3E%3Cellipse cx='13' cy='16.5' rx='5.2' ry='4.4'/%3E%3Ccircle cx='6.6' cy='10.6' r='2.3'/%3E%3Ccircle cx='10.6' cy='6.6' r='2.3'/%3E%3Ccircle cx='15.4' cy='6.6' r='2.3'/%3E%3Ccircle cx='19.4' cy='10.6' r='2.3'/%3E%3C/g%3E%3C/svg%3E") 13 13, pointer; }
 
 .cafe-side { gap: 10px; }
 .swatches { display: flex; flex-wrap: wrap; gap: 10px; grid-template-columns: none; margin-top: 4px; }
@@ -404,12 +404,12 @@ html.has-vc .tile:not(.soon), html.has-vc .tile:not(.soon) * { cursor: pointer; 
 
 /* Quirkier View sticker: orange, tilted, swings as it trails the cursor */
 .view-cursor .vc-pill { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; translate: 0 0; scale: 1; opacity: 1; transform-origin: 0 0; transition: none; }
-.view-cursor .vc-in { display: inline-flex; align-items: center; gap: 5px; margin: 18px 0 0 16px; padding: 7px 12px 7px 13px; border-radius: 999px; background: var(--accent); color: #fff; font: 500 13px/1 "Geist", system-ui, sans-serif; letter-spacing: .01em; box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 8px 18px -8px rgba(139, 47, 95, .55); opacity: 0; scale: .3; transform-origin: 0 0; transition: opacity .18s ease, scale .45s cubic-bezier(.34, 1.7, .5, 1); }
+.view-cursor .vc-in { display: inline-flex; align-items: center; gap: 5px; margin: 18px 0 0 16px; padding: 7px 12px 7px 13px; border-radius: 999px; background: var(--accent); color: #fff; font: 500 13px/1 "Geist", system-ui, sans-serif; letter-spacing: .01em; box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 8px 18px -8px rgba(35, 71, 214, .55); opacity: 0; scale: .3; transform-origin: 0 0; transition: opacity .18s ease, scale .45s cubic-bezier(.34, 1.7, .5, 1); }
 .view-cursor .vc-in i { font-style: normal; font-size: 12px; display: inline-block; transition: transform .3s ease; }
 .view-cursor.on .vc-in { opacity: 1; scale: 1; }
 .view-cursor.on .vc-in i { transform: translate(1px, -1px); }
 /* Calmer View sticker */
-.view-cursor .vc-in { padding: 6px 11px 6px 12px; font-size: 12.5px; box-shadow: 0 4px 12px -6px rgba(139, 47, 95, .45); scale: .9; transition: opacity .2s ease, scale .25s ease; }
+.view-cursor .vc-in { padding: 6px 11px 6px 12px; font-size: 12.5px; box-shadow: 0 4px 12px -6px rgba(35, 71, 214, .45); scale: .9; transition: opacity .2s ease, scale .25s ease; }
 .view-cursor.on .vc-in i { transform: none; }
 /* View sticker: Move Green with Signal Lime */
 .view-cursor .vc-in { background: #1f3a2b; color: #92ff5f; border: 1px solid rgba(146, 255, 95, .25); box-shadow: 0 6px 16px -8px rgba(31, 58, 43, .6); }
@@ -417,7 +417,7 @@ html.has-vc .tile:not(.soon), html.has-vc .tile:not(.soon) * { cursor: pointer; 
 /* Brand pair: orange + Aqua Blue #6EEBFF */
 ::selection { background: rgba(110, 235, 255, .55); color: var(--ink); }
 .tile:hover .cap b { text-decoration-color: #6eebff; text-decoration-thickness: 3px; text-underline-offset: 3px; }
-.view-cursor .vc-in { background: #6eebff; color: var(--accent); font-weight: 600; border: 1px solid rgba(139, 47, 95, .25); box-shadow: 0 6px 16px -8px rgba(30, 140, 170, .55); }
+.view-cursor .vc-in { background: #6eebff; color: var(--accent); font-weight: 600; border: 1px solid rgba(35, 71, 214, .25); box-shadow: 0 6px 16px -8px rgba(30, 140, 170, .55); }
 
 
 /* Cats: same visual size, and an outline that evens out every cat's line weight */
@@ -455,7 +455,7 @@ body .foot-base span, body .foot-made, body .foot-h, body .foot-col a { font-siz
 body .grid.craft .cap, body .grid.craft .cap b, body .grid.craft .cap span { font-size: 15px; line-height: 22px; letter-spacing: -0.24px; } body .grid.craft .cap b { font-weight: 550; }
 
 /* ===== Darina-style structure and colours ===== */
-:root { --d-ink: #151515; --d-grey: #878787; }
+:root { --d-ink: #17191b; --d-grey: #75797c; }
 /* one column: intro, café and work share the same width */
 body .intro { max-width: 680px; }
 /* square photo on top, name and role underneath */
@@ -529,22 +529,22 @@ body .work-hero .cap span::before, body .grid.work-more .cap span::before { cont
 body .work-hero .cap b, body .grid.work-more .cap b { color: var(--ink); font-weight: 500; }
 body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief { color: var(--text); margin-top: 6px; }
 
-/* Text colours from darinausanova.com: #151515 for text, #878787 for secondary */
-:root { --ink: #151515; --text: #151515; --muted: #878787; --link: rgba(21, 21, 21, 0.25); }
+/* Text colours from darinausanova.com: #17191b for text, #75797c for secondary */
+:root { --ink: #17191b; --text: #17191b; --muted: #75797c; --link: rgba(21, 21, 21, 0.25); }
 
 /* Same Geist files as darinausanova.com (@fontsource/geist, static 400 + 500, OFL licence) */
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/geist-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/geist-latin-500-normal.woff2") format("woff2"); }
 body.bio-home { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
-body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief { color: #878787; }
+body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief { color: #75797c; }
 
 /* Section headings in the same style as the name: 16px / 24, medium, number in grey */
-body .sec-head h2 { display: flex; align-items: baseline; gap: 0; font: 500 16px/24px "Geist", system-ui, sans-serif; font-style: normal; letter-spacing: normal; color: #151515; }
-body .sec-head h2 span { font: 400 16px/24px "Geist", system-ui, sans-serif; color: #878787; letter-spacing: normal; }
-body .sec-head h2 span::after { content: "/"; margin: 0 8px 0 6px; color: #c4c4c4; }
+body .sec-head h2 { display: flex; align-items: baseline; gap: 0; font: 500 16px/24px "Geist", system-ui, sans-serif; font-style: normal; letter-spacing: normal; color: #17191b; }
+body .sec-head h2 span { font: 400 16px/24px "Geist", system-ui, sans-serif; color: #75797c; letter-spacing: normal; }
+body .sec-head h2 span::after { content: "/"; margin: 0 8px 0 6px; color: #c9c9c2; }
 body .sec-head p { margin-top: 0; }
 /* Heading text back in the italic serif; sized so it optically matches the 16px number */
-body .sec-head h2 { font: italic 400 18px/24px "Libre Baskerville", Georgia, serif; color: #151515; }
+body .sec-head h2 { font: italic 400 18px/24px "Libre Baskerville", Georgia, serif; color: #17191b; }
 body .sec-head h2 span { font-style: normal; }
 body .intro .bio p { text-wrap: pretty; } body .intro .bio a { text-underline-offset: 3px; text-decoration-color: rgba(21,21,21,.2); }
 
@@ -553,11 +553,11 @@ body .intro .who { display: flex; align-items: center; gap: 14px; }
 body .intro .who .avatar { width: 44px; height: 44px; margin: 0; border-radius: 50%; flex: none; }
 body .intro .who .avatar img { border-radius: 50%; }
 
-/* Third grey for body copy: #151515 headings · #5c5c5c body · #878787 secondary */
-:root { --body: #5c5c5c; }
+/* Third grey for body copy: #17191b headings · #45494d body · #75797c secondary */
+:root { --body: #45494d; }
 body .intro .bio p, body .intro .bio a { color: var(--body); }
 body .intro .bio a { text-decoration-color: rgba(92, 92, 92, .45); }
-body .intro .bio a:hover { color: #151515; text-decoration-color: #151515; }
+body .intro .bio a:hover { color: #17191b; text-decoration-color: #17191b; }
 body .about-text p { color: var(--body); }
 
 /* More breathing room in multi-line paragraphs: 14px / 23px, 18px between paragraphs */
@@ -570,7 +570,7 @@ body .tile .art > * { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
 body .tile:not(.soon):not(.still):hover .art > * { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) { body .tile:hover .art > * { transform: none; } }
 body .tile .cap b { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
-body .tile:hover .cap b { text-decoration-color: #151515; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+body .tile:hover .cap b { text-decoration-color: #17191b; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* One paragraph style for the whole landing page: every running-text paragraph matches the bio */
 body .sec-head p, body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief, body .about-text p {
@@ -581,18 +581,18 @@ body .about-text a, body .sec-head p a {
   color: var(--body); text-decoration: underline; text-decoration-color: rgba(92, 92, 92, .45);
   text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s ease, text-decoration-color .2s ease;
 }
-body .about-text a:hover, body .sec-head p a:hover { color: #151515; text-decoration-color: #151515; }
+body .about-text a:hover, body .sec-head p a:hover { color: #17191b; text-decoration-color: #17191b; }
 
 /* Cat strip under the intro: outlines in grey, as tall as the 3-line bio paragraph (3 × 23px) */
 body .intro .cat-strip { margin: 40px 0 0; }
 body .cat-strip svg { display: block; width: 100%; height: auto; max-height: 69px; overflow: visible; }
-body .cs-cat { color: #878787; cursor: pointer; outline: none; transition: color .35s ease; }
+body .cs-cat { color: #75797c; cursor: pointer; outline: none; transition: color .35s ease; }
 body .cs-cat use { fill: currentColor; stroke: currentColor; stroke-linejoin: round; }
 body .cs-cat .cs-hit { fill: transparent; }
 body .cs-cat .cs-ink { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.34, 1.6, .5, 1); }
 body .cs-cat:hover .cs-ink { transform: translateY(-2px); }
 body .cs-cat.cs-bump .cs-ink { animation: cs-pop .45s cubic-bezier(.34, 1.6, .5, 1); }
-body .cs-cat:focus-visible .cs-hit { stroke: #151515; stroke-width: 1; stroke-dasharray: 2 3; rx: 4px; }
+body .cs-cat:focus-visible .cs-hit { stroke: #17191b; stroke-width: 1; stroke-dasharray: 2 3; rx: 4px; }
 @keyframes cs-pop { 0% { transform: translateY(-2px) scale(1); } 40% { transform: translateY(-3px) scale(1.07); } 100% { transform: translateY(-2px) scale(1); } }
 @media (prefers-reduced-motion: reduce) { body .cs-cat .cs-ink { transition: none; animation: none !important; transform: none !important; } }
 body .cat-strip .cs-meow { font: italic 400 13px/1 "Libre Baskerville", Georgia, serif; pointer-events: none; animation: cs-meow 1.2s ease-out forwards; transform-box: fill-box; transform-origin: 50% 100%; }
@@ -603,19 +603,19 @@ body .cat-strip .cs-meow { font: italic 400 13px/1 "Libre Baskerville", Georgia,
 /* Footer: the same five cats on a hand-drawn ground line */
 body .site-foot .foot-cats { margin-top: 48px; }
 body .foot-cats svg { display: block; width: 100%; height: auto; overflow: visible; }
-body .foot-cats .fc-ground { fill: none; stroke: #c4c4c4; stroke-width: 1.2px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+body .foot-cats .fc-ground { fill: none; stroke: #c9c9c2; stroke-width: 1.2px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 body .foot-cats .cs-meow { font: italic 400 15px/1 "Libre Baskerville", Georgia, serif; pointer-events: none; animation: cs-meow 1.2s ease-out forwards; transform-box: fill-box; transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: reduce) { body .foot-cats .cs-meow { animation: cs-meow-still 1.2s linear forwards; } }
 
 /* Footer type in the same system as the rest of the page: serif for the one line, Geist 14px for everything else, no caps or orange */
-body .site-foot .foot-quote { font: 400 24px/30px "Libre Baskerville", Georgia, serif; letter-spacing: normal; color: #151515; max-width: 420px; }
-body .site-foot .foot-quote em { font-style: italic; color: #878787; }
-body .site-foot .foot-made { margin-top: 14px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #878787; }
+body .site-foot .foot-quote { font: 400 24px/30px "Libre Baskerville", Georgia, serif; letter-spacing: normal; color: #17191b; max-width: 420px; }
+body .site-foot .foot-quote em { font-style: italic; color: #75797c; }
+body .site-foot .foot-made { margin-top: 14px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #75797c; }
 body .site-foot .foot-col { gap: 6px; text-transform: none; letter-spacing: normal; }
-body .site-foot .foot-h { margin: 0 0 4px; font: 500 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #151515; }
-body .site-foot .foot-col a { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #878787; }
-body .site-foot .foot-col a:hover, body .site-foot .foot-col a:focus-visible { color: #151515; }
-body .site-foot .foot-base span { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; color: #878787; }
+body .site-foot .foot-h { margin: 0 0 4px; font: 500 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #17191b; }
+body .site-foot .foot-col a { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #75797c; }
+body .site-foot .foot-col a:hover, body .site-foot .foot-col a:focus-visible { color: #17191b; }
+body .site-foot .foot-base span { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; color: #75797c; }
 
 /* A little more air between the name block and the bio */
 body .intro .bio { margin-top: 28px; }
@@ -631,7 +631,7 @@ body .intro + #work { margin-top: 64px; }
 body .intro .who { gap: 12px; }
 body .intro .who .avatar-wrap { position: relative; flex: none; width: 64px; height: 64px; margin: -8px 0 -4px -6px; }
 body .intro .who .avatar-wrap .avatar { position: absolute; left: 10px; top: 12px; width: 44px; height: 44px; box-shadow: none; }
-body .intro .who .avatar-ink { position: absolute; inset: 0; width: 64px; height: 64px; overflow: visible; fill: none; stroke: #878787; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+body .intro .who .avatar-ink { position: absolute; inset: 0; width: 64px; height: 64px; overflow: visible; fill: none; stroke: #75797c; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 body .intro .who .avatar-ink .fine { stroke-width: .9; }
 
 /* Visual craft laid out exactly like Selected work: one column, 16:9 pictures, "Title · label" captions */
@@ -676,41 +676,41 @@ body .cs-cat.cs-press .cs-ink { transform: translateY(-3px) scale(1.07); transit
 
 /* ===== Dark theme (toggle in the top bar; html[data-theme="dark"]) ===== */
 .top-actions { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
-.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #151515; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-.theme-btn:hover { background: #f7f7f7; }
+.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #17191b; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.theme-btn:hover { background: #fbfbfa; }
 .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .theme-btn .i-sun { display: none; }
 html[data-theme="dark"] .theme-btn .i-sun { display: block; }
 html[data-theme="dark"] .theme-btn .i-moon { display: none; }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f0f0f; --ink: #ececec; --text: #b5b5b5; --muted: #8a8a8a; --body: #b5b5b5;
-  --line: rgba(255, 255, 255, .1); --link: rgba(236, 236, 236, .3); --accent: #e590bd;
-  --card: #1a1a1a; --seafoam: #1a1a1a; --d-ink: #ececec; --d-grey: #8a8a8a;
+  --bg: #101214; --ink: #f0efe9; --text: #cfcec8; --muted: #a5a9ac; --body: #cfcec8;
+  --line: rgba(255, 255, 255, .1); --link: rgba(236, 236, 236, .3); --accent: #7894ff;
+  --card: #171a1d; --seafoam: #171a1d; --d-ink: #f0efe9; --d-grey: #a5a9ac;
 }
-html[data-theme="dark"], html[data-theme="dark"] body { background: #0f0f0f; color: #b5b5b5; }
-html[data-theme="dark"] ::selection { background: rgba(229, 144, 189, .35); color: #fff; }
-html[data-theme="dark"] body .theme-btn, html[data-theme="dark"] body .resume-btn { background: #1a1a1a; color: #ececec; border-color: rgba(255, 255, 255, .12); box-shadow: none; }
-html[data-theme="dark"] body .theme-btn:hover, html[data-theme="dark"] body .resume-btn:hover { background: #242424; }
-html[data-theme="dark"] body .sidenav a { color: #7a7a7a; }
-html[data-theme="dark"] body .sidenav a.on, html[data-theme="dark"] body .sidenav a:hover { color: #ececec; }
-html[data-theme="dark"] body :is(.foot-quote, .foot-h) { color: #ececec; }
-html[data-theme="dark"] body :is(.foot-quote em, .foot-made, .foot-col a, .foot-base span) { color: #8a8a8a; }
-html[data-theme="dark"] body .foot-col a:hover { color: #ececec; }
-html[data-theme="dark"] body :is(.intro .who b, .sec-head h2, .tile .cap b, .work-hero .cap b, .grid.work-more .cap b, .timeline b, .timeline .what b) { color: #ececec; }
-html[data-theme="dark"] body :is(.intro .bio p, .intro .bio a, .sec-head p, .tile .brief, .work-hero .tile .brief, .grid.work-more .tile .brief, .about-text p, .about-text a) { color: #b5b5b5; }
+html[data-theme="dark"], html[data-theme="dark"] body { background: #101214; color: #cfcec8; }
+html[data-theme="dark"] ::selection { background: rgba(120, 148, 255, .35); color: #fff; }
+html[data-theme="dark"] body .theme-btn, html[data-theme="dark"] body .resume-btn { background: #171a1d; color: #f0efe9; border-color: rgba(255, 255, 255, .12); box-shadow: none; }
+html[data-theme="dark"] body .theme-btn:hover, html[data-theme="dark"] body .resume-btn:hover { background: #22262a; }
+html[data-theme="dark"] body .sidenav a { color: #8a8e91; }
+html[data-theme="dark"] body .sidenav a.on, html[data-theme="dark"] body .sidenav a:hover { color: #f0efe9; }
+html[data-theme="dark"] body :is(.foot-quote, .foot-h) { color: #f0efe9; }
+html[data-theme="dark"] body :is(.foot-quote em, .foot-made, .foot-col a, .foot-base span) { color: #a5a9ac; }
+html[data-theme="dark"] body .foot-col a:hover { color: #f0efe9; }
+html[data-theme="dark"] body :is(.intro .who b, .sec-head h2, .tile .cap b, .work-hero .cap b, .grid.work-more .cap b, .timeline b, .timeline .what b) { color: #f0efe9; }
+html[data-theme="dark"] body :is(.intro .bio p, .intro .bio a, .sec-head p, .tile .brief, .work-hero .tile .brief, .grid.work-more .tile .brief, .about-text p, .about-text a) { color: #cfcec8; }
 html[data-theme="dark"] body :is(.intro .bio a, .about-text a) { text-decoration-color: rgba(181, 181, 181, .4); }
-html[data-theme="dark"] body :is(.intro .bio a, .about-text a):hover { color: #ececec; text-decoration-color: #ececec; }
-html[data-theme="dark"] body :is(.intro .who span, .intro .links a, .intro .links a + a::before, .tile .cap span, .work-hero .cap span, .grid.work-more .cap span, .sec-head h2 span, .timeline .when, .timeline .what) { color: #8a8a8a; }
-html[data-theme="dark"] body .intro .links a:hover { color: #ececec; }
+html[data-theme="dark"] body :is(.intro .bio a, .about-text a):hover { color: #f0efe9; text-decoration-color: #f0efe9; }
+html[data-theme="dark"] body :is(.intro .who span, .intro .links a, .intro .links a + a::before, .tile .cap span, .work-hero .cap span, .grid.work-more .cap span, .sec-head h2 span, .timeline .when, .timeline .what) { color: #a5a9ac; }
+html[data-theme="dark"] body .intro .links a:hover { color: #f0efe9; }
 html[data-theme="dark"] body .timeline .when.is-now { color: var(--accent); }
 html[data-theme="dark"] body .sec-head h2 span::after { color: #4a4a4a; }
-html[data-theme="dark"] body .tile:hover .cap b { text-decoration-color: #ececec; }
-html[data-theme="dark"] body .cs-cat { color: #9a9a9a; }
+html[data-theme="dark"] body .tile:hover .cap b { text-decoration-color: #f0efe9; }
+html[data-theme="dark"] body .cs-cat { color: #a5a9ac; }
 html[data-theme="dark"] body .foot-cats .fc-ground { stroke: #3a3a3a; }
-html[data-theme="dark"] body .intro .who .avatar-ink { stroke: #8a8a8a; }
+html[data-theme="dark"] body .intro .who .avatar-ink { stroke: #a5a9ac; }
 html[data-theme="dark"] body .site-foot { border-top-color: rgba(255, 255, 255, .1); }
-html[data-theme="dark"] body .snaps figcaption { color: #8a8a8a; }
+html[data-theme="dark"] body .snaps figcaption { color: #a5a9ac; }
 html[data-theme="dark"] body .timeline li .when.is-now { color: var(--accent); }
 
 /* Middle column 32px wider (672px), matching the case studies */
@@ -726,3 +726,10 @@ html[data-theme="dark"] body .timeline li .when.is-now { color: var(--accent); }
 
 /* Headings in upright Libre Baskerville (regular, not italic) */
 body :is(.sec-head h2, .foot-quote) { font-style: normal; letter-spacing: -0.01em; }
+
+/* Palette after starkvibes.com: warm paper, near-black ink, soft grey, warm rules, one blue accent */
+:root { --bg: #f6f6f3; --line: #e1e1db; }
+html[data-theme="dark"] { --line: #303438; }
+body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #17191b; }
+body .theme-btn:hover { background: #f0f0ec; }
+html:not([data-theme="dark"]) body .resume-btn { background: #fbfbfa; border-color: #e1e1db; }
