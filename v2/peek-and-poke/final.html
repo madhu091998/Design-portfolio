@@ -136,7 +136,7 @@
     var label = cta.querySelector(".t-label"), idle = label.textContent, t;
     // A little thank-you once the download starts, then back to normal
     cta.addEventListener("click", function () {
-      cta.classList.remove("done"); void cta.offsetWidth; cta.classList.add("done");
+      cta.classList.add("done");
       label.textContent = label.getAttribute("data-done");
       clearTimeout(t);
       t = setTimeout(function () { cta.classList.remove("done"); label.textContent = idle; }, 3200);

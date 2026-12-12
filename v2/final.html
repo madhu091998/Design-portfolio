@@ -555,7 +555,7 @@
       var id = cat.dataset.cat, k = +cat.dataset.i, n = count[id] = ((count[id] || 0) + 1) % (inks.length + 1);
       var ink = n ? inks[(k + n - 1) % inks.length] : "";
       document.querySelectorAll('.cs-cat[data-cat="' + id + '"]').forEach(function (c) { c.style.color = ink; });
-      cat.classList.remove("cs-bump"); void cat.getBoundingClientRect(); cat.classList.add("cs-bump");
+      clearTimeout(cat._press); cat.classList.add("cs-press"); cat._press = setTimeout(function () { cat.classList.remove("cs-press"); }, 140);
       say(cat, ink || grey);
     }
     document.querySelectorAll(".cs-cat").forEach(function (cat) {
