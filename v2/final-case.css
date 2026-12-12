@@ -596,3 +596,14 @@ html:not([data-theme="dark"]) body .oi .mk circle,
 html:not([data-theme="dark"]) body .oi .mk-bg { fill: #fbfbfa; }
 html:not([data-theme="dark"]) body .oi .mk-n { background: #fbfbfa; }
 html:not([data-theme="dark"]) body .oi .area { fill: #eeeeea; stroke: rgba(23, 25, 27, .12); }
+
+/* Paper grain, same as rachelchen.tech (SVG fractal noise, 240px tile, 0.3 opacity, multiply),
+   but placed behind the content instead of over it, so pictures and videos stay clean */
+html body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  opacity: var(--grain-opacity); mix-blend-mode: multiply;
+  background-image: var(--grain); background-repeat: repeat; background-size: var(--grain-size);
+}
+html body, html[data-theme="dark"] body { background-color: transparent; }
+html[data-theme="dark"] body::after { mix-blend-mode: screen; opacity: .07; }
+@media (prefers-reduced-transparency: reduce) { html body::after { opacity: .025; } }
