@@ -287,14 +287,14 @@ html, body { background: var(--bg); }
 .oi text { font-family: "Geist", system-ui, sans-serif; }
 .oi .t { font-size: 14.5px; font-weight: 500; fill: #3e3728; }
 .oi .tb { font-weight: 600; }
-.oi .it { font: italic 400 16px "Newsreader", Georgia, serif; fill: #766e5d; }
+.oi .it { font: italic 400 16px "Libre Baskerville", Georgia, serif; fill: #766e5d; }
 .oi .it.mu { fill: #958c7a; }
-.oi .pain { font: italic 500 16.5px "Newsreader", Georgia, serif; fill: #722449; }
+.oi .pain { font: italic 500 16.5px "Libre Baskerville", Georgia, serif; fill: #722449; }
 .oi .lbl { font-size: 11px; font-weight: 500; letter-spacing: .1em; fill: #958c7a; }
 .oi .csv { font-size: 13px; font-weight: 600; letter-spacing: .06em; fill: #3e3728; }
 .oi .mono { font: 400 12px ui-monospace, "SF Mono", Menlo, monospace; fill: #958c7a; }
 .oi .hair { fill: none; stroke: rgba(62, 55, 40, .12); stroke-width: 1; }
-.oi .pain { font: italic 400 16.5px "Newsreader", Georgia, serif; fill: #722449; }
+.oi .pain { font: italic 400 16.5px "Libre Baskerville", Georgia, serif; fill: #722449; }
 .oi .dk { stroke-opacity: .9; }
 .oi .it { font-size: 15px; }
 
@@ -314,7 +314,7 @@ html, body { background: var(--bg); }
 .oi .oi-d .mono { font-size: 11.5px; }
 .oi .oi-pains { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); }
 .oi .oi-pains li { display: grid; gap: 4px; align-content: start; }
-.oi .oi-pains b { font: italic 500 16px/1.3 "Newsreader", Georgia, serif; color: #722449; }
+.oi .oi-pains b { font: italic 500 16px/1.3 "Libre Baskerville", Georgia, serif; color: #722449; }
 .oi .oi-pains span { font: 400 13.5px/1.5 "Geist", system-ui, sans-serif; color: var(--text); }
 @media (max-width: 760px) { .oi .oi-pains { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; } }
 .blog .oi + .prose { margin-top: 32px; }
@@ -328,13 +328,13 @@ html, body { background: var(--bg); }
 @media (max-width: 520px) { .oi .oi-pains { grid-template-columns: 1fr; gap: 20px; } }
 .oi .mk-bg { fill: #b8f3ff; stroke: none; }
 .oi .mk-ln { fill: none; stroke: #722449; stroke-opacity: .75; stroke-width: 1.15; stroke-linecap: round; }
-.oi .mk text, .oi svg.mk-n text { font: italic 500 13px "Newsreader", Georgia, serif; fill: #722449; }
+.oi .mk text, .oi svg.mk-n text { font: italic 500 13px "Libre Baskerville", Georgia, serif; fill: #722449; }
 .oi svg.mk-n { display: inline-block; width: 22px; height: 22px; flex: none; overflow: visible; background: none; border: 0; border-radius: 0; transform: translateY(4px); }
 .oi .oi-pains b { align-items: baseline; gap: 7px; }
 .oi .oi-pains span { padding-left: 29px; }
 .oi .sm { font-size: 13.5px; }
 .oi .hair2 { stroke-opacity: .16; stroke-width: 1; }
-.oi .sc { font: italic 500 19px "Newsreader", Georgia, serif; fill: #722449; }
+.oi .sc { font: italic 500 19px "Libre Baskerville", Georgia, serif; fill: #722449; }
 .blog .oi.sk + .ex { margin-top: 24px; }
 
 .blog .oi.sk { margin-top: 36px; }
@@ -350,9 +350,9 @@ html, body { background: var(--bg); }
 /* "Alex's goal" as a handwritten margin note, not a boxed component */
 .blog .ex { display: block; position: relative; margin: 24px 0 0; padding: 0 0 0 30px; background: none; border: 0; border-radius: 0; }
 .blog .ex::before { content: ""; position: absolute; left: 2px; top: 3px; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23722449' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 2.5 C2.6 9.5 5.5 14.2 15.5 14.6'/%3E%3Cpath d='M11.6 10.8 L15.8 14.6 L11.4 18.2'/%3E%3C/svg%3E") no-repeat center / contain; opacity: .85; }
-.blog .ex-t { display: inline; padding: 0; margin-right: 6px; background: none; border: 0; border-radius: 0; font: italic 500 17px/1.55 "Newsreader", Georgia, serif; color: #722449; white-space: normal; }
+.blog .ex-t { display: inline; padding: 0; margin-right: 6px; background: none; border: 0; border-radius: 0; font: italic 500 17px/1.55 "Libre Baskerville", Georgia, serif; color: #722449; white-space: normal; }
 .blog .ex-t::after { content: ":"; }
-.blog .ex p { display: inline; margin: 0; font: italic 400 17px/1.55 "Newsreader", Georgia, serif; color: #5f584a; }
+.blog .ex p { display: inline; margin: 0; font: italic 400 17px/1.55 "Libre Baskerville", Georgia, serif; color: #5f584a; }
 @media (max-width: 640px) { .blog .ex { flex-direction: row; } }
 
 .oi .sc.dollar { font-size: 17px; }
@@ -362,7 +362,7 @@ html, body { background: var(--bg); }
 .blog .mp-list { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .blog .mp-list li { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .blog .mp-list p { margin: 0; }
-.blog .mp-t { font: italic 400 18px/1.4 "Newsreader", Georgia, serif; color: var(--ink); }
+.blog .mp-t { font: italic 400 18px/1.4 "Libre Baskerville", Georgia, serif; color: var(--ink); }
 .blog .mp-t span { display: inline-block; width: 26px; font: 400 12px/1 "Geist", system-ui, sans-serif; font-style: normal; color: var(--muted); }
 .blog .mp-d { font: 400 15px/1.55 "Geist", system-ui, sans-serif; color: var(--text); }
 @media (max-width: 640px) { .blog .mp-list li { grid-template-columns: 1fr; gap: 6px; } }
@@ -413,7 +413,7 @@ html, body { background: var(--bg); }
 /* Visual craft pages, v2: each project is a numbered section (heading and label on top, pictures below) */
 .craft-page .craft-list { display: grid; gap: 96px; margin-top: 72px; }
 .craft-page .craft-project { scroll-margin-top: 96px; }
-.craft-page .craft-h { display: flex; align-items: baseline; margin: 0; font: italic 400 20px/26px "Newsreader", Georgia, serif; color: #151515; }
+.craft-page .craft-h { display: flex; align-items: baseline; margin: 0; font: italic 400 20px/26px "Libre Baskerville", Georgia, serif; color: #151515; }
 .craft-page .craft-h span { font: 400 16px/26px "Geist", system-ui, sans-serif; font-style: normal; color: #878787; }
 .craft-page .craft-h span::after { content: "/"; margin: 0 10px 0 8px; color: #c4c4c4; }
 .craft-page .craft-sub { margin: 6px 0 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #878787; }
@@ -443,7 +443,7 @@ html, body { background: var(--bg); }
 .blog .ct-stats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .blog .ct-stats li { display: grid; align-content: start; gap: 6px; padding: 20px 20px 20px 0; }
 .blog .ct-stats li + li { padding-left: 20px; border-left: 1px solid var(--line); }
-.blog .ct-stats b { font: italic 400 40px/1 "Newsreader", Georgia, serif; color: #722449; letter-spacing: -0.01em; }
+.blog .ct-stats b { font: italic 400 40px/1 "Libre Baskerville", Georgia, serif; color: #722449; letter-spacing: -0.01em; }
 .blog .ct-stats span { font: 400 14px/1.5 "Geist", system-ui, sans-serif; color: #5c5c5c; }
 @media (max-width: 600px) { .blog .ct-stats { grid-template-columns: 1fr; } .blog .ct-stats li, .blog .ct-stats li + li { padding: 16px 0; border-left: 0; } .blog .ct-stats li + li { border-top: 1px solid var(--line); } }
 .blog .ct-compare { margin: 28px 0 0; overflow-x: auto; }
@@ -555,3 +555,27 @@ html[data-theme="dark"] body .try-card .try-btn span { color: #ececec; }
 /* Middle column 32px wider (672px); pictures and videos stay at the column width */
 .blog .page { max-width: calc(clamp(672px, 43vw, 912px) + 48px); }
 .blog :is(.prose, .qb, .ideas, .old-steps) { max-width: none; }
+
+/* Serif: Libre Baskerville everywhere the base styles used Newsreader */
+.hero h1,
+.pop,
+.foot-quote,
+.cs-foot-more,
+.hmw,
+.blog .hero h1, .blog .cs-h2,
+.blog .cs-h3,
+.blog .cs-h4,
+.blog .cs-h2,
+.blog .cs-h3,
+.neel .hero h1,
+.neel .cs-h2,
+.neel .cs-h3, .neel .part-h,
+.blog .tag,
+.blog .sw-h em,
+.blog .swap::before,
+.personas .ps-name,
+.blog .pull,
+.blog .q,
+.blog .case-t,
+.blog .signoff,
+.blog .closer p { font-family: "Libre Baskerville", Georgia, serif; }

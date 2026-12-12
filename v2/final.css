@@ -48,8 +48,8 @@ html, body { background: var(--bg); }
 @media (max-width: 760px) { .corner { bottom: 0; right: 14px; } .perch { width: 80px; height: 58px; } .perch-cat svg { width: 80px; } }
 
 /* Newsreader italic for the name and section headings */
-.intro .who b { font: italic 400 22px/1.2 "Newsreader", Georgia, serif; letter-spacing: -0.005em; color: var(--ink); }
-.sec-head h2 { font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 400; font-size: 22px; letter-spacing: -0.005em; }
+.intro .who b { font: italic 400 22px/1.2 "Libre Baskerville", Georgia, serif; letter-spacing: -0.005em; color: var(--ink); }
+.sec-head h2 { font-family: "Libre Baskerville", Georgia, serif; font-style: italic; font-weight: 400; font-size: 22px; letter-spacing: -0.005em; }
 .sec-head h2 span { font: 400 14px/1 "Geist", system-ui, sans-serif; font-style: normal; }
 
 /* Minimal project rows: no dividers, no repeated CTA, quieter type */
@@ -544,7 +544,7 @@ body .sec-head h2 span { font: 400 16px/24px "Geist", system-ui, sans-serif; col
 body .sec-head h2 span::after { content: "/"; margin: 0 8px 0 6px; color: #c4c4c4; }
 body .sec-head p { margin-top: 0; }
 /* Heading text back in the italic serif; sized so it optically matches the 16px number */
-body .sec-head h2 { font: italic 400 18px/24px "Newsreader", Georgia, serif; color: #151515; }
+body .sec-head h2 { font: italic 400 18px/24px "Libre Baskerville", Georgia, serif; color: #151515; }
 body .sec-head h2 span { font-style: normal; }
 body .intro .bio p { text-wrap: pretty; } body .intro .bio a { text-underline-offset: 3px; text-decoration-color: rgba(21,21,21,.2); }
 
@@ -595,7 +595,7 @@ body .cs-cat.cs-bump .cs-ink { animation: cs-pop .45s cubic-bezier(.34, 1.6, .5,
 body .cs-cat:focus-visible .cs-hit { stroke: #151515; stroke-width: 1; stroke-dasharray: 2 3; rx: 4px; }
 @keyframes cs-pop { 0% { transform: translateY(-2px) scale(1); } 40% { transform: translateY(-3px) scale(1.07); } 100% { transform: translateY(-2px) scale(1); } }
 @media (prefers-reduced-motion: reduce) { body .cs-cat .cs-ink { transition: none; animation: none !important; transform: none !important; } }
-body .cat-strip .cs-meow { font: italic 400 13px/1 "Newsreader", Georgia, serif; pointer-events: none; animation: cs-meow 1.2s ease-out forwards; transform-box: fill-box; transform-origin: 50% 100%; }
+body .cat-strip .cs-meow { font: italic 400 13px/1 "Libre Baskerville", Georgia, serif; pointer-events: none; animation: cs-meow 1.2s ease-out forwards; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes cs-meow { 0% { opacity: 0; transform: translateY(4px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
 @media (prefers-reduced-motion: reduce) { body .cat-strip .cs-meow { animation: cs-meow-still 1.2s linear forwards; } }
 @keyframes cs-meow-still { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
@@ -604,11 +604,11 @@ body .cat-strip .cs-meow { font: italic 400 13px/1 "Newsreader", Georgia, serif;
 body .site-foot .foot-cats { margin-top: 48px; }
 body .foot-cats svg { display: block; width: 100%; height: auto; overflow: visible; }
 body .foot-cats .fc-ground { fill: none; stroke: #c4c4c4; stroke-width: 1.2px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-body .foot-cats .cs-meow { font: italic 400 15px/1 "Newsreader", Georgia, serif; pointer-events: none; animation: cs-meow 1.2s ease-out forwards; transform-box: fill-box; transform-origin: 50% 100%; }
+body .foot-cats .cs-meow { font: italic 400 15px/1 "Libre Baskerville", Georgia, serif; pointer-events: none; animation: cs-meow 1.2s ease-out forwards; transform-box: fill-box; transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: reduce) { body .foot-cats .cs-meow { animation: cs-meow-still 1.2s linear forwards; } }
 
 /* Footer type in the same system as the rest of the page: serif for the one line, Geist 14px for everything else, no caps or orange */
-body .site-foot .foot-quote { font: 400 24px/30px "Newsreader", Georgia, serif; letter-spacing: normal; color: #151515; max-width: 420px; }
+body .site-foot .foot-quote { font: 400 24px/30px "Libre Baskerville", Georgia, serif; letter-spacing: normal; color: #151515; max-width: 420px; }
 body .site-foot .foot-quote em { font-style: italic; color: #878787; }
 body .site-foot .foot-made { margin-top: 14px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #878787; }
 body .site-foot .foot-col { gap: 6px; text-transform: none; letter-spacing: normal; }
@@ -718,3 +718,8 @@ html[data-theme="dark"] body .timeline li .when.is-now { color: var(--accent); }
   body .page:has(> .intro) { padding-left: max(160px, calc((100vw - 672px) / 2)); padding-right: max(24px, calc((100vw - 672px) / 2)); }
   body .intro { max-width: 672px; }
 }
+
+/* Serif: Libre Baskerville everywhere the base styles used Newsreader */
+.hero h1,
+.pop,
+.foot-quote { font-family: "Libre Baskerville", Georgia, serif; }
