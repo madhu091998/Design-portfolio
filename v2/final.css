@@ -734,13 +734,3 @@ body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #17191b; }
 body .theme-btn:hover { background: #f0f0ec; }
 html:not([data-theme="dark"]) body .resume-btn { background: #fbfbfa; border-color: #e1e1db; }
 
-/* Paper grain, same as rachelchen.tech (SVG fractal noise, 240px tile, 0.3 opacity, multiply),
-   but placed behind the content instead of over it, so pictures and videos stay clean */
-html body::after {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  opacity: var(--grain-opacity); mix-blend-mode: multiply;
-  background-image: var(--grain); background-repeat: repeat; background-size: var(--grain-size);
-}
-html body, html[data-theme="dark"] body { background-color: transparent; }
-html[data-theme="dark"] body::after { mix-blend-mode: screen; opacity: .07; }
-@media (prefers-reduced-transparency: reduce) { html body::after { opacity: .025; } }
