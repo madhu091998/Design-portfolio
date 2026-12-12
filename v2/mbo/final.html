@@ -25,8 +25,10 @@
 <nav class="sidenav" aria-label="On this page">
   <a href="#top" class="on">Overview</a>
   <a href="#what">What's an MBO?</a>
+  <a href="#why">Why it mattered</a>
   <a href="#users">Who uses it</a>
-  <a href="#problem">How customers ran MBOs</a>
+  <a href="#problem">Understanding the problem</a>
+  <a href="#did">What I did</a>
   <a href="#challenge">The core challenge</a>
   <a href="#how">How it works</a>
   <a href="#messy">The messy parts</a>
@@ -40,13 +42,14 @@
     <h1>Making goal-based pay easier to set, score and approve</h1>
     <dl class="cs-facts">
       <div><dt>My role</dt><dd>End-to-end product design</dd></div>
-      <div><dt>Collaborators</dt><dd><!-- TODO: add names if you like -->PM, engineering, customer-facing teams</dd></div>
+      <div><dt>Team</dt><dd>PM, engineering, customer-facing teams</dd></div>
       <div><dt>Type</dt><dd>New module, built from scratch</dd></div>
-      <div><dt>Timeline</dt><dd>2025 to 2026, in two phases</dd></div>
+      <div><dt>Timeline</dt><dd>Jul 2025 to Oct 2026, in two phases</dd></div>
     </dl>
     <div class="prose intro">
       <p>Sales teams don't only pay for revenue. Many also reward goals like getting certified or running good demos, called MBOs. Everstage customers managed these in spreadsheets and email.</p>
-      <p>I designed MBO across both phases, first the programs and views, then approvals and locking, working closely with our PM, engineering and customer-facing teams.</p>
+      <p>Prospects were asking for it in deals, and customers were running it outside the product. I designed MBO end to end across both phases: first the views where managers, payees and admins work, then programs, approvals and locking. It's now used by 10 customers.</p>
+      <!-- TODO: add the outcome numbers here in one line once you have them -->
     </div>
   </header>
 
@@ -56,6 +59,15 @@
       <p>MBO stands for Management by Objectives. These are goals that can't be measured as a sales number, so a manager scores them at the end of each period, which could be a month, a quarter, half a year or a full year. The score decides part of the person's payout, typically 10 to 35%.</p>
     </div>
     <div class="qb reveal"><p class="qb-l">One example runs through this case study:</p><p class="qb-q">Alex's goal is to run 10 product demos this quarter. Jordan, Alex's manager, scores it at the end. A score of 80 or more pays a $500 bonus.</p></div>
+  </section>
+
+  <section class="sec" id="why" aria-labelledby="why-h">
+    <h2 class="cs-h2 reveal" id="why-h">Why it mattered</h2>
+    <div class="prose reveal">
+      <p>Customers were already running MBOs, just not in Everstage. They shared spreadsheets with managers, collected scores by hand, and uploaded them through a custom object and datasheet every period.</p>
+      <p>It was also coming up in deals. One prospect listed MBOs as a high-priority requirement while comparing us with other compensation tools.</p>
+      <p>After the first release, customer asks kept shaping it. Bulk actions were a common request, and enterprise customers found MBOs tied to a single commission plan too restrictive. That led to Programs in phase 2.</p>
+    </div>
   </section>
 
   <section class="sec" id="users" aria-labelledby="users-h">
@@ -69,9 +81,9 @@
   </section>
 
   <section class="sec" id="problem" aria-labelledby="problem-h">
-    <h2 class="cs-h2 reveal" id="problem-h">How customers ran MBOs before</h2>
+    <h2 class="cs-h2 reveal" id="problem-h">Understanding the problem</h2>
     <div class="prose reveal">
-      <p>We started by studying how customers already ran MBOs. The process worked, but it lived entirely outside Everstage:</p>
+      <p>I started by studying how customers already ran MBOs. The process worked, but it lived entirely outside Everstage:</p>
     </div>
     <figure class="oi reveal" aria-label="A sketch of how MBOs worked before. Managers kept scores in Excel, email or spreadsheets. An admin merged it all by hand into a CSV, which was uploaded into Everstage, then went into a custom object, a datasheet and finally the commission payout.">
       <svg class="oi-d" viewBox="0 0 680 250" aria-hidden="true">
@@ -146,6 +158,19 @@
     <div class="prose reveal">
       <p>The steps themselves made sense: leadership set the goals, managers scored them, and often someone checked before payout. So I designed the product to <strong class="k">follow those same steps</strong>, and remove the chasing and copy-pasting around them.</p>
     </div>
+  </section>
+
+  <section class="sec" id="did" aria-labelledby="did-h">
+    <h2 class="cs-h2 reveal" id="did-h">What I did</h2>
+    <div class="prose reveal">
+      <p>I worked on the end-to-end UX/UI design alongside our PM and engineering team.</p>
+    </div>
+    <ol class="flow-steps reveal">
+      <li><span class="fs-n" aria-hidden="true">1</span><div><b>Understanding the process</b><p>Studied how customers ran MBOs in spreadsheets. The hard part was bringing that into Everstage with a clearer, faster workflow.</p></div></li>
+      <li><span class="fs-n" aria-hidden="true">2</span><div><b>Going through customer asks</b><p>Went through what customers asked for in Gong calls.</p></div></li>
+      <li><span class="fs-n" aria-hidden="true">3</span><div><b>Calls with implementation and CS</b><p>Attended calls with implementation and CS teams to understand what customers were asking for.</p></div></li>
+      <li><span class="fs-n" aria-hidden="true">4</span><div><b>Iterating with stakeholders</b><p>Showcased designs to stakeholders and iterated based on their feedback.</p></div></li>
+    </ol>
   </section>
 
   <section class="sec" id="challenge" aria-labelledby="challenge-h">
@@ -275,7 +300,8 @@
   <section class="sec" id="changed" aria-labelledby="changed-h">
     <h2 class="cs-h2 reveal" id="changed-h">What changed</h2>
     <div class="prose reveal">
-      <p><strong>MBOs now live in one place,</strong> from setting goals to payout.</p>
+      <p>Phase 1 shipped in November 2025 and phase 2 in October 2026. <strong>MBOs now live in one place,</strong> from setting goals to payout, and 10 customers use it.</p>
+      <!-- TODO: outcome numbers go here (programs, people scored, time saved for admins, deals) -->
     </div>
     <figure class="bfaf reveal" aria-label="Before and after MBO, step by step">
       <div class="bfaf-head"><span></span><p class="bfaf-h old">Before</p><p class="bfaf-h new">With MBO in Everstage</p></div>
