@@ -26,35 +26,38 @@
   <a href="#top" class="on">Overview</a>
   <a href="#why">Why it mattered</a>
   <a href="#users">Who uses it</a>
-  <a href="#problem">The problem</a>
+  <a href="#problem">The old way</a>
+  <a href="#did">What I did</a>
+  <a href="#pivot">Dropping DocuSign</a>
   <a href="#ai">Bringing in AI</a>
-  <a href="#experience">The new experience</a>
-  <a href="#ai-wrong">When AI falls short</a>
-  <a href="#approaches">Early approaches</a>
+  <a href="#template">Templates</a>
+  <a href="#experience">What shipped</a>
+  <a href="#ai-wrong">When AI gets it wrong</a>
   <a href="#changed">What changed</a>
-  <a href="#feedback">What customers said</a>
   <a href="#takeaway">What I took away</a>
 </nav>
 
 <main class="page" id="top">
   <header class="hero">
-    <h1>Simplifying contract management with AI</h1>
+    <h1>Rethinking contract management with AI</h1>
     <dl class="cs-facts">
-      <div><dt>My role</dt><dd>Product Design</dd></div>
-      <div><dt>Collaborators</dt><dd><a class="fact-link" href="https://www.linkedin.com/in/akkshaya-varkhedi/" target="_blank" rel="noopener">Akkshaya Varkhedi</a> (PM) · Engineers</dd></div>
+      <div><dt>My role</dt><dd>Led UX and UI, end to end</dd></div>
+      <div><dt>Team</dt><dd><a class="fact-link" href="https://www.linkedin.com/in/akkshaya-varkhedi/" target="_blank" rel="noopener">Akkshaya Varkhedi</a> (PM) · Engineers</dd></div>
+      <div><dt>Timeline</dt><dd>Nov 2025 to June 2026</dd></div>
+      <div><dt>Platform</dt><dd>Web app</dd></div>
     </dl>
     <div class="prose intro">
-      <p>Contracts helps companies create, send, and manage personalized sales compensation agreements.</p>
-      <p>I worked on redesigning the end-to-end experience, replacing a manual, DocuSign-based workflow with a simpler, AI-powered one. A key focus was reducing repetitive work while giving admins control over AI-fetched information.</p>
+      <p>Contracts is how Everstage customers send sales compensation agreements to their teams, often hundreds at a time.</p>
+      <p>Before the revamp, it was costing us deals. Admins pulled data out of Everstage into spreadsheets, filled them in by hand, uploaded them back, and paid DocuSign about $5 for every envelope. I led the design of the revamp end to end. Now admins set up a template once, describe the data they need, and let AI fill it in for every salesperson. Contracts go out through Everstage's own e-sign instead of DocuSign.</p>
+      <!-- TODO: add the outcome numbers here in one line once you have them -->
     </div>
   </header>
 
   <section class="sec" id="why" aria-labelledby="why-h">
-    <h2 class="cs-h2 reveal" id="why-h">Why Contracts needed a revamp</h2>
+    <h2 class="cs-h2 reveal" id="why-h">Losing deals over paperwork</h2>
     <div class="prose reveal">
       <p>Enterprise customers kept running into the same problem. Admins had to gather data that already lived in Everstage, fill it into spreadsheets and upload it back, for every contract. With hundreds of salespeople and dozens of plans, that added up fast.</p>
       <p>It was starting to show up in deals. Prospects found it cumbersome in demos, customers who had switched from a competitor said it worked better there, and some didn't want to pay for extra DocuSign licences just to send contracts.</p>
-      <p>The goal was to use the data already in Everstage, and let customers sign contracts without DocuSign.</p>
     </div>
     <figure class="quotes paper why-shots reveal">
       <div class="q-card"><img src="../../assets/contracts/why-priority-doc.webp" width="1954" height="728" loading="lazy" alt="An internal priorities doc on the Contracts revamp: competitors have a smoother experience, native e-sign and using data already in Everstage would be a game changer, both a credibility fix and a revenue unlock. Customer success adds that enterprise customers with over 200 sellers need better functionality."></div>
@@ -80,10 +83,9 @@
   </section>
 
   <section class="sec" id="problem" aria-labelledby="problem-h">
-    <h2 class="cs-h2 reveal" id="problem-h">Understanding the problem</h2>
+    <h2 class="cs-h2 reveal" id="problem-h">The data was already in Everstage</h2>
     <div class="prose reveal">
-      <p>I started by reviewing the existing Contracts workflow and customer feedback to understand how contracts were created and sent.</p>
-      <p>Previously, DocuSign was embedded in Everstage, allowing admins to upload documents and add fields for each salesperson's information. But creating the template was only half the work. To send contracts, admins still had to:</p>
+      <p>The old module was mostly DocuSign inside Everstage. Admins uploaded a document there and added fields for each salesperson's details. But setting up the template was only half the work. To send contracts, they still had to:</p>
     </div>
     <ol class="flow-steps reveal">
         <li><span class="fs-n" aria-hidden="true">1</span><div><b>Set up the contract in DocuSign.</b><p>Upload the document and add the required fields.</p></div></li>
@@ -96,31 +98,67 @@
       <video src="../../assets/contracts/old-workflow.mp4?v=3" poster="../../assets/contracts/old-workflow-poster.jpg?v=3" width="1600" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Animation of the old five-step workflow: setting up the contract in DocuSign, downloading the fields as a spreadsheet, typing each salesperson's data by hand, uploading it back into Everstage, and sending contracts without a preview."></video>
       <figcaption>The old workflow: from DocuSign to spreadsheets and back to Everstage, with a lot of manual work in between.</figcaption>
     </figure>
-    <p class="q reveal">The biggest problem was that much of this information already existed in Everstage, yet admins had to manually collect and re-enter it.</p>
-    <h3 class="cs-h3 reveal">Understanding how customers worked</h3>
+    <p class="q reveal">Most of this information already existed in Everstage, yet admins had to collect it and type it in again.</p>
     <div class="prose reveal">
-      <p>We also gathered inputs from teams who work closely with customers to understand how they created and sent contracts.</p>
-      <p>This helped us realise that simplifying how admins collected data wasn't enough. We needed to rethink the entire process of creating and sending contracts.</p>
+      <p>DocuSign added its own problems. Every envelope cost about $5, test sends included. Its fields had to match the spreadsheet's column names exactly, so one typo broke a send. And there was no way to see a filled contract without actually sending it.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="did" aria-labelledby="did-h">
+    <h2 class="cs-h2 reveal" id="did-h">What I did</h2>
+    <div class="prose reveal">
+      <p>I led UX and UI for the revamp, from the first flows to the final screens. Alongside our PM, this is how I spent most of it.</p>
+    </div>
+    <ol class="flow-steps reveal">
+      <li><span class="fs-n" aria-hidden="true">1</span><div><b>Talked to the people who heard the complaints.</b><p>Customer success and implementation teams work with customers every day. I spent time with them to learn how customers actually prepared and sent contracts, and where it broke.</p></div></li>
+      <li><span class="fs-n" aria-hidden="true">2</span><div><b>Shared the design while it was still rough.</b><p>I showed those teams each iteration as I went, so their feedback changed the design before anything was built.</p></div></li>
+      <li><span class="fs-n" aria-hidden="true">3</span><div><b>Joined customer demos.</b><p>I helped our PM run demos while we were still iterating, and took what customers said back into the designs.</p></div></li>
+      <li><span class="fs-n" aria-hidden="true">4</span><div><b>Reworked e-sign for compensation.</b><p>Everstage's own e-sign was first built for our quoting product. I redesigned parts of it for compensation contracts, where one template goes out to hundreds of salespeople, each with their own numbers.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="pivot" aria-labelledby="pivot-h">
+    <h2 class="cs-h2 reveal" id="pivot-h">Dropping DocuSign</h2>
+    <div class="prose reveal">
+      <p>We started out planning to keep DocuSign and fix everything around it. A review with stakeholders in March changed that.</p>
+      <p>Everstage already had its own e-sign. Moving to it meant customers stopped paying per envelope, Everstage got a new thing to charge for, and I was free to design the flow around what admins needed instead of around DocuSign's rules.</p>
+      <p>There was one gap. It couldn't send contracts in bulk yet, and compensation teams send hundreds at once. So bulk sending went into the plan for the first release.</p>
     </div>
   </section>
 
   <section class="sec" id="ai" aria-labelledby="ai-h">
-    <h2 class="cs-h2 reveal" id="ai-h">Bringing AI into the workflow</h2>
+    <h2 class="cs-h2 reveal" id="ai-h">Describe it instead of mapping it</h2>
     <div class="prose reveal">
-      <p>Around this time, engineering was developing Eva, Everstage's AI assistant, which could turn simple instructions into queries to fetch data.</p>
+      <p>The hardest part was getting the right numbers into each contract. My first design let admins pick where every value came from: an object, a field, some filters. That worked for a name or an email. It fell apart for something like a quarterly sales target, which needed several filters and a calculation.</p>
     </div>
-    <div class="qb reveal"><p class="qb-l">This opened up a new possibility:</p><p class="qb-q">What if admins could simply describe the information they needed instead of manually choosing where to get it?</p></div>
+    <figure class="shot-ui reveal"><img src="../../assets/contracts/data-mapping-frame.webp" width="2000" height="1000" loading="lazy" alt="The manual data mapping panel for a Variable pay placeholder: map it from a datasheet field or describe how to calculate it, then pick a source object and a datasheet."></figure>
     <div class="prose reveal">
-      <p>Eva could generate queries to fetch the right values for each salesperson. These queries could be saved and reused for future contracts.</p>
+      <p>Around the same time, engineering was building Eva, Everstage's AI assistant, which could turn plain instructions into data queries.</p>
     </div>
-    <div class="qb reveal"><p class="qb-l">But this raised another question:</p><p class="qb-q">How could admins verify the information and handle incorrect or missing values?</p></div>
+    <div class="qb reveal"><p class="qb-l">That opened up a simpler idea:</p><p class="qb-q">What if admins could just describe the value they needed, instead of working out where it comes from?</p></div>
     <div class="prose reveal">
-      <p>A key part of the design was making AI useful while keeping admins in control.</p>
+      <p>An admin writes "This salesperson's Q2 sales target", and Eva works out the query. The query is saved with the template, so it runs again for the next batch of contracts.</p>
+    </div>
+    <div class="qb reveal"><p class="qb-l">But it raised a harder question:</p><p class="qb-q">How do admins check what Eva fetched, and fix it when it's wrong?</p></div>
+    <div class="prose reveal">
+      <p>That question shaped most of the design.</p>
     </div>
   </section>
 
+  <section class="sec" id="template" aria-labelledby="template-h">
+    <h2 class="cs-h2 reveal" id="template-h">One template, many contracts</h2>
+    <div class="prose reveal">
+      <p>At first I put creating a contract and sending it in one flow. Then I thought about a salesperson who joins mid-year. The admin would have to build the whole contract again for one person.</p>
+      <p>So templates became their own thing. Admins set one up once, send it whenever they need to, and see every contract that went out from it.</p>
+    </div>
+    <figure class="shot-ui reveal"><img src="../../assets/contracts/template-steps.webp" width="1200" height="760" loading="lazy" alt="The template setup screen: a draft contract with steps down the left for Basic details, Recipients, Document and placeholders, Data mapping, Email content, and Preview and send."></figure>
+  </section>
+
   <section class="sec" id="experience" aria-labelledby="experience-h">
-    <h2 class="cs-h2 reveal" id="experience-h">How the experience changed</h2>
+    <h2 class="cs-h2 reveal" id="experience-h">What shipped</h2>
+    <div class="prose reveal">
+      <p>Five parts, each replacing a step of the old workflow.</p>
+    </div>
   <div class="part reveal">
     <h3 class="cs-h3 part-h"><span class="pn">01</span>Creating a reusable template</h3>
     <div class="prose">
@@ -130,14 +168,14 @@
       <p class="tag"><em>Old experience</em><span class="ln" aria-hidden="true"></span><span class="tg-part"><b>01</b>Creating a reusable template</span></p>
       <div class="prose">
         <p>Previously, admins could define who needed to sign, but <strong class="k">had to manually add the actual recipients when sending contracts</strong>.</p>
-        <p>From feedback shared by other teams, we learned that these recipients were often the salesperson's manager or a specific admin.</p>
+        <p>Customer success told me these recipients were usually the salesperson's manager or a specific admin.</p>
       </div>
       <figure class="shot-ui"><img src="../../assets/contracts/old-recipients.webp?v=2" width="2400" height="1346" loading="lazy" alt="The old Create Contract form, with the recipient role rows circled in red."></figure>
     </div>
     <div class="phase new">
       <p class="tag"><em>New experience</em><span class="ln" aria-hidden="true"></span><span class="tg-part"><b>01</b>Creating a reusable template</span></p>
       <div class="prose">
-        <p>Since Everstage already knows who each salesperson's manager is, <strong class="k">we made this automatic</strong>. Admins can simply choose "Salesperson's manager," and Everstage finds the right person for each contract. They can also choose a specific admin who should receive it.</p>
+        <p>Since Everstage already knows who each salesperson's manager is, <strong class="k">I made this automatic</strong>. Admins can simply choose "Salesperson's manager," and Everstage finds the right person for each contract. They can also choose a specific admin who should receive it.</p>
       </div>
       <figure class="shot-ui"><video src="../../assets/contracts/new-recipients.mp4" poster="../../assets/contracts/new-recipients-poster.jpg" width="1600" height="892" autoplay muted loop playsinline preload="metadata" aria-label="Setting up recipient roles, with the salesperson's manager assigned automatically."></video></figure>
     </div>
@@ -157,7 +195,7 @@
     <div class="phase new">
       <p class="tag"><em>New experience</em><span class="ln" aria-hidden="true"></span><span class="tg-part"><b>02</b>Building the template</span></p>
       <div class="prose">
-        <p>We built on an existing template builder developed by another team. I redesigned parts of it to support contract-specific placeholders and AI-powered data fetching.</p>
+        <p>The template builder already existed, built by another team. I redesigned parts of it for contract placeholders and for fetching data with AI.</p>
         <p>Admins can now <strong class="k">describe what each placeholder needs</strong>, like "This salesperson's Q2 sales target." Eva turns these instructions into reusable requests to fetch the right values.</p>
       </div>
       <figure class="shot-ui"><video src="../../assets/contracts/new-placeholders.mp4" poster="../../assets/contracts/new-placeholders-poster.jpg" width="1600" height="892" autoplay muted loop playsinline preload="metadata" aria-label="Adding a placeholder and describing what it needs for Eva."></video></figure>
@@ -228,9 +266,9 @@
   </section>
 
   <section class="sec" id="ai-wrong" aria-labelledby="ai-wrong-h">
-    <h2 class="cs-h2 reveal" id="ai-wrong-h">Designing for when AI falls short</h2>
+    <h2 class="cs-h2 reveal" id="ai-wrong-h">When the AI gets it wrong</h2>
     <div class="prose reveal">
-      <p>Eva won't always get it right. It may need more context, the data may not exist, or the lookup may fail. Instead of assuming AI would always work, we designed for each of these cases.</p>
+      <p>Eva won't always get it right. It may need more context, the data may not exist, or the lookup may fail. I designed for each of these cases instead of assuming it would always work.</p>
     </div>
     <div class="case-row stack lite reveal">
       <h3 class="case-t"><span class="pn">01</span>When Eva fetches the wrong value</h3>
@@ -242,7 +280,7 @@
     <div class="case-row stack lite reveal">
       <h3 class="case-t"><span class="pn">02</span>When Eva can't fetch a value</h3>
       <div class="prose">
-        <p class="sol">We didn't want admins to depend entirely on AI, so they can also edit values, paste from a spreadsheet, or look them up from an existing Datasheet.</p>
+        <p class="sol">Admins shouldn't have to depend on AI, so they can also edit values, paste them from a spreadsheet, or look them up from an existing Datasheet.</p>
         <p>Bulk updates match records by recipient email and are validated before applying. Multiple matches are flagged instead of silently picking one.</p>
       </div>
     </div>
@@ -258,33 +296,11 @@
     <figure class="shot-ui reveal"><img src="../../assets/contracts/outdated-values.webp?v=2" width="2400" height="1347" loading="lazy" alt="Identify and refresh outdated values before sending."></figure>
   </section>
 
-  <section class="sec" id="approaches" aria-labelledby="approaches-h">
-    <h2 class="cs-h2 reveal" id="approaches-h">Some of the approaches we explored</h2>
-    <div class="prose reveal">
-      <p>Some early approaches changed as we understood the use cases better.</p>
-    </div>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">01</span>One flow or reusable templates?</h3>
-      <div class="prose">
-        <p>We first tried combining contract creation and sending into one flow. But if a salesperson joined mid-year, admins would have to recreate the whole contract for one more person.</p>
-        <p class="sol">So we kept templates separate, letting admins reuse them and track the contracts sent from each.</p>
-      </div>
-    </div>
-    <figure class="shot-ui reveal"><img src="../../assets/contracts/template-steps.webp" width="1200" height="760" loading="lazy" alt="The template setup screen: a draft contract with steps down the left for Basic details, Recipients, Document and placeholders, Data mapping, Email content, and Preview and send."></figure>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">02</span>How to fill contract details</h3>
-      <div class="prose">
-        <p>We first let admins manually choose where each value comes from. But values like a quarterly sales target needed several filters and calculations, making setup complicated.</p>
-        <p class="sol">The AI being built alongside the redesign opened up a simpler approach.</p>
-      </div>
-    </div>
-    <figure class="shot-ui reveal"><img src="../../assets/contracts/data-mapping-frame.webp" width="2000" height="1000" loading="lazy" alt="The manual data mapping panel for a Variable pay placeholder: map it from a datasheet field or describe how to calculate it, then pick a source object and a datasheet."></figure>
-  </section>
-
   <section class="sec" id="changed" aria-labelledby="changed-h">
-    <h2 class="cs-h2 reveal" id="changed-h">What changed with the redesign</h2>
+    <h2 class="cs-h2 reveal" id="changed-h">What changed</h2>
     <div class="prose reveal">
-      <p><strong>Admins no longer prepare the same information every time they send contracts.</strong> They set things up once, let Eva fill in the values, and stay in control when it gets something wrong.</p>
+      <p>The revamp shipped in June 2026. <strong>Admins no longer prepare the same information every time they send contracts.</strong> They set things up once, let Eva fill in the values, and stay in control when it gets something wrong.</p>
+      <!-- TODO: outcome numbers go here (adoption, contracts sent, time saved, deals or accounts kept) -->
     </div>
     <figure class="swap reveal" aria-label="Older and new experience, step by step">
       <div class="sw-head">
@@ -299,12 +315,9 @@
         <li><span class="sw-old">Load the data and send contracts without a final preview</span><span class="sw-arrow" aria-hidden="true">→</span><span class="sw-new">Preview and send contracts, then track their status</span></li>
       </ol>
     </figure>
-  </section>
-
-  <section class="sec" id="feedback" aria-labelledby="feedback-h">
-    <h2 class="cs-h2 reveal" id="feedback-h">What customers had to say</h2>
+    <h3 class="cs-h3 reveal">What customers said</h3>
     <div class="prose reveal">
-      <p>Here's some of the feedback we heard from customers after they started sending contracts with the new experience.</p>
+      <p>A couple of weeks in, one customer had already sent over 100 plans through it. Here's some of what we heard after customers started using the new experience.</p>
     </div>
     <figure class="quotes paper reveal">
       <div class="q-card dark"><img src="../../assets/contracts/feedback-slack.webp?v=2" width="2000" height="812" loading="lazy" alt="An internal Slack post sharing a customer's feedback on the new Contracts module: it was far better than the first time they went through the process using DocuSign, their data was already there and populating right, and it turned an incredibly manual process into an easier task."></div>
@@ -316,9 +329,9 @@
   <section class="sec" id="takeaway" aria-labelledby="takeaway-h">
     <h2 class="cs-h2 reveal" id="takeaway-h">What I took away</h2>
     <div class="prose reveal">
-      <p>This project changed how I think about designing experiences where AI is part of the product.</p>
-      <p>What interested me most wasn't just what AI could do, but <strong class="k">what happens when it gets something wrong.</strong></p>
-      <p>Admins were dealing with real compensation agreements, where <strong class="k">even a small mistake could matter.</strong> I spent a lot of time thinking about how they could catch mistakes, correct them, and continue their work without depending entirely on AI.</p>
+      <p>This project changed how I think about designing with AI in the product.</p>
+      <p>What interested me most wasn't what AI could do, but <strong class="k">what happens when it gets something wrong.</strong></p>
+      <p>Admins were sending real compensation agreements, where <strong class="k">even a small mistake matters.</strong> I spent a lot of time on how they could catch mistakes, fix them, and keep going without depending entirely on AI.</p>
     </div>
     <figure class="closer reveal">
       <span class="closer-mark" aria-hidden="true"></span>
