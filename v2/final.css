@@ -875,3 +875,7 @@ body .tile .art.verdant { isolation: isolate;
 body .tile .art.verdant::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .3; mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 body .tile .art.verdant .phone { z-index: 1; box-shadow: 0 24px 50px -18px rgba(12,52,44,.55), 0 4px 12px rgba(12,52,44,.12); }
+/* The animated shader sits over the CSS gradient (which stays as the fallback) and under the phone */
+body .tile .art > canvas.shader { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+body .tile .art > canvas.shader.on { opacity: 1; }
+body .tile:not(.soon):not(.still):hover .art > canvas.shader, body .tile:hover .art.mock > canvas.shader { transform: none; }
