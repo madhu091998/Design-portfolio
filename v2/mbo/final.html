@@ -25,17 +25,16 @@
 
 <nav class="sidenav" aria-label="On this page">
   <a href="#top" class="on">Overview</a>
-  <a href="#what">What's an MBO?</a>
-  <a href="#why">Why it mattered</a>
-  <a href="#users">Who uses it</a>
-  <a href="#problem">Understanding the problem</a>
-  <a href="#did">What I did</a>
-  <a href="#challenge">The core challenge</a>
-  <a href="#how">How it works</a>
-  <a href="#messy">The messy parts</a>
-  <a href="#experience">The experience</a>
-  <a href="#changed">What changed</a>
-  <a href="#takeaway">What I took away</a>
+  <a href="#what">What is MBO?</a>
+  <a href="#why">The problem</a>
+  <a href="#users">Understanding the users</a>
+  <a href="#did">My role &amp; contributions</a>
+  <a href="#challenge">The design challenge</a>
+  <a href="#how">The workflow</a>
+  <a href="#messy">Different rules and approvals</a>
+  <a href="#experience">The final design</a>
+  <a href="#changed">Outcomes</a>
+  <a href="#takeaway">What I learned</a>
 </nav>
 
 <main class="page" id="top">
@@ -55,7 +54,7 @@
   </header>
 
   <section class="sec" id="what" aria-labelledby="what-h">
-    <h2 class="cs-h2 reveal" id="what-h">What's an MBO?</h2>
+    <h2 class="cs-h2 reveal" id="what-h">What is MBO?</h2>
     <div class="prose reveal">
       <p>MBO stands for Management by Objectives. These are goals that can't be measured as a sales number, so a manager scores them at the end of each period, which could be a month, a quarter, half a year or a full year. The score decides part of the person's payout, typically 10 to 35%.</p>
     </div>
@@ -63,26 +62,12 @@
   </section>
 
   <section class="sec" id="why" aria-labelledby="why-h">
-    <h2 class="cs-h2 reveal" id="why-h">Why it mattered</h2>
+    <h2 class="cs-h2 reveal" id="why-h">The problem</h2>
     <div class="prose reveal">
       <p>Customers were already running MBOs, just not in Everstage. They shared spreadsheets with managers, collected scores by hand, and uploaded them through a custom object and datasheet every period.</p>
       <p>It was also coming up in deals. One prospect listed MBOs as a high-priority requirement while comparing us with other compensation tools.</p>
       <p>After the first release, customer asks kept shaping it. Bulk actions were a common request, and enterprise customers found MBOs tied to a single commission plan too restrictive. That led to Programs in phase 2.</p>
     </div>
-  </section>
-
-  <section class="sec" id="users" aria-labelledby="users-h">
-    <h2 class="cs-h2 reveal" id="users-h">Who uses MBO?</h2>
-    <ul class="personas four reveal">
-      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></span><h3 class="ps-name">Admins</h3><p>Comp or RevOps teams who set up MBO programs and keep track of progress across the company.</p></li>
-      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4"/><path d="M17.5 14.9c1.6.6 2.7 2.2 3 4.6"/></svg></span><h3 class="ps-name">Managers</h3><p>Set goals for their team at the start of the period and score them at the end.</p></li>
-      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8 7.5 9.5 4.4-1.5 7.5-5.1 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg></span><h3 class="ps-name">Approvers</h3><p>The manager's manager, Sales Ops or Finance, who check goals and scores before they count.</p></li>
-      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><h3 class="ps-name">Payees</h3><p>The people being scored, who see their goals and final scores.</p></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="problem" aria-labelledby="problem-h">
-    <h2 class="cs-h2 reveal" id="problem-h">Understanding the problem</h2>
     <div class="prose reveal">
       <p>I started by studying how customers already ran MBOs. The process worked, but it lived entirely outside Everstage:</p>
     </div>
@@ -161,8 +146,18 @@
     </div>
   </section>
 
+  <section class="sec" id="users" aria-labelledby="users-h">
+    <h2 class="cs-h2 reveal" id="users-h">Understanding the users</h2>
+    <ul class="personas four reveal">
+      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></span><h3 class="ps-name">Admins</h3><p>Comp or RevOps teams who set up MBO programs and keep track of progress across the company.</p></li>
+      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4"/><path d="M17.5 14.9c1.6.6 2.7 2.2 3 4.6"/></svg></span><h3 class="ps-name">Managers</h3><p>Set goals for their team at the start of the period and score them at the end.</p></li>
+      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8 7.5 9.5 4.4-1.5 7.5-5.1 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg></span><h3 class="ps-name">Approvers</h3><p>The manager's manager, Sales Ops or Finance, who check goals and scores before they count.</p></li>
+      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><h3 class="ps-name">Payees</h3><p>The people being scored, who see their goals and final scores.</p></li>
+    </ul>
+  </section>
+
   <section class="sec" id="did" aria-labelledby="did-h">
-    <h2 class="cs-h2 reveal" id="did-h">What I did</h2>
+    <h2 class="cs-h2 reveal" id="did-h">My role &amp; contributions</h2>
     <div class="prose reveal">
       <p>I worked on the end-to-end UX/UI design alongside our PM and engineering team.</p>
     </div>
@@ -175,7 +170,7 @@
   </section>
 
   <section class="sec" id="challenge" aria-labelledby="challenge-h">
-    <h2 class="cs-h2 reveal" id="challenge-h">The core challenge</h2>
+    <h2 class="cs-h2 reveal" id="challenge-h">The design challenge</h2>
     <div class="prose reveal">
       <p>Unlike regular goal tracking, MBO scores directly affect how much someone gets paid. And they're given by the person's own manager, who naturally wants their team to do well.</p>
       <p>Different companies also follow different processes for setting goals, reviewing scores and approving them.</p>
@@ -193,7 +188,7 @@
   </section>
 
   <section class="sec" id="how" aria-labelledby="how-h">
-    <h2 class="cs-h2 reveal" id="how-h">How it works</h2>
+    <h2 class="cs-h2 reveal" id="how-h">The workflow</h2>
 
   <div class="part reveal">
     <h3 class="cs-h3 part-h"><span class="pn">01</span>Two stages: goals first, scores later</h3>
@@ -239,7 +234,7 @@
   </section>
 
   <section class="sec" id="messy" aria-labelledby="messy-h">
-    <h2 class="cs-h2 reveal" id="messy-h">The messy parts</h2>
+    <h2 class="cs-h2 reveal" id="messy-h">Designing for different rules and approvals</h2>
     <div class="prose reveal">
       <p>Setting goals and scores was the easy part. The harder part was handling different rules, approvals, and things not going to plan.</p>
     </div>
@@ -255,7 +250,7 @@
   </section>
 
   <section class="sec" id="experience" aria-labelledby="experience-h">
-    <h2 class="cs-h2 reveal" id="experience-h">Designing the experience</h2>
+    <h2 class="cs-h2 reveal" id="experience-h">The final design</h2>
     <div class="prose reveal">
       <p>Four people take part, and each only cares about one part of the cycle. So MBO is split into <strong class="k">separate submodules</strong>, and each person works in their own.</p>
     </div>
@@ -299,7 +294,7 @@
   </section>
 
   <section class="sec" id="changed" aria-labelledby="changed-h">
-    <h2 class="cs-h2 reveal" id="changed-h">What changed</h2>
+    <h2 class="cs-h2 reveal" id="changed-h">Outcomes</h2>
     <div class="prose reveal">
       <p>Phase 1 shipped in November 2025 and phase 2 in October 2026. <strong>MBOs now live in one place,</strong> from setting goals to payout, and 10 customers use it.</p>
       <!-- TODO: outcome numbers go here (programs, people scored, time saved for admins, deals) -->
@@ -318,7 +313,7 @@
   </section>
 
   <section class="sec" id="takeaway" aria-labelledby="takeaway-h">
-    <h2 class="cs-h2 reveal" id="takeaway-h">What I took away</h2>
+    <h2 class="cs-h2 reveal" id="takeaway-h">What I learned</h2>
     <div class="prose reveal">
       <p>This was one of the first times I had to design an entire module from scratch, and I found it quite challenging initially.</p>
       <p>There were no existing screens to build on. I had to understand how customers were managing goals and scores through spreadsheets and emails, and figure out how to turn that into a product experience.</p>
