@@ -808,3 +808,8 @@ body .intro .bio a.co { display: inline-flex; align-items: center; gap: 6px; pad
   text-decoration: none; color: var(--d-ink); transition: background-color .2s ease, border-color .2s ease; }
 body .intro .bio a.co:hover { background: #f5f5f4; border-color: rgba(0,0,0,.12); }
 body .intro .bio a.co .co-mark { display: block; height: 13px; width: auto; flex: none; }
+
+/* Where a project was done: the company's mark and name above the title */
+body .tile .org { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 400 13px/18px "Geist", system-ui, sans-serif; color: var(--d-grey); letter-spacing: -0.1px; }
+body .tile .org .co-mark { display: block; height: 12px; width: auto; flex: none; }
+html[data-theme="dark"] body .tile .org { color: #a5a9ac; }
