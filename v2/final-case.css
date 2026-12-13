@@ -686,3 +686,6 @@ body.blog .shot-ui:is(.mist, .dawn, .fog), body.blog .shot-ui:is(.mist, .dawn, .
 
 /* Text colours as on jerryddi.com/work/exa: #000 headings, #928d8d body and subtext */
 :root { --text: #928d8d; --body: #928d8d; }
+
+/* Dark mode off for now: hide the toggle */
+body .theme-btn { display: none; }
