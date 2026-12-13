@@ -689,3 +689,6 @@ body.blog .shot-ui:is(.mist, .dawn, .fog), body.blog .shot-ui:is(.mist, .dawn, .
 
 /* Dark mode off for now: hide the toggle */
 body .theme-btn { display: none; }
+
+/* No hairline border on media inside the backdrops, soft shadow only */
+body.blog .shot-ui:is(.mist, .dawn, .fog) > :is(img, video) { box-shadow: 0 14px 34px -18px rgba(40, 44, 48, .28); }
