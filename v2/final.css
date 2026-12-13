@@ -631,7 +631,7 @@ body .intro + #work { margin-top: 64px; }
 body .intro .who { gap: 14px; }
 body .intro .who .avatar-wrap { flex: none; display: block; width: 44px; height: 44px; }
 body .intro .who .avatar-wrap .avatar { width: 44px; height: 44px; box-shadow: none; }
-body .intro .who .avatar-wrap .avatar img { border-radius: 0; transform: translateX(.5px) scale(1.025); } /* nudge the photo half a pixel right inside the circle */
+body .intro .who .avatar-wrap .avatar img { border-radius: 0; transform: translateX(.6px) scale(1.03); } /* nudge the photo 0.6px right inside the circle */
 
 /* Visual craft laid out exactly like Selected work: one column, 16:9 pictures, "Title · label" captions */
 body .grid.craft.work-more { margin-top: 0; }
