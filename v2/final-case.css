@@ -668,3 +668,13 @@ html[data-theme="dark"] body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone
 html[data-theme="dark"] body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog)::before { filter: brightness(.28) saturate(1.3); }
 html[data-theme="dark"] body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) > :is(img, video) { box-shadow: 0 0 0 1px rgba(255, 255, 255, .07); }
 @media (max-width: 640px) { body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) { padding: 7% 0 0 7%; border-radius: 8px; } body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) > :is(img, video) { border-radius: 6px 0 0 0; } }
+
+/* Backdrops v2: square corners (rachelchen.tech), subtler texture, videos centred and as large as possible */
+body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) { border-radius: 0; background: #f3f2ee; }
+body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog)::before { opacity: .6; }
+body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) > :is(img, video) { border-radius: 0; }
+body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog):has(> video) { padding: 4%; }
+body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) > video { box-shadow: 0 0 0 1px rgba(40, 44, 48, .07), 0 14px 34px -18px rgba(40, 44, 48, .28); }
+html[data-theme="dark"] body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) { background: #131618; }
+html[data-theme="dark"] body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) > video { box-shadow: 0 0 0 1px rgba(255, 255, 255, .07); }
+@media (max-width: 640px) { body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog), body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) > :is(img, video) { border-radius: 0; } body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog):has(> video) { padding: 4%; } }
