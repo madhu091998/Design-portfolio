@@ -913,3 +913,6 @@ body.craft-page .gallery.stack.duo { grid-template-columns: repeat(2, minmax(0, 
 body.craft-page .gallery.duo .g-art.showcase.art-piece { aspect-ratio: 4 / 5; }
 body.craft-page .gallery.duo .g-art.showcase.art-piece img { height: 84%; box-shadow: none; }
 @media (max-width: 600px) { body.craft-page .gallery.stack.duo { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+body.craft-page .g-art.sticker.logo { aspect-ratio: 2 / 1; }
+body.craft-page .g-art.sticker.logo img { max-width: 72%; }
+@media (max-width: 600px) { body.craft-page .g-art.sticker.logo { aspect-ratio: 3 / 2; } body.craft-page .g-art.sticker.logo img { max-width: 84%; } }
