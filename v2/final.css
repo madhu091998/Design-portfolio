@@ -745,3 +745,6 @@ body .intro :is(b, strong), body .about-text :is(b, strong) { color: var(--ink);
 /* Hairline around landing media, done like rachelchen.tech: an inset 1px ring at 5% ink, drawn over the video so it shows on light frames */
 body .tile .art::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); }
 html[data-theme="dark"] body .tile .art::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+
+/* Text colours as on jerryddi.com/work/exa: #000 headings, #928d8d body and subtext */
+:root { --text: #928d8d; --body: #928d8d; }

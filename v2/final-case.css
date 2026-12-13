@@ -408,7 +408,7 @@ html, body { background: var(--bg); }
 .craft-page .craft-cap b { font-weight: 500; color: #000; }
 .craft-page .craft-cap span { color: #928d8d; }
 .craft-page .craft-cap span::before { content: "\00B7"; margin: 0 8px; }
-.craft-page .craft-desc { margin: 6px 0 0; max-width: 40em; font: 400 14px/23px "Geist", system-ui, sans-serif; color: #747070; }
+.craft-page .craft-desc { margin: 6px 0 0; max-width: 40em; font: 400 14px/23px "Geist", system-ui, sans-serif; color: #928d8d; }
 
 /* Visual craft pages, v2: each project is a numbered section (heading and label on top, pictures below) */
 .craft-page .craft-list { display: grid; gap: 96px; margin-top: 72px; }
@@ -417,7 +417,7 @@ html, body { background: var(--bg); }
 .craft-page .craft-h span { font: 400 16px/26px "Geist", system-ui, sans-serif; font-style: normal; color: #928d8d; }
 .craft-page .craft-h span::after { content: "/"; margin: 0 10px 0 8px; color: #c9c9c2; }
 .craft-page .craft-sub { margin: 6px 0 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #928d8d; }
-.craft-page .craft-desc { margin: 10px 0 0; max-width: 40em; font: 400 14px/23px "Geist", system-ui, sans-serif; color: #747070; }
+.craft-page .craft-desc { margin: 10px 0 0; max-width: 40em; font: 400 14px/23px "Geist", system-ui, sans-serif; color: #928d8d; }
 .craft-page .craft-shots { display: grid; gap: 16px; margin-top: 24px; }
 .craft-page .craft-shots .craft-art { margin: 0; }
 
@@ -444,14 +444,14 @@ html, body { background: var(--bg); }
 .blog .ct-stats li { display: grid; align-content: start; gap: 6px; padding: 20px 20px 20px 0; }
 .blog .ct-stats li + li { padding-left: 20px; border-left: 1px solid var(--line); }
 .blog .ct-stats b { font: italic 400 40px/1 "Libre Baskerville", Georgia, serif; color: #c4400f; letter-spacing: -0.01em; }
-.blog .ct-stats span { font: 400 14px/1.5 "Geist", system-ui, sans-serif; color: #747070; }
+.blog .ct-stats span { font: 400 14px/1.5 "Geist", system-ui, sans-serif; color: #928d8d; }
 @media (max-width: 600px) { .blog .ct-stats { grid-template-columns: 1fr; } .blog .ct-stats li, .blog .ct-stats li + li { padding: 16px 0; border-left: 0; } .blog .ct-stats li + li { border-top: 1px solid var(--line); } }
 .blog .ct-compare { margin: 28px 0 0; overflow-x: auto; }
 .blog .ct-compare table { width: 100%; border-collapse: collapse; font: 400 14px/1.45 "Geist", system-ui, sans-serif; }
 .blog .ct-compare th, .blog .ct-compare td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .blog .ct-compare thead th { font-weight: 500; color: #000; border-bottom-color: rgba(21, 21, 21, .25); }
 .blog .ct-compare tbody th { font-weight: 400; color: #928d8d; width: 34%; }
-.blog .ct-compare td { color: #747070; }
+.blog .ct-compare td { color: #928d8d; }
 .blog .ct-compare td.good { color: #000; }
 .blog .ct-compare td.good::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 0; border-radius: 50%; background: #2f9e6a; }
 
@@ -683,3 +683,6 @@ html[data-theme="dark"] body.blog .shot-ui:is(.mist, .dawn, .fog) > img { box-sh
 /* Bigger media: thinner 2.5% gradient border */
 body.blog .shot-ui:is(.mist, .dawn, .fog), body.blog .shot-ui:is(.mist, .dawn, .fog):has(> video) { padding: 2.5%; }
 @media (max-width: 640px) { body.blog .shot-ui:is(.mist, .dawn, .fog), body.blog .shot-ui:is(.mist, .dawn, .fog):has(> video) { padding: 3%; } }
+
+/* Text colours as on jerryddi.com/work/exa: #000 headings, #928d8d body and subtext */
+:root { --text: #928d8d; --body: #928d8d; }
