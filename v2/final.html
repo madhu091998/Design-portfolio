@@ -51,10 +51,8 @@
       <p>I'm currently designing at <a href="https://www.everstage.com" target="_blank" rel="noopener">Everstage</a>. Lately, I've been exploring how to solve problems using AI, design for it, and work with it, while keeping people at the heart of the experience.</p>
       <p>Previously at <a href="https://lollypop.design" target="_blank" rel="noopener">Lollypop Design Studio</a>.</p>
     </div>
-    <!-- Irises: a watercolour that paints itself in, stroke by stroke. Click it to paint another. -->
-    <figure class="iris">
-      <div class="iris-sheet" id="iris-sheet" role="button" tabindex="0" aria-label="A watercolour of an iris garden, painting itself in. Click to paint another." data-cursor="Paint another"></div>
-    </figure>
+    <!-- A little lakeside in coloured ASCII, cycling through the seasons -->
+    <figure class="ascii-scene"><canvas id="ascii-scene" role="img" aria-label="An animated lakeside drawn in coloured ASCII characters, moving through spring, summer, autumn and winter."></canvas></figure>
   </header>
 
   <section class="sec" id="work" aria-labelledby="work-h">
@@ -604,45 +602,20 @@
       var sx = x, sy = y; x = cx; y = cy; render(); x = sx; y = sy;
       raf = active ? requestAnimationFrame(frame) : 0;
     }
-    /* the painting only takes a click once it has finished */
-    function ready(t) { return !t.classList.contains("iris-sheet") || t.classList.contains("done"); }
     document.querySelectorAll("a.tile, [data-cursor]").forEach(function (t) {
       t.addEventListener("mouseenter", function (e) {
         label.textContent = t.dataset.cursor || (t.closest("#work") ? "View case study" : "View project");
         tag.classList.toggle("plain", !!t.dataset.cursor);
         w = tag.offsetWidth; h = tag.offsetHeight;
         if (!active) { x = cx = e.clientX; y = cy = e.clientY; var sx = x, sy = y; render(); }
-        active = t; tag.classList.toggle("on", ready(t));
+        active = t; tag.classList.add("on");
         if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
       });
-      t.addEventListener("mousemove", function (e) { x = e.clientX; y = e.clientY; if (active === t) tag.classList.toggle("on", ready(t)); });
+      t.addEventListener("mousemove", function (e) { x = e.clientX; y = e.clientY; });
       t.addEventListener("mouseleave", function () { if (active === t) { active = null; tag.classList.remove("on"); } });
     });
   })();
-  /* Irises: load the painting libraries once the page has settled, then let it paint itself in */
-  (function () {
-    var sheet = document.getElementById("iris-sheet"); if (!sheet) return;
-    var fig = sheet.closest(".iris");
-    function add(src, next) {
-      var s = document.createElement("script"); s.src = src;
-      s.onload = next; s.onerror = function () { fig.classList.add("failed"); };
-      document.body.appendChild(s);
-    }
-    function go() {
-      add("../assets/vendor/p5-2.3.3.min.js", function () {
-        add("../assets/vendor/p5.brush-2.2.2.js", function () {
-          add("../assets/js/irises.js", function () { new p5(); });
-        });
-      });
-    }
-    function whenVisible() {
-      if (!("IntersectionObserver" in window)) return go();
-      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } });
-      io.observe(sheet);
-    }
-    if (document.readyState === "complete") setTimeout(whenVisible, 700);
-    else window.addEventListener("load", function () { setTimeout(whenVisible, 700); });
-  })();
   </script>
+  <script src="../assets/js/ascii-lake.js" defer></script>
 </body>
 </html>
