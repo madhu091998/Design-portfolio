@@ -65,7 +65,7 @@
   }
 
   /* ---------- buffers ---------- */
-  var VT = 0, VS = 1, cols = 0, rows = 0, pitch = 0, small, sctx, img, R, G, B, GL, NA, NB, NC, MT1, MT2, FT, SH;
+  var EDGE, KEEP, VT = 0, VS = 1, cols = 0, rows = 0, pitch = 0, small, sctx, img, R, G, B, GL, NA, NB, NC, MT1, MT2, FT, SH;
   var HOR = 0.565, SUN_X = 1.42, SUN_Y = 0.24;
 
   function layout() {
@@ -77,13 +77,21 @@
     cv.width = cols * pitch; cv.height = rows * pitch;
     small = document.createElement("canvas"); small.width = cols; small.height = rows;
     sctx = small.getContext("2d"); img = sctx.createImageData(cols, rows);
-    VS = Math.min(1, 2 * rows / cols); VT = Math.max(0, 0.525 - VS / 2);
+    VS = Math.min(1, 2 * rows / cols); VT = Math.max(0, 0.54 - VS / 2);
     var n = cols * rows;
     R = new Float32Array(n); G = new Float32Array(n); B = new Float32Array(n); GL = new Float32Array(n);
     NA = new Float32Array(n); NB = new Float32Array(n); NC = new Float32Array(n);
     for (var y = 0, i = 0; y < rows; y++) for (var x = 0; x < cols; x++, i++) {
       var X = ((x + 0.5) / cols) * 2, v = VT + ((y + 0.5) / rows) * VS;
       NA[i] = fbm(X * 3, v * 6); NB[i] = vn(X * 80, v * 40); NC[i] = fbm(X * 9 + 3, v * 14);
+    }
+    // edges: the dots thin out and dissolve into the page, along a slightly ragged line
+    EDGE = new Float32Array(n); KEEP = new Uint8Array(n);
+    for (y = 0, i = 0; y < rows; y++) for (x = 0; x < cols; x++, i++) {
+      var ed = Math.min(Math.min(x + 0.5, cols - x - 0.5) / rows * 0.75, Math.min(y + 0.5, rows - y - 0.5) / rows);
+      ed += (fbm(x / rows * 5, y / rows * 5) - 0.5) * 0.06 + (vn(x * 0.9, y * 0.9) - 0.5) * 0.015;
+      var f = sm(0.0, 0.11, ed);
+      EDGE[i] = f; KEEP[i] = hash(x + 17, y + 91) < Math.pow(f, 0.8) ? 1 : 0;
     }
     MT1 = new Float32Array(cols); MT2 = new Float32Array(cols); FT = new Float32Array(cols); SH = new Float32Array(cols);
     for (x = 0; x < cols; x++) {
@@ -98,7 +106,7 @@
     // the dot grid: dark gutters around each square
     var tile = document.createElement("canvas"); tile.width = pitch; tile.height = pitch;
     var tc = tile.getContext("2d"), gut = Math.max(1, Math.round(pitch * 0.2));
-    tc.fillStyle = "rgba(20,14,6,0.36)"; tc.fillRect(0, 0, pitch, pitch); tc.clearRect(0, 0, pitch - gut, pitch - gut);
+    tc.fillStyle = "rgb(252,252,252)"; tc.fillRect(0, 0, pitch, pitch); tc.clearRect(0, 0, pitch - gut, pitch - gut);
     grid = ctx.createPattern(tile, "repeat");
     return true;
   }
@@ -110,7 +118,7 @@
     var k = sm(0, HOR, v), r, g, b;
     r = P.skyTop[0] + (P.skyHor[0] - P.skyTop[0]) * k; g = P.skyTop[1] + (P.skyHor[1] - P.skyTop[1]) * k; b = P.skyTop[2] + (P.skyHor[2] - P.skyTop[2]) * k;
     var dx = X - SUN_X, dy = (v - SUN_Y) * 1.3, d2 = dx * dx + dy * dy;
-    var glow = Math.exp(-d2 * 6) * 0.42 + Math.exp(-d2 * 40) * 0.45 + Math.exp(-d2 * 500) * 0.8;
+    var glow = Math.exp(-d2 * 8) * 0.32 + Math.exp(-d2 * 50) * 0.4 + Math.exp(-d2 * 500) * 0.8;
     // soft clouds drifting
     var c = sm(0.5, 0.85, fbm(X * 1.3 + t * 0.012, v * 4.5 + 1)) * (1 - sm(0.15, 0.4, v)) * 0.4;
     r += (P.mist[0] - r) * c; g += (P.mist[1] - g) * c; b += (P.mist[2] - b) * c;
@@ -375,13 +383,16 @@
     for (y = 0, n = 0; y < rows; y++) {
       var vy = (y + 0.5) / rows - 0.5;
       for (x = 0; x < cols; x++, n++) {
-        var vx = (x + 0.5) / cols - 0.5, vig = 1 - 0.3 * Math.pow(vx * vx * 1.1 + vy * vy * 1.6, 1.1);
+        var vx = (x + 0.5) / cols - 0.5, vig = 1;
         r = R[n] * vig; g = G[n] * vig; b = B[n] * vig;
         // golden hour: lift the shadows, warm the light, a wash of gold from the sun's side
         var lum = 0.3 * r + 0.59 * g + 0.11 * b;
-        var sx = (x + 0.5) / cols * 2 - SUN_X, sv = VT + ((y + 0.5) / rows) * VS - SUN_Y, sun = Math.exp(-(sx * sx + sv * sv) * 2.2) * 0.22;
-        r = r * 1.05 + 0.045 + lum * 0.05 + sun * 1.0; g = g * 1.03 + 0.032 + lum * 0.012 + sun * 0.78; b = b * 0.94 + 0.02 - lum * 0.025 + sun * 0.4;
+        var sx = (x + 0.5) / cols * 2 - SUN_X, sv = VT + ((y + 0.5) / rows) * VS - SUN_Y, sun = Math.exp(-(sx * sx + sv * sv) * 2.2) * 0.12;
+        r = r * 1.02 + 0.03 + lum * 0.04 + sun * 1.0; g = g * 1.0 + 0.02 + lum * 0.008 + sun * 0.78; b = b * 0.92 + 0.012 - lum * 0.03 + sun * 0.4;
         r = r * r * (3 - 2 * r) * 0.18 + r * 0.82; g = g * g * (3 - 2 * g) * 0.18 + g * 0.82; b = b * b * (3 - 2 * b) * 0.18 + b * 0.82;
+        // near the edges, fade towards the page white; dissolved dots become the page itself
+        var fw = KEEP[n] ? (1 - EDGE[n]) * 0.4 : 1;
+        r += (0.988 - r) * fw; g += (0.988 - g) * fw; b += (0.988 - b) * fw;
         d[n * 4] = cl(r) * 255; d[n * 4 + 1] = cl(g) * 255; d[n * 4 + 2] = cl(b) * 255; d[n * 4 + 3] = 255;
       }
     }
