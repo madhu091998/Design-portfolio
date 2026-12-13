@@ -841,3 +841,8 @@ body .work-hero .tile .art, body .grid.work-more .tile .art { margin-bottom: 20p
   body .work-hero .tile .art, body .grid.work-more .tile .art { margin-bottom: 18px; }
 }
 body .sec-head h2 + p { margin-top: 4px; }
+
+/* A product screenshot shown as a framed screen on the tile's colour */
+body .tile .art > img.screen { display: block; width: 84%; height: auto; border-radius: 8px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 30px -12px rgba(20,60,58,.28), 0 2px 6px rgba(20,60,58,.06); }
+@media (max-width: 600px) { body .tile .art > img.screen { width: 88%; border-radius: 5px; } }
