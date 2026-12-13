@@ -712,3 +712,11 @@ body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image:
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/silk.webp); opacity: .6; }
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { opacity: .7; }
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog):nth-of-type(even)::before { transform: scaleX(-1); }
+
+/* Much subtler orange, plus film grain on every backdrop */
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { opacity: .38; }
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog) { background: #fbf4ef; }
+body.blog .shot-ui:is(.mist, .dawn, .fog)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55; background: url(../assets/bg/grain.png) 0 0 / 80px 80px repeat; }
+.fill-cards .fc-bg { opacity: .26; }
+.fill-cards .fc.fc-a, .fill-cards .fc.fc-b { background: #fbf4ef; }
+.fill-cards .fc::after { opacity: .55; mix-blend-mode: normal; background: url(../assets/bg/grain.png) 0 0 / 80px 80px repeat; }
