@@ -827,7 +827,7 @@ html[data-theme="dark"] body .tile .badge { color: #e6e5df; background: rgba(255
 }
 
 /* Spacing pass: one 8px-based scale. Small gaps inside a group, bigger gaps between projects, biggest between sections */
-body .intro .bio { margin-top: 24px; }
+body .intro .bio { margin-top: 32px; }
 body .intro + #work, body #craft, body #about { margin-top: 96px; }
 body .sec-head { margin-bottom: 32px; }
 body .grid.work-more { margin-top: 64px; row-gap: 64px; }
