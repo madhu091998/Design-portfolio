@@ -762,7 +762,7 @@ html:not([data-theme="dark"]) body .intro .bio a { text-decoration-color: rgba(0
 body .theme-btn { display: none; }
 
 /* Cursor tag: "View case study" pill that follows the pointer, sitting to its top-left */
-.cursor-tag { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 13px; border-radius: 999px; background: rgba(17, 17, 17, .88); color: #fff; font: 500 13px/1 "Geist", system-ui, sans-serif; letter-spacing: -.005em; white-space: nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .35); opacity: 0; transform-origin: 100% 100%; transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1); scale: .85; will-change: transform; }
+.cursor-tag { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 13px; border-radius: 999px; background: rgba(17, 17, 17, .88); color: #fff; font: 500 13px/1 "Geist", system-ui, sans-serif; letter-spacing: -.005em; white-space: nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .35); opacity: 0; transform-origin: 100% 100%; transition: opacity .2s ease, scale .28s cubic-bezier(.22, 1, .36, 1); scale: .9; will-change: transform; }
 .cursor-tag.on { opacity: 1; scale: 1; }
 .cursor-tag svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: none), (pointer: coarse) { .cursor-tag { display: none; } }
