@@ -779,3 +779,11 @@ body.craft-page .page { max-width: calc(min(1200px, 100vw - 48px) + 48px); }
 body.craft-page .gallery, body.craft-page .gallery:not([data-n="1"]) { width: auto; }
 body.craft-page .gallery[data-n="1"] { max-width: 960px; }
 body.craft-page .gallery.is-masonry { gap: 24px; }
+
+/* Visual craft, project by project: heading and description on top, that project's pictures as a gallery below */
+body.craft-page .craft-project .gallery { margin-top: 24px; }
+body.craft-page .craft-project .gallery[data-n="1"] { max-width: 792px; }
+body.craft-page .craft-project .gallery[data-n="2"] { column-count: 2; }
+body.craft-page .craft-project .g-item { margin-bottom: 24px; }
+body.craft-page .craft-project .gallery.is-masonry .g-col > .g-item:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { body.craft-page .craft-project .gallery { margin-top: 20px; } body.craft-page .craft-project .g-item { margin-bottom: 16px; } body.craft-page .gallery.is-masonry { gap: 16px; } }

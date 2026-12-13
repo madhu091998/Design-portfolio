@@ -4,9 +4,8 @@
   var galleries = document.querySelectorAll(".gallery");
   if (!galleries.length) return;
   function cols(g) {
-    if (g.getAttribute("data-n") === "1") return 1;
-    var w = window.innerWidth;
-    return w <= 600 ? 1 : w <= 1180 ? 2 : 3;
+    var w = window.innerWidth, max = +g.getAttribute("data-n") || 3;
+    return Math.min(max, w <= 600 ? 1 : w <= 1180 ? 2 : 3);
   }
   function ratio(item) {
     var m = item.querySelector("img, video");
