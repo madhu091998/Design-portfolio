@@ -580,5 +580,30 @@
     sync();
   })();
 </script>
+  <script>
+  /* Cursor tag on project tiles: a "View case study" pill to the top-left of the pointer */
+  (function () {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var tag = document.createElement("div"); tag.className = "cursor-tag"; tag.setAttribute("aria-hidden", "true");
+    tag.innerHTML = '<span></span><svg viewBox="0 0 12 12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>';
+    document.body.appendChild(tag);
+    var label = tag.firstChild, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var x = 0, y = 0, cx = 0, cy = 0, raf = 0, active = null;
+    function place() { tag.style.transform = "translate(" + (cx - tag.offsetWidth - 10) + "px," + (cy - tag.offsetHeight - 10) + "px)"; }
+    function loop() { cx += (x - cx) * 0.28; cy += (y - cy) * 0.28; place(); raf = (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) ? requestAnimationFrame(loop) : 0; }
+    document.querySelectorAll("a.tile").forEach(function (t) {
+      t.addEventListener("mouseenter", function (e) {
+        active = t; label.textContent = t.closest("#work") ? "View case study" : "View project";
+        x = cx = e.clientX; y = cy = e.clientY; place(); tag.classList.add("on");
+      });
+      t.addEventListener("mousemove", function (e) {
+        x = e.clientX; y = e.clientY;
+        if (reduce) { cx = x; cy = y; place(); } else if (!raf) raf = requestAnimationFrame(loop);
+      });
+      t.addEventListener("mouseleave", function () { if (active === t) { active = null; tag.classList.remove("on"); } });
+    });
+    window.addEventListener("scroll", function () { if (!active) tag.classList.remove("on"); }, { passive: true });
+  })();
+  </script>
 </body>
 </html>
