@@ -741,3 +741,7 @@ html:not([data-theme="dark"]) body .resume-btn { background: #fbfbfa; border-col
 html[data-theme="dark"] { --ink: #f0efe9; --text: #a8a3a3; --body: #a8a3a3; --muted: #8a8585; --d-ink: #f0efe9; --d-grey: #8a8585; }
 html[data-theme="dark"], html[data-theme="dark"] body { color: var(--text); }
 body .intro :is(b, strong), body .about-text :is(b, strong) { color: var(--ink); }
+
+/* Hairline around landing media, done like rachelchen.tech: an inset 1px ring at 5% ink, drawn over the video so it shows on light frames */
+body .tile .art::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); }
+html[data-theme="dark"] body .tile .art::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
