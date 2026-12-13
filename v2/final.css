@@ -831,12 +831,12 @@ body .intro + #work, body #craft, body #about { margin-top: 96px; }
 body .sec-head { margin-bottom: 32px; }
 body .grid.work-more { margin-top: 64px; row-gap: 64px; }
 body .grid.craft.work-more { margin-top: 0; }
-body .work-hero .tile .art, body .grid.work-more .tile .art { margin-bottom: 16px; }
+body .work-hero .tile .art, body .grid.work-more .tile .art { margin-bottom: 20px; }
 @media (max-width: 760px) {
   body .intro + #work, body #craft, body #about { margin-top: 72px; }
   body .sec-head { margin-bottom: 24px; }
   body .grid.work-more { margin-top: 48px; row-gap: 48px; }
   body .grid.craft.work-more { margin-top: 0; }
-  body .work-hero .tile .art, body .grid.work-more .tile .art { margin-bottom: 14px; }
+  body .work-hero .tile .art, body .grid.work-more .tile .art { margin-bottom: 18px; }
 }
 body .sec-head h2 + p { margin-top: 4px; }
