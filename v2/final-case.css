@@ -856,3 +856,7 @@ body.craft-page .g-art.trio img { width: auto; height: 80%; transform: translate
 body.craft-page .g-art.trio img:nth-child(2) { transform: translateY(-4%); }
 @media (max-width: 600px) { body.craft-page .g-art.trio { aspect-ratio: 4 / 3; gap: 3%; } body.craft-page .g-art.trio img { height: 82%; filter: drop-shadow(0 8px 14px rgba(40, 80, 64, .18)); } }
 html[data-theme="dark"] body.craft-page .g-art.trio { background: linear-gradient(165deg, #22302a, #1b2722); }
+/* Paywall: a dark screen with square corners on a pale olive card, so we round it here */
+body.craft-page .g-art.showcase.paywall { background: radial-gradient(60% 80% at 50% 50%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%), linear-gradient(160deg, #eff2e6 0%, #e3e9d4 55%, #d7e0c5 100%); }
+body.craft-page .g-art.showcase.paywall img { border-radius: 9% / 4.2%; filter: none; box-shadow: 0 24px 48px -12px rgba(20, 40, 30, .35), 0 0 0 1px rgba(0,0,0,.06); }
+html[data-theme="dark"] body.craft-page .g-art.showcase.paywall { background: linear-gradient(160deg, #262b20, #1d2119); }
