@@ -698,7 +698,7 @@ body.blog .phase.old .shot-ui:is(.mist, .dawn, .fog) > img { filter: saturate(.8
 
 /* New experience media: one bright, soft orange backdrop (old experience keeps the cool greys) */
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog) { background: #fcf0e8; }
-body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/silk.webp); opacity: .6; }
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/silk-blue.webp); opacity: .6; }
 
 /* Why it mattered: priorities doc moved to the bottom, full width */
 .blog .why-shots > .q-card:first-child:not(.wide) { grid-column: auto; }
@@ -709,7 +709,7 @@ body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image:
 .fill-cards .fc-bg { opacity: .4; }
 .fill-cards .fc::after { opacity: .1; }
 /* New experience backdrop v2: silky orange folds with soft highlights */
-body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/silk.webp); opacity: .6; }
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/silk-blue.webp); opacity: .6; }
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { opacity: .7; }
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog):nth-of-type(even)::before { transform: scaleX(-1); }
 
@@ -720,3 +720,11 @@ body.blog .shot-ui:is(.mist, .dawn, .fog)::after { content: ""; position: absolu
 .fill-cards .fc-bg { opacity: .26; }
 .fill-cards .fc.fc-a, .fill-cards .fc.fc-b { background: #fbf4ef; }
 .fill-cards .fc::after { opacity: .55; mix-blend-mode: normal; background: url(../assets/bg/grain.png) 0 0 / 80px 80px repeat; }
+
+/* New experience: subtle blue silk instead of orange (placeholder cards follow) */
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog) { background: #f5f8fc; }
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { opacity: .5; }
+.fill-cards .fc.fc-a, .fill-cards .fc.fc-b { background: #f5f8fc; }
+.fill-cards .fc-bg { filter: hue-rotate(195deg) saturate(.75); opacity: .22; }
+.fill-cards .fc-t { color: #1c2740; }
+.fill-cards .fc-shot { box-shadow: 0 22px 44px -16px rgba(40, 60, 110, .25); }
