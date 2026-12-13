@@ -385,47 +385,47 @@ html, body { background: var(--bg); }
 :root { --aqua: #6eebff; }
 ::selection { background: rgba(110, 235, 255, .55); color: var(--ink); }
 
-/* Text colours from darinausanova.com: #17191b for text, #75797c for secondary */
-:root { --ink: #17191b; --text: #17191b; --muted: #75797c; --link: rgba(21, 21, 21, 0.25); }
-.oi .t, .oi .csv, .oi .ttl { fill: #17191b; }
-.oi .it, .oi .it.mu, .oi .lbl, .oi .lb2, .oi .mono, .oi .val { fill: #75797c; }
-.oi .val { fill: #17191b; }
-.mp-d, .blog .mp-d { color: #17191b; }
-/* Headings and leftover hard-coded text colours → Darina's #17191b / #75797c */
-.blog .hero h1, .neel .hero h1, .blog .cs-h2, .blog .cs-h3, .neel .cs-h2, .neel .cs-h3, .blog .part-h, .blog .tag em, .blog .sw-h em, .blog .sw-new { color: #17191b; }
-.blog .ex p { color: #75797c; }
-.bfaf .bfaf-c.old, .bfaf .bfaf-c.new, .bfaf .bfaf-m { color: #17191b; }
-.bfaf .bfaf-h.old, .bfaf .bfaf-h.new { color: #75797c; }
-.blog .quotes figcaption, .blog figcaption { color: #75797c; }
+/* Text colours from darinausanova.com: #000 for text, #928d8d for secondary */
+:root { --ink: #000; --text: #000; --muted: #928d8d; --link: rgba(21, 21, 21, 0.25); }
+.oi .t, .oi .csv, .oi .ttl { fill: #000; }
+.oi .it, .oi .it.mu, .oi .lbl, .oi .lb2, .oi .mono, .oi .val { fill: #928d8d; }
+.oi .val { fill: #000; }
+.mp-d, .blog .mp-d { color: #000; }
+/* Headings and leftover hard-coded text colours → Darina's #000 / #928d8d */
+.blog .hero h1, .neel .hero h1, .blog .cs-h2, .blog .cs-h3, .neel .cs-h2, .neel .cs-h3, .blog .part-h, .blog .tag em, .blog .sw-h em, .blog .sw-new { color: #000; }
+.blog .ex p { color: #928d8d; }
+.bfaf .bfaf-c.old, .bfaf .bfaf-c.new, .bfaf .bfaf-m { color: #000; }
+.bfaf .bfaf-h.old, .bfaf .bfaf-h.new { color: #928d8d; }
+.blog .quotes figcaption, .blog figcaption { color: #928d8d; }
 
 /* Visual craft pages: a simple stack of pieces, each with a "Title · label" caption like the homepage */
-.craft-page .craft-kicker { margin: 0 0 8px; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #75797c; }
+.craft-page .craft-kicker { margin: 0 0 8px; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #928d8d; }
 .craft-page .craft-list { display: grid; gap: 56px; margin-top: 48px; }
 .craft-page .craft-piece { margin: 0; }
 .craft-page .craft-art { position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 16 / 9; background: #fbfbfa; }
 .craft-page .craft-art img, .craft-page .craft-art video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .craft-page .craft-cap { display: flex; flex-wrap: wrap; align-items: baseline; margin: 20px 0 0; font: 400 14px/20px "Geist", system-ui, sans-serif; }
-.craft-page .craft-cap b { font-weight: 500; color: #17191b; }
-.craft-page .craft-cap span { color: #75797c; }
+.craft-page .craft-cap b { font-weight: 500; color: #000; }
+.craft-page .craft-cap span { color: #928d8d; }
 .craft-page .craft-cap span::before { content: "\00B7"; margin: 0 8px; }
-.craft-page .craft-desc { margin: 6px 0 0; max-width: 40em; font: 400 14px/23px "Geist", system-ui, sans-serif; color: #45494d; }
+.craft-page .craft-desc { margin: 6px 0 0; max-width: 40em; font: 400 14px/23px "Geist", system-ui, sans-serif; color: #747070; }
 
 /* Visual craft pages, v2: each project is a numbered section (heading and label on top, pictures below) */
 .craft-page .craft-list { display: grid; gap: 96px; margin-top: 72px; }
 .craft-page .craft-project { scroll-margin-top: 96px; }
-.craft-page .craft-h { display: flex; align-items: baseline; margin: 0; font: italic 400 20px/26px "Libre Baskerville", Georgia, serif; color: #17191b; }
-.craft-page .craft-h span { font: 400 16px/26px "Geist", system-ui, sans-serif; font-style: normal; color: #75797c; }
+.craft-page .craft-h { display: flex; align-items: baseline; margin: 0; font: italic 400 20px/26px "Libre Baskerville", Georgia, serif; color: #000; }
+.craft-page .craft-h span { font: 400 16px/26px "Geist", system-ui, sans-serif; font-style: normal; color: #928d8d; }
 .craft-page .craft-h span::after { content: "/"; margin: 0 10px 0 8px; color: #c9c9c2; }
-.craft-page .craft-sub { margin: 6px 0 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #75797c; }
-.craft-page .craft-desc { margin: 10px 0 0; max-width: 40em; font: 400 14px/23px "Geist", system-ui, sans-serif; color: #45494d; }
+.craft-page .craft-sub { margin: 6px 0 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #928d8d; }
+.craft-page .craft-desc { margin: 10px 0 0; max-width: 40em; font: 400 14px/23px "Geist", system-ui, sans-serif; color: #747070; }
 .craft-page .craft-shots { display: grid; gap: 16px; margin-top: 24px; }
 .craft-page .craft-shots .craft-art { margin: 0; }
 
 /* Project headings in the homepage card style: 14px "Title · label", description underneath */
-.craft-page .craft-h { display: flex; flex-wrap: wrap; align-items: baseline; font: 500 14px/20px "Geist", system-ui, sans-serif; color: #17191b; }
-.craft-page .craft-h .craft-n { margin-right: 10px; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #75797c; }
+.craft-page .craft-h { display: flex; flex-wrap: wrap; align-items: baseline; font: 500 14px/20px "Geist", system-ui, sans-serif; color: #000; }
+.craft-page .craft-h .craft-n { margin-right: 10px; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #928d8d; }
 .craft-page .craft-h .craft-n::after { content: none; }
-.craft-page .craft-h .craft-lab { font: 400 14px/20px "Geist", system-ui, sans-serif; color: #75797c; }
+.craft-page .craft-h .craft-lab { font: 400 14px/20px "Geist", system-ui, sans-serif; color: #928d8d; }
 .craft-page .craft-h .craft-lab::before { content: "\00B7"; margin: 0 8px; }
 .craft-page .craft-desc { margin: 8px 0 0; }
 .craft-page .craft-h span::after { content: none; }
@@ -444,15 +444,15 @@ html, body { background: var(--bg); }
 .blog .ct-stats li { display: grid; align-content: start; gap: 6px; padding: 20px 20px 20px 0; }
 .blog .ct-stats li + li { padding-left: 20px; border-left: 1px solid var(--line); }
 .blog .ct-stats b { font: italic 400 40px/1 "Libre Baskerville", Georgia, serif; color: #c4400f; letter-spacing: -0.01em; }
-.blog .ct-stats span { font: 400 14px/1.5 "Geist", system-ui, sans-serif; color: #45494d; }
+.blog .ct-stats span { font: 400 14px/1.5 "Geist", system-ui, sans-serif; color: #747070; }
 @media (max-width: 600px) { .blog .ct-stats { grid-template-columns: 1fr; } .blog .ct-stats li, .blog .ct-stats li + li { padding: 16px 0; border-left: 0; } .blog .ct-stats li + li { border-top: 1px solid var(--line); } }
 .blog .ct-compare { margin: 28px 0 0; overflow-x: auto; }
 .blog .ct-compare table { width: 100%; border-collapse: collapse; font: 400 14px/1.45 "Geist", system-ui, sans-serif; }
 .blog .ct-compare th, .blog .ct-compare td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.blog .ct-compare thead th { font-weight: 500; color: #17191b; border-bottom-color: rgba(21, 21, 21, .25); }
-.blog .ct-compare tbody th { font-weight: 400; color: #75797c; width: 34%; }
-.blog .ct-compare td { color: #45494d; }
-.blog .ct-compare td.good { color: #17191b; }
+.blog .ct-compare thead th { font-weight: 500; color: #000; border-bottom-color: rgba(21, 21, 21, .25); }
+.blog .ct-compare tbody th { font-weight: 400; color: #928d8d; width: 34%; }
+.blog .ct-compare td { color: #747070; }
+.blog .ct-compare td.good { color: #000; }
 .blog .ct-compare td.good::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 0; border-radius: 50%; background: #2f9e6a; }
 
 /* Balance: the feedback screenshots sit two to a row (click to enlarge), so they support the story instead of taking over the top of the page */
@@ -483,7 +483,7 @@ html, body { background: var(--bg); }
 
 /* ===== Dark theme (toggle in the top bar; html[data-theme="dark"]) ===== */
 .top-actions { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
-.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #17191b; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #000; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .theme-btn:hover { background: #fbfbfa; }
 .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .theme-btn .i-sun { display: none; }
@@ -586,7 +586,7 @@ body.blog :is(.hero h1, .cs-h2, .cs-h3, .part-h, .case-t, .ps-name, .mp-t, .sw-h
 /* Palette after starkvibes.com: warm paper, near-black ink, soft grey, warm rules, one blue accent */
 :root { --bg: #f6f6f3; --line: #e1e1db; }
 html[data-theme="dark"] { --line: #303438; }
-body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #17191b; }
+body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #000; }
 body .theme-btn:hover { background: #f0f0ec; }
 html:not([data-theme="dark"]) body .resume-btn { background: #fbfbfa; border-color: #e1e1db; }
 
@@ -597,3 +597,32 @@ html:not([data-theme="dark"]) body .oi .mk-bg { fill: #fbfbfa; }
 html:not([data-theme="dark"]) body .oi .mk-n { background: #fbfbfa; }
 html:not([data-theme="dark"]) body .oi .area { fill: #eeeeea; stroke: rgba(23, 25, 27, .12); }
 
+
+/* Column and text colours after jerryddi.com/work/exa:
+   864px column, black headings and emphasis, warm grey body (#928d8d's hue, darkened to pass 4.5:1), #928d8d labels */
+:root { --ink: #000; --text: #747070; --body: #747070; --muted: #928d8d; --d-ink: #000; --d-grey: #928d8d; }
+html[data-theme="dark"] { --ink: #f0efe9; --text: #a8a3a3; --body: #a8a3a3; --muted: #8a8585; --d-ink: #f0efe9; --d-grey: #8a8585; }
+html[data-theme="dark"], html[data-theme="dark"] body { color: var(--text); }
+.blog .page { max-width: calc(min(864px, 100vw - 48px) + 48px); }
+@media (min-width: 1181px) { .blog .page { max-width: calc(min(864px, 100vw - 500px) + 48px); } }
+.personas p, .flow-steps p, .duo p, .tpd dd, .tpd-c p, .blog .closer p,
+.blog .case-row.lite .prose p.sol, .blog .case-row.lite .prose p:not(.sol) { color: var(--text); }
+.blog .prose :is(b, strong), .blog :is(.flow-steps, .duo, .personas) :is(b, strong), .blog .cs-facts dd { color: var(--ink); }
+
+/* Pictures and videos sit on a soft panel, the image inset 28px, like the reference */
+.blog { --stage-pad: 28px; --stage: radial-gradient(70% 90% at 100% 0%, rgba(213, 62, 9, .07), transparent 70%), radial-gradient(60% 80% at 0% 100%, rgba(120, 112, 104, .09), transparent 70%), #efeeea; }
+html[data-theme="dark"] .blog { --stage: radial-gradient(70% 90% at 100% 0%, rgba(255, 138, 92, .07), transparent 70%), radial-gradient(60% 80% at 0% 100%, rgba(255, 255, 255, .03), transparent 70%), #181b1e; }
+@media (max-width: 760px) { .blog { --stage-pad: 12px; } }
+body.blog :is(.shot-ui, .shot, .phase.old .shot-ui), body.craft-page .craft-shots .craft-art {
+  padding: var(--stage-pad); border: 0; border-radius: 4px; box-shadow: none; background: var(--stage); overflow: hidden;
+}
+body.blog :is(.shot-ui, .shot) :is(img, video), body.craft-page .craft-shots .craft-art :is(img, video) {
+  border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .05), 0 12px 28px -12px rgba(0, 0, 0, .2);
+}
+html[data-theme="dark"] body.blog :is(.shot-ui, .shot) :is(img, video), html[data-theme="dark"] body.craft-page .craft-shots .craft-art :is(img, video) { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 12px 28px -12px rgba(0, 0, 0, .6); }
+.blog .shot figcaption { margin: calc(var(--stage-pad) * -1 + 12px) calc(var(--stage-pad) * -1) calc(var(--stage-pad) * -1); padding: 12px 0 0; background: var(--bg); }
+.blog .vp-bar { left: calc(var(--stage-pad) + 10px); right: calc(var(--stage-pad) + 10px); bottom: calc(var(--stage-pad) + 10px); }
+.blog .shot-ui .xp, .blog .shot .xp, .craft-page .craft-art .xp { top: calc(var(--stage-pad) + 10px); right: calc(var(--stage-pad) + 10px); }
+.blog .vp:fullscreen { padding: 0; }
+.craft-page .craft-shots { left: 0; transform: none; width: 100%; }
+.blog .prose p.eg { color: var(--text); }

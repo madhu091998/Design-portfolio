@@ -455,7 +455,7 @@ body .foot-base span, body .foot-made, body .foot-h, body .foot-col a { font-siz
 body .grid.craft .cap, body .grid.craft .cap b, body .grid.craft .cap span { font-size: 15px; line-height: 22px; letter-spacing: -0.24px; } body .grid.craft .cap b { font-weight: 550; }
 
 /* ===== Darina-style structure and colours ===== */
-:root { --d-ink: #17191b; --d-grey: #75797c; }
+:root { --d-ink: #000; --d-grey: #928d8d; }
 /* one column: intro, café and work share the same width */
 body .intro { max-width: 680px; }
 /* square photo on top, name and role underneath */
@@ -529,22 +529,22 @@ body .work-hero .cap span::before, body .grid.work-more .cap span::before { cont
 body .work-hero .cap b, body .grid.work-more .cap b { color: var(--ink); font-weight: 500; }
 body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief { color: var(--text); margin-top: 6px; }
 
-/* Text colours from darinausanova.com: #17191b for text, #75797c for secondary */
-:root { --ink: #17191b; --text: #17191b; --muted: #75797c; --link: rgba(21, 21, 21, 0.25); }
+/* Text colours from darinausanova.com: #000 for text, #928d8d for secondary */
+:root { --ink: #000; --text: #000; --muted: #928d8d; --link: rgba(21, 21, 21, 0.25); }
 
 /* Same Geist files as darinausanova.com (@fontsource/geist, static 400 + 500, OFL licence) */
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/geist-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/geist-latin-500-normal.woff2") format("woff2"); }
 body.bio-home { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
-body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief { color: #75797c; }
+body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief { color: #928d8d; }
 
 /* Section headings in the same style as the name: 16px / 24, medium, number in grey */
-body .sec-head h2 { display: flex; align-items: baseline; gap: 0; font: 500 16px/24px "Geist", system-ui, sans-serif; font-style: normal; letter-spacing: normal; color: #17191b; }
-body .sec-head h2 span { font: 400 16px/24px "Geist", system-ui, sans-serif; color: #75797c; letter-spacing: normal; }
+body .sec-head h2 { display: flex; align-items: baseline; gap: 0; font: 500 16px/24px "Geist", system-ui, sans-serif; font-style: normal; letter-spacing: normal; color: #000; }
+body .sec-head h2 span { font: 400 16px/24px "Geist", system-ui, sans-serif; color: #928d8d; letter-spacing: normal; }
 body .sec-head h2 span::after { content: "/"; margin: 0 8px 0 6px; color: #c9c9c2; }
 body .sec-head p { margin-top: 0; }
 /* Heading text back in the italic serif; sized so it optically matches the 16px number */
-body .sec-head h2 { font: italic 400 18px/24px "Libre Baskerville", Georgia, serif; color: #17191b; }
+body .sec-head h2 { font: italic 400 18px/24px "Libre Baskerville", Georgia, serif; color: #000; }
 body .sec-head h2 span { font-style: normal; }
 body .intro .bio p { text-wrap: pretty; } body .intro .bio a { text-underline-offset: 3px; text-decoration-color: rgba(21,21,21,.2); }
 
@@ -553,11 +553,11 @@ body .intro .who { display: flex; align-items: center; gap: 14px; }
 body .intro .who .avatar { width: 44px; height: 44px; margin: 0; border-radius: 50%; flex: none; }
 body .intro .who .avatar img { border-radius: 50%; }
 
-/* Third grey for body copy: #17191b headings · #45494d body · #75797c secondary */
-:root { --body: #45494d; }
+/* Third grey for body copy: #000 headings · #747070 body · #928d8d secondary */
+:root { --body: #747070; }
 body .intro .bio p, body .intro .bio a { color: var(--body); }
 body .intro .bio a { text-decoration-color: rgba(92, 92, 92, .45); }
-body .intro .bio a:hover { color: #17191b; text-decoration-color: #17191b; }
+body .intro .bio a:hover { color: #000; text-decoration-color: #000; }
 body .about-text p { color: var(--body); }
 
 /* More breathing room in multi-line paragraphs: 14px / 23px, 18px between paragraphs */
@@ -570,7 +570,7 @@ body .tile .art > * { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
 body .tile:not(.soon):not(.still):hover .art > * { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) { body .tile:hover .art > * { transform: none; } }
 body .tile .cap b { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
-body .tile:hover .cap b { text-decoration-color: #17191b; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+body .tile:hover .cap b { text-decoration-color: #000; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* One paragraph style for the whole landing page: every running-text paragraph matches the bio */
 body .sec-head p, body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief, body .about-text p {
@@ -581,18 +581,18 @@ body .about-text a, body .sec-head p a {
   color: var(--body); text-decoration: underline; text-decoration-color: rgba(92, 92, 92, .45);
   text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s ease, text-decoration-color .2s ease;
 }
-body .about-text a:hover, body .sec-head p a:hover { color: #17191b; text-decoration-color: #17191b; }
+body .about-text a:hover, body .sec-head p a:hover { color: #000; text-decoration-color: #000; }
 
 /* Cat strip under the intro: outlines in grey, as tall as the 3-line bio paragraph (3 × 23px) */
 body .intro .cat-strip { margin: 40px 0 0; }
 body .cat-strip svg { display: block; width: 100%; height: auto; max-height: 69px; overflow: visible; }
-body .cs-cat { color: #75797c; cursor: pointer; outline: none; transition: color .35s ease; }
+body .cs-cat { color: #928d8d; cursor: pointer; outline: none; transition: color .35s ease; }
 body .cs-cat use { fill: currentColor; stroke: currentColor; stroke-linejoin: round; }
 body .cs-cat .cs-hit { fill: transparent; }
 body .cs-cat .cs-ink { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.34, 1.6, .5, 1); }
 body .cs-cat:hover .cs-ink { transform: translateY(-2px); }
 body .cs-cat.cs-bump .cs-ink { animation: cs-pop .45s cubic-bezier(.34, 1.6, .5, 1); }
-body .cs-cat:focus-visible .cs-hit { stroke: #17191b; stroke-width: 1; stroke-dasharray: 2 3; rx: 4px; }
+body .cs-cat:focus-visible .cs-hit { stroke: #000; stroke-width: 1; stroke-dasharray: 2 3; rx: 4px; }
 @keyframes cs-pop { 0% { transform: translateY(-2px) scale(1); } 40% { transform: translateY(-3px) scale(1.07); } 100% { transform: translateY(-2px) scale(1); } }
 @media (prefers-reduced-motion: reduce) { body .cs-cat .cs-ink { transition: none; animation: none !important; transform: none !important; } }
 body .cat-strip .cs-meow { font: italic 400 13px/1 "Libre Baskerville", Georgia, serif; pointer-events: none; animation: cs-meow 1.2s ease-out forwards; transform-box: fill-box; transform-origin: 50% 100%; }
@@ -608,14 +608,14 @@ body .foot-cats .cs-meow { font: italic 400 15px/1 "Libre Baskerville", Georgia,
 @media (prefers-reduced-motion: reduce) { body .foot-cats .cs-meow { animation: cs-meow-still 1.2s linear forwards; } }
 
 /* Footer type in the same system as the rest of the page: serif for the one line, Geist 14px for everything else, no caps or orange */
-body .site-foot .foot-quote { font: 400 24px/30px "Libre Baskerville", Georgia, serif; letter-spacing: normal; color: #17191b; max-width: 420px; }
-body .site-foot .foot-quote em { font-style: italic; color: #75797c; }
-body .site-foot .foot-made { margin-top: 14px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #75797c; }
+body .site-foot .foot-quote { font: 400 24px/30px "Libre Baskerville", Georgia, serif; letter-spacing: normal; color: #000; max-width: 420px; }
+body .site-foot .foot-quote em { font-style: italic; color: #928d8d; }
+body .site-foot .foot-made { margin-top: 14px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #928d8d; }
 body .site-foot .foot-col { gap: 6px; text-transform: none; letter-spacing: normal; }
-body .site-foot .foot-h { margin: 0 0 4px; font: 500 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #17191b; }
-body .site-foot .foot-col a { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #75797c; }
-body .site-foot .foot-col a:hover, body .site-foot .foot-col a:focus-visible { color: #17191b; }
-body .site-foot .foot-base span { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; color: #75797c; }
+body .site-foot .foot-h { margin: 0 0 4px; font: 500 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #000; }
+body .site-foot .foot-col a { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #928d8d; }
+body .site-foot .foot-col a:hover, body .site-foot .foot-col a:focus-visible { color: #000; }
+body .site-foot .foot-base span { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; color: #928d8d; }
 
 /* A little more air between the name block and the bio */
 body .intro .bio { margin-top: 28px; }
@@ -631,7 +631,7 @@ body .intro + #work { margin-top: 64px; }
 body .intro .who { gap: 12px; }
 body .intro .who .avatar-wrap { position: relative; flex: none; width: 64px; height: 64px; margin: -8px 0 -4px -6px; }
 body .intro .who .avatar-wrap .avatar { position: absolute; left: 10px; top: 12px; width: 44px; height: 44px; box-shadow: none; }
-body .intro .who .avatar-ink { position: absolute; inset: 0; width: 64px; height: 64px; overflow: visible; fill: none; stroke: #75797c; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+body .intro .who .avatar-ink { position: absolute; inset: 0; width: 64px; height: 64px; overflow: visible; fill: none; stroke: #928d8d; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 body .intro .who .avatar-ink .fine { stroke-width: .9; }
 
 /* Visual craft laid out exactly like Selected work: one column, 16:9 pictures, "Title · label" captions */
@@ -676,7 +676,7 @@ body .cs-cat.cs-press .cs-ink { transform: translateY(-3px) scale(1.07); transit
 
 /* ===== Dark theme (toggle in the top bar; html[data-theme="dark"]) ===== */
 .top-actions { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
-.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #17191b; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #000; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .theme-btn:hover { background: #fbfbfa; }
 .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .theme-btn .i-sun { display: none; }
@@ -730,7 +730,19 @@ body :is(.sec-head h2, .foot-quote) { font-style: normal; letter-spacing: -0.01e
 /* Palette after starkvibes.com: warm paper, near-black ink, soft grey, warm rules, one blue accent */
 :root { --bg: #f6f6f3; --line: #e1e1db; }
 html[data-theme="dark"] { --line: #303438; }
-body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #17191b; }
+body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #000; }
 body .theme-btn:hover { background: #f0f0ec; }
 html:not([data-theme="dark"]) body .resume-btn { background: #fbfbfa; border-color: #e1e1db; }
 
+
+/* Column and text colours after jerryddi.com/work/exa:
+   864px column, black headings and emphasis, warm grey body (#928d8d's hue, darkened to pass 4.5:1), #928d8d labels */
+:root { --ink: #000; --text: #747070; --body: #747070; --muted: #928d8d; --d-ink: #000; --d-grey: #928d8d; }
+html[data-theme="dark"] { --ink: #f0efe9; --text: #a8a3a3; --body: #a8a3a3; --muted: #8a8585; --d-ink: #f0efe9; --d-grey: #8a8585; }
+html[data-theme="dark"], html[data-theme="dark"] body { color: var(--text); }
+@media (min-width: 761px) {
+  body .page:has(> .intro) { padding-left: max(200px, calc((100vw - 864px) / 2)); padding-right: max(24px, calc((100vw - 864px) / 2)); }
+  body .intro { max-width: 864px; }
+}
+body .intro :is(b, strong), body .about-text :is(b, strong) { color: var(--ink); }
+body :is(.sec-head, .about-text, .timeline) { max-width: none; }
