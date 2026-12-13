@@ -830,3 +830,6 @@ html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"] { col
 html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"]::after { background: var(--ink); }
 /* Single pictures run the full content width */
 body.craft-page .craft-project .gallery[data-n="1"] { max-width: none; }
+/* Superbowl: a touch taller than the picture's own ratio, trimming plain background at the sides */
+body.craft-page #superbowl .g-art { aspect-ratio: 16 / 9; }
+body.craft-page #superbowl .g-art img { height: 100%; object-fit: cover; }
