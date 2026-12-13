@@ -25,17 +25,16 @@
 
 <nav class="sidenav" aria-label="On this page">
   <a href="#top" class="on">Overview</a>
-  <a href="#why">Why it mattered</a>
-  <a href="#users">Who uses it</a>
-  <a href="#problem">Understanding the problem</a>
-  <a href="#did">What I did</a>
-  <a href="#pivot">Dropping DocuSign</a>
-  <a href="#ai">Bringing in AI</a>
-  <a href="#experience">What shipped</a>
-  <a href="#ai-wrong">When AI gets it wrong</a>
-  <a href="#approaches">What I tried first</a>
-  <a href="#changed">What changed</a>
-  <a href="#takeaway">What I took away</a>
+  <a href="#problem">The problem</a>
+  <a href="#users">Understanding the users</a>
+  <a href="#did">My role &amp; contributions</a>
+  <a href="#approaches">Approaches explored</a>
+  <a href="#pivot">Moving beyond DocuSign</a>
+  <a href="#ai">Designing the AI experience</a>
+  <a href="#experience">The redesigned workflow</a>
+  <a href="#ai-wrong">Designing for AI failures</a>
+  <a href="#changed">Outcomes &amp; customer feedback</a>
+  <a href="#takeaway">What I learned</a>
 </nav>
 
 <main class="page" id="top">
@@ -54,8 +53,8 @@
     </div>
   </header>
 
-  <section class="sec" id="why" aria-labelledby="why-h">
-    <h2 class="cs-h2 reveal" id="why-h">Why it mattered</h2>
+  <section class="sec" id="problem" aria-labelledby="problem-h">
+    <h2 class="cs-h2 reveal" id="problem-h">The problem</h2>
     <div class="prose reveal">
       <p>Enterprise customers kept running into the same problem. Admins had to gather data that already lived in Everstage, fill it into spreadsheets and upload it back, for every contract. With hundreds of salespeople and dozens of plans, that added up fast.</p>
       <p>It was starting to show up in deals. Prospects found it cumbersome in demos, customers who had switched from a competitor said it worked better there, and some didn't want to pay for extra DocuSign licences just to send contracts.</p>
@@ -72,19 +71,6 @@
       </div>
       <figcaption>Feedback from sales, customer success and customers before the revamp. Names and companies are blurred.</figcaption>
     </figure>
-  </section>
-
-  <section class="sec" id="users" aria-labelledby="users-h">
-    <h2 class="cs-h2 reveal" id="users-h">Who uses Contracts?</h2>
-    <ul class="personas reveal">
-      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><h3 class="ps-name">Admins</h3><p>People who create contract templates, prepare and send contracts, and track their progress.</p></li>
-      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><h3 class="ps-name">Salespeople</h3><p>Employees who receive contracts containing their sales targets, commissions, and other compensation details.</p></li>
-      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4"/><path d="M17.5 14.9c1.6.6 2.7 2.2 3 4.6"/></svg></span><h3 class="ps-name">Other recipients</h3><p>People like reporting managers or compensation admins who may also need to review or sign contracts.</p></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="problem" aria-labelledby="problem-h">
-    <h2 class="cs-h2 reveal" id="problem-h">Understanding the problem</h2>
     <div class="prose reveal">
       <p>The old module was mostly DocuSign inside Everstage. Admins uploaded a document there and added fields for each salesperson's details. But setting up the template was only half the work. To send contracts, they still had to:</p>
     </div>
@@ -105,8 +91,17 @@
     </div>
   </section>
 
+  <section class="sec" id="users" aria-labelledby="users-h">
+    <h2 class="cs-h2 reveal" id="users-h">Understanding the users</h2>
+    <ul class="personas reveal">
+      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><h3 class="ps-name">Admins</h3><p>People who create contract templates, prepare and send contracts, and track their progress.</p></li>
+      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><h3 class="ps-name">Salespeople</h3><p>Employees who receive contracts containing their sales targets, commissions, and other compensation details.</p></li>
+      <li><span class="ps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4"/><path d="M17.5 14.9c1.6.6 2.7 2.2 3 4.6"/></svg></span><h3 class="ps-name">Other recipients</h3><p>People like reporting managers or compensation admins who may also need to review or sign contracts.</p></li>
+    </ul>
+  </section>
+
   <section class="sec" id="did" aria-labelledby="did-h">
-    <h2 class="cs-h2 reveal" id="did-h">What I did</h2>
+    <h2 class="cs-h2 reveal" id="did-h">My role &amp; contributions</h2>
     <div class="prose reveal">
       <p>I worked on the end-to-end UX/UI redesign alongside our PM and engineering team.</p>
     </div>
@@ -118,8 +113,31 @@
     </ol>
   </section>
 
+  <section class="sec" id="approaches" aria-labelledby="approaches-h">
+    <h2 class="cs-h2 reveal" id="approaches-h">Approaches explored</h2>
+    <div class="prose reveal">
+      <p>Some early approaches changed as I understood the use cases better.</p>
+    </div>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">01</span>One flow or reusable templates?</h3>
+      <div class="prose">
+        <p>At first I put creating a contract and sending it in one flow. But if a salesperson joined mid-year, admins would have to build the whole contract again for one more person.</p>
+        <p class="sol">So templates became their own thing. Admins set one up once, send it whenever they need to, and see every contract that went out from it.</p>
+      </div>
+    </div>
+    <figure class="shot-ui sage reveal"><img src="../../assets/contracts/template-steps.webp" width="1200" height="760" loading="lazy" alt="The template setup screen: a draft contract with steps down the left for Basic details, Recipients, Document and placeholders, Data mapping, Email content, and Preview and send."></figure>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">02</span>How to fill contract details</h3>
+      <div class="prose">
+        <p>My first design let admins pick where each value came from. But values like a quarterly sales target needed several filters and calculations, which made setup complicated.</p>
+        <p class="sol">The AI being built alongside the redesign opened up a simpler approach.</p>
+      </div>
+    </div>
+    <figure class="shot-ui haze reveal"><img src="../../assets/contracts/data-mapping-frame.webp" width="2000" height="1000" loading="lazy" alt="The manual data mapping panel for a Variable pay placeholder: map it from a datasheet field or describe how to calculate it, then pick a source object and a datasheet."></figure>
+  </section>
+
   <section class="sec" id="pivot" aria-labelledby="pivot-h">
-    <h2 class="cs-h2 reveal" id="pivot-h">Dropping DocuSign</h2>
+    <h2 class="cs-h2 reveal" id="pivot-h">Moving beyond DocuSign</h2>
     <div class="prose reveal">
       <p>We started out planning to keep DocuSign and fix everything around it. A review with stakeholders in March changed that.</p>
       <p>Everstage already had its own e-sign. Moving to it meant customers stopped paying per envelope, Everstage got a new thing to charge for, and I was free to design the flow around what admins needed instead of around DocuSign's rules.</p>
@@ -128,7 +146,7 @@
   </section>
 
   <section class="sec" id="ai" aria-labelledby="ai-h">
-    <h2 class="cs-h2 reveal" id="ai-h">Bringing AI into the workflow</h2>
+    <h2 class="cs-h2 reveal" id="ai-h">Designing the AI experience</h2>
     <div class="prose reveal">
       <p>Around this time, engineering was developing Eva, Everstage's AI assistant, which could turn simple instructions into queries to fetch data.</p>
     </div>
@@ -147,7 +165,7 @@
   </section>
 
   <section class="sec" id="experience" aria-labelledby="experience-h">
-    <h2 class="cs-h2 reveal" id="experience-h">What shipped</h2>
+    <h2 class="cs-h2 reveal" id="experience-h">The redesigned workflow</h2>
     <div class="prose reveal">
       <p>Five parts, each replacing a step of the old workflow.</p>
     </div>
@@ -261,7 +279,7 @@
   </section>
 
   <section class="sec" id="ai-wrong" aria-labelledby="ai-wrong-h">
-    <h2 class="cs-h2 reveal" id="ai-wrong-h">When the AI gets it wrong</h2>
+    <h2 class="cs-h2 reveal" id="ai-wrong-h">Designing for AI failures</h2>
     <div class="prose reveal">
       <p>Eva won't always get it right. It may need more context, the data may not exist, or the lookup may fail. I designed for each of these cases instead of assuming it would always work.</p>
     </div>
@@ -291,31 +309,8 @@
     <figure class="shot-ui dawn reveal"><img src="../../assets/contracts/outdated-values.webp?v=2" width="2400" height="1347" loading="lazy" alt="Identify and refresh outdated values before sending."></figure>
   </section>
 
-  <section class="sec" id="approaches" aria-labelledby="approaches-h">
-    <h2 class="cs-h2 reveal" id="approaches-h">What I tried first</h2>
-    <div class="prose reveal">
-      <p>Some early approaches changed as I understood the use cases better.</p>
-    </div>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">01</span>One flow or reusable templates?</h3>
-      <div class="prose">
-        <p>At first I put creating a contract and sending it in one flow. But if a salesperson joined mid-year, admins would have to build the whole contract again for one more person.</p>
-        <p class="sol">So templates became their own thing. Admins set one up once, send it whenever they need to, and see every contract that went out from it.</p>
-      </div>
-    </div>
-    <figure class="shot-ui sage reveal"><img src="../../assets/contracts/template-steps.webp" width="1200" height="760" loading="lazy" alt="The template setup screen: a draft contract with steps down the left for Basic details, Recipients, Document and placeholders, Data mapping, Email content, and Preview and send."></figure>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">02</span>How to fill contract details</h3>
-      <div class="prose">
-        <p>My first design let admins pick where each value came from. But values like a quarterly sales target needed several filters and calculations, which made setup complicated.</p>
-        <p class="sol">The AI being built alongside the redesign opened up a simpler approach.</p>
-      </div>
-    </div>
-    <figure class="shot-ui haze reveal"><img src="../../assets/contracts/data-mapping-frame.webp" width="2000" height="1000" loading="lazy" alt="The manual data mapping panel for a Variable pay placeholder: map it from a datasheet field or describe how to calculate it, then pick a source object and a datasheet."></figure>
-  </section>
-
   <section class="sec" id="changed" aria-labelledby="changed-h">
-    <h2 class="cs-h2 reveal" id="changed-h">What changed</h2>
+    <h2 class="cs-h2 reveal" id="changed-h">Outcomes &amp; customer feedback</h2>
     <div class="prose reveal">
       <p>The revamp shipped in June 2026. <strong>Admins no longer prepare the same information every time they send contracts.</strong> They set things up once, let Eva fill in the values, and stay in control when it gets something wrong.</p>
       <!-- TODO: outcome numbers go here (adoption, contracts sent, time saved, deals or accounts kept) -->
@@ -345,7 +340,7 @@
   </section>
 
   <section class="sec" id="takeaway" aria-labelledby="takeaway-h">
-    <h2 class="cs-h2 reveal" id="takeaway-h">What I took away</h2>
+    <h2 class="cs-h2 reveal" id="takeaway-h">What I learned</h2>
     <div class="prose reveal">
       <p>This project taught me to think more carefully about where AI belongs in a product. One of the biggest challenges was figuring out what users should do themselves, what AI could take on, and how to bring both together without making the experience feel disconnected.</p>
       <p>I also had to think beyond the ideal scenario and design for when AI got things wrong, returned incomplete information, or couldn't finish a task. Users still needed a way to review, correct things, and move forward.</p>
