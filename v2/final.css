@@ -798,7 +798,7 @@ html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1p
 
 .cursor-tag.plain svg { display: none; }
 
-/* ASCII lakeside (replaces the cat strip) */
-body .intro .ascii-scene { margin: 64px 0 0; }
-.ascii-scene canvas { display: block; width: 100%; aspect-ratio: 2 / 1; background: #070a09; }
-@media (max-width: 520px) { body .intro .ascii-scene { margin-top: 48px; } }
+/* Lakeside: a procedural painting shown as a grid of dots (replaces the cat strip) */
+body .intro .lakeside { margin: 64px 0 0; }
+.lakeside canvas { display: block; width: 100%; aspect-ratio: 2 / 1; background: #070a09; image-rendering: pixelated; }
+@media (max-width: 520px) { body .intro .lakeside { margin-top: 48px; } }
