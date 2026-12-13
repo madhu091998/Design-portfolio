@@ -728,3 +728,10 @@ body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { opacity: .5; }
 .fill-cards .fc-bg { filter: hue-rotate(195deg) saturate(.75); opacity: .22; }
 .fill-cards .fc-t { color: #1c2740; }
 .fill-cards .fc-shot { box-shadow: 0 22px 44px -16px rgba(40, 60, 110, .25); }
+
+/* Resume button: compact black pill, matches the cursor tag */
+html:not([data-theme="dark"]) body .resume-btn { height: 34px; padding: 0 14px 0 15px; gap: 7px; border: 0; border-radius: 999px; background: #111; color: #fff; font: 500 13.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -.005em; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .08); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+html:not([data-theme="dark"]) body .resume-btn svg { width: 13px; height: 13px; stroke-width: 1.7; opacity: .85; }
+html:not([data-theme="dark"]) body .resume-btn:hover, html:not([data-theme="dark"]) body .resume-btn:focus-visible { background: #000; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .1); }
+html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1px); }
+html:not([data-theme="dark"]) body .resume-btn:focus-visible { outline: 2px solid rgba(17, 17, 17, .35); outline-offset: 2px; }

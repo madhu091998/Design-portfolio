@@ -766,3 +766,10 @@ body .theme-btn { display: none; }
 .cursor-tag.on { opacity: 1; scale: 1; }
 .cursor-tag svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: none), (pointer: coarse) { .cursor-tag { display: none; } }
+
+/* Resume button: compact black pill, matches the cursor tag */
+html:not([data-theme="dark"]) body .resume-btn { height: 34px; padding: 0 14px 0 15px; gap: 7px; border: 0; border-radius: 999px; background: #111; color: #fff; font: 500 13.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -.005em; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .08); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+html:not([data-theme="dark"]) body .resume-btn svg { width: 13px; height: 13px; stroke-width: 1.7; opacity: .85; }
+html:not([data-theme="dark"]) body .resume-btn:hover, html:not([data-theme="dark"]) body .resume-btn:focus-visible { background: #000; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .1); }
+html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1px); }
+html:not([data-theme="dark"]) body .resume-btn:focus-visible { outline: 2px solid rgba(17, 17, 17, .35); outline-offset: 2px; }
