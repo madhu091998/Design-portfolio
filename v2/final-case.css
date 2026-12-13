@@ -831,6 +831,17 @@ html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"]::afte
 /* Single pictures run the full content width */
 body.craft-page .craft-project .gallery[data-n="1"] { max-width: none; }
 /* Stack gallery: every picture full width, one under another */
-body.craft-page .gallery.stack { display: grid; gap: 24px; column-count: auto; }
+body.craft-page .gallery.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; column-count: auto; }
 body.craft-page .gallery.stack .g-item { margin: 0; }
 @media (max-width: 600px) { body.craft-page .gallery.stack { gap: 16px; } }
+
+/* Showcase card: a tall phone shot centred on a soft warm background */
+body.craft-page .g-art.showcase { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: radial-gradient(60% 80% at 50% 55%, #fff 0%, rgba(255,255,255,0) 70%), linear-gradient(160deg, #f8ece7 0%, #f3e3dc 55%, #efdcd3 100%); }
+body.craft-page .g-art.showcase img { width: auto; height: 86%; filter: drop-shadow(0 24px 40px rgba(120, 40, 20, .18)); }
+@media (max-width: 600px) { body.craft-page .g-art.showcase { aspect-ratio: 4 / 5; } body.craft-page .g-art.showcase img { height: 88%; } }
+html[data-theme="dark"] body.craft-page .g-art.showcase { background: radial-gradient(60% 80% at 50% 55%, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 70%), linear-gradient(160deg, #2a1d19, #201714); }
+/* A link inside a project description */
+body.craft-page .craft-desc a { display: inline-flex; align-items: center; gap: 3px; color: #000; text-decoration: underline; text-decoration-color: rgba(0,0,0,.25); text-underline-offset: 3px; transition: text-decoration-color .15s ease; }
+body.craft-page .craft-desc a:hover { text-decoration-color: #000; }
+body.craft-page .craft-desc a svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html[data-theme="dark"] body.craft-page .craft-desc a { color: var(--ink); text-decoration-color: rgba(255,255,255,.3); }
