@@ -787,3 +787,12 @@ body.craft-page .craft-project .gallery[data-n="2"] { column-count: 2; }
 body.craft-page .craft-project .g-item { margin-bottom: 24px; }
 body.craft-page .craft-project .gallery.is-masonry .g-col > .g-item:last-child { margin-bottom: 0; }
 @media (max-width: 600px) { body.craft-page .craft-project .gallery { margin-top: 20px; } body.craft-page .craft-project .g-item { margin-bottom: 16px; } body.craft-page .gallery.is-masonry { gap: 16px; } }
+
+/* Lead gallery: the first picture runs the full width, the rest sit two by two below it */
+body.craft-page .gallery.lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; column-count: auto; }
+body.craft-page .gallery.lead .g-item { margin: 0; }
+body.craft-page .gallery.lead .g-item:first-child { grid-column: 1 / -1; }
+@media (max-width: 600px) { body.craft-page .gallery.lead { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+/* When the two lower pictures differ in shape, --pair on the gallery gives them one shared ratio */
+body.craft-page .gallery.lead[style*="--pair"] .g-item:not(:first-child) .g-art { aspect-ratio: var(--pair); }
+body.craft-page .gallery.lead[style*="--pair"] .g-item:not(:first-child) .g-art img { height: 100%; object-fit: cover; }

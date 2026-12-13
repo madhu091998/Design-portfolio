@@ -1,7 +1,7 @@
 /* Masonry gallery: deals the cards left to right into the shortest column, so the reading order stays natural.
    Without this script the gallery falls back to CSS columns. */
 (function () {
-  var galleries = document.querySelectorAll(".gallery");
+  var galleries = document.querySelectorAll(".gallery:not(.lead)"); /* .lead galleries use a plain grid: first picture full width */
   if (!galleries.length) return;
   function cols(g) {
     var w = window.innerWidth, max = +g.getAttribute("data-n") || 3;
