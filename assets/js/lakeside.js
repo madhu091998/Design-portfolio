@@ -59,7 +59,7 @@
   }
 
   /* ---------- buffers ---------- */
-  var EDGE, KEEP, VT = 0, VS = 1, cols = 0, rows = 0, pitch = 0, small, sctx, img, R, G, B, GL, NA, NB, NC, MT1, MT2, FT, SH;
+  var EDGE, VT = 0, VS = 1, cols = 0, rows = 0, pitch = 0, small, sctx, img, R, G, B, GL, NA, NB, NC, MT1, MT2, FT, SH;
   var HOR = 0.565, SUN_X = 1.42, SUN_Y = 0.24;
 
   function layout() {
@@ -79,14 +79,18 @@
       var X = ((x + 0.5) / cols) * 2, v = VT + ((y + 0.5) / rows) * VS;
       NA[i] = fbm(X * 3, v * 6); NB[i] = vn(X * 80, v * 40); NC[i] = fbm(X * 9 + 3, v * 14);
     }
-    // edges: the dots thin out and dissolve into the page, along a slightly ragged line
-    EDGE = new Float32Array(n); KEEP = new Uint8Array(n);
+    // edges: a soft, slightly uneven fade into the page; the grid lines fade out with it
+    EDGE = new Float32Array(n);
+    var mask = document.createElement("canvas"); mask.width = cols; mask.height = rows;
+    var mctx = mask.getContext("2d"), mimg = mctx.createImageData(cols, rows);
     for (y = 0, i = 0; y < rows; y++) for (x = 0; x < cols; x++, i++) {
-      var ed = Math.min(Math.min(x + 0.5, cols - x - 0.5) / rows * 0.75, Math.min(y + 0.5, rows - y - 0.5) / rows);
-      ed += (fbm(x / rows * 5, y / rows * 5) - 0.5) * 0.06 + (vn(x * 0.9, y * 0.9) - 0.5) * 0.015;
-      var f = sm(0.0, 0.11, ed);
-      EDGE[i] = f; KEEP[i] = hash(x + 17, y + 91) < Math.pow(f, 0.8) ? 1 : 0;
+      var nz = (fbm(x / rows * 3.5, y / rows * 3.5) - 0.5) * 0.08;
+      var ex = Math.min(x + 0.5, cols - x - 0.5) / rows * 0.6 + nz, ey = Math.min(y + 0.5, rows - y - 0.5) / rows + nz;
+      var f = sm(-0.02, 0.17, ex) * sm(-0.02, 0.2, ey);       // multiplied, so the corners round off
+      EDGE[i] = f;
+      mimg.data[i * 4 + 3] = Math.pow(f, 1.6) * 255;
     }
+    mctx.putImageData(mimg, 0, 0);
     MT1 = new Float32Array(cols); MT2 = new Float32Array(cols); FT = new Float32Array(cols); SH = new Float32Array(cols);
     for (x = 0; x < cols; x++) {
       X = ((x + 0.5) / cols) * 2;
@@ -97,11 +101,15 @@
       FT[x] = HOR - 0.012 - 0.022 * (1 - tip) * (0.5 + vn(X * 26, 5)) - 0.01 * fbm(X * 4, 1);
       SH[x] = 0.79 - 0.05 * Math.exp(-Math.pow((X - 0.15) * 1.6, 2)) + 0.02 * fbm(X * 3, 6) + 0.025 * sm(1.4, 2, X);
     }
-    // the dot grid: dark gutters around each square
+    // the dot grid: thin dark lines around each square, faded out towards the edges
     var tile = document.createElement("canvas"); tile.width = pitch; tile.height = pitch;
-    var tc = tile.getContext("2d"), gut = 1;
-    tc.fillStyle = "rgb(252,252,252)"; tc.fillRect(0, 0, pitch, pitch); tc.clearRect(0, 0, pitch - gut, pitch - gut);
-    grid = ctx.createPattern(tile, "repeat");
+    var tc = tile.getContext("2d"), gut = Math.max(1, Math.round(pitch / 6));
+    tc.fillStyle = "rgba(14,11,8,0.72)"; tc.fillRect(0, 0, pitch, pitch); tc.clearRect(0, 0, pitch - gut, pitch - gut);
+    grid = document.createElement("canvas"); grid.width = cv.width; grid.height = cv.height;
+    var gc = grid.getContext("2d");
+    gc.fillStyle = gc.createPattern(tile, "repeat"); gc.fillRect(0, 0, grid.width, grid.height);
+    gc.globalCompositeOperation = "destination-in"; gc.imageSmoothingEnabled = true;
+    gc.drawImage(mask, 0, 0, cols, rows, 0, 0, grid.width, grid.height);
     return true;
   }
   var grid = null;
@@ -384,8 +392,8 @@
         var sx = (x + 0.5) / cols * 2 - SUN_X, sv = VT + ((y + 0.5) / rows) * VS - SUN_Y, sun = Math.exp(-(sx * sx + sv * sv) * 2.2) * 0.17;
         r = Math.pow(cl(r), 0.86) * 1.04 + 0.03 + lum * 0.04 + sun * 1.0; g = Math.pow(cl(g), 0.86) * 1.02 + 0.022 + lum * 0.008 + sun * 0.78; b = Math.pow(cl(b), 0.88) * 0.93 + 0.012 - lum * 0.03 + sun * 0.4;
         r = r * r * (3 - 2 * r) * 0.18 + r * 0.82; g = g * g * (3 - 2 * g) * 0.18 + g * 0.82; b = b * b * (3 - 2 * b) * 0.18 + b * 0.82;
-        // near the edges, fade towards the page white; dissolved dots become the page itself
-        var fw = KEEP[n] ? (1 - EDGE[n]) * 0.4 : 1;
+        // near the edges, fade smoothly towards the page white
+        var fw = 1 - EDGE[n];
         r += (0.988 - r) * fw; g += (0.988 - g) * fw; b += (0.988 - b) * fw;
         d[n * 4] = cl(r) * 255; d[n * 4 + 1] = cl(g) * 255; d[n * 4 + 2] = cl(b) * 255; d[n * 4 + 3] = 255;
       }
@@ -393,7 +401,7 @@
     sctx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(small, 0, 0, cols, rows, 0, 0, cv.width, cv.height);
-    ctx.fillStyle = grid; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(grid, 0, 0);
   }
 
   var SB = null;
