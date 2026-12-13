@@ -775,7 +775,7 @@ html[data-theme="dark"] .craft-page .g-art { background: rgba(255,255,255,.04); 
 .craft-page .gallery.is-masonry .g-item { display: block; }
 
 /* Visual craft pages have no side nav: the page is centred and wider so the gallery has room */
-body.craft-page .page { max-width: calc(min(1200px, 100vw - 48px) + 48px); }
+body.craft-page .page { max-width: calc(min(1080px, 100vw - 48px) + 48px); }
 body.craft-page .gallery, body.craft-page .gallery:not([data-n="1"]) { width: auto; }
 body.craft-page .gallery[data-n="1"] { max-width: 960px; }
 body.craft-page .gallery.is-masonry { gap: 24px; }
@@ -848,4 +848,4 @@ html[data-theme="dark"] body.craft-page .craft-desc a { color: var(--ink); text-
 
 /* Visual craft side nav: just the project numbers, in the margin beside the wide page */
 body.craft-page .craft-nav { left: 48px; gap: 6px; font-variant-numeric: tabular-nums; }
-@media (min-width: 1181px) { body.craft-page .page { max-width: calc(min(1200px, 100vw - 192px) + 48px); } }
+@media (min-width: 1181px) { body.craft-page .page { max-width: calc(min(1080px, 100vw - 192px) + 48px); } }
