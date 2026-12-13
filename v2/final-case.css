@@ -703,3 +703,8 @@ body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image:
 /* Why it mattered: priorities doc moved to the bottom, full width */
 .blog .why-shots > .q-card:first-child:not(.wide) { grid-column: auto; }
 .blog .why-shots > .q-card.wide { grid-column: 1 / -1; }
+
+/* Fill cards: much softer gradient (same ribbon, faded into a light peach) */
+.fill-cards .fc.fc-a, .fill-cards .fc.fc-b { background: #fcf0e8; }
+.fill-cards .fc-bg { opacity: .4; }
+.fill-cards .fc::after { opacity: .1; }
