@@ -695,3 +695,7 @@ body.blog .shot-ui:is(.mist, .dawn, .fog) > :is(img, video) { box-shadow: 0 14px
 /* Screenshots can have transparent rounded window corners: no white fill, shadow follows their shape */
 body.blog .shot-ui:is(.mist, .dawn, .fog) > img { background: none; box-shadow: none; filter: drop-shadow(0 10px 16px rgba(40, 44, 48, .12)); }
 body.blog .phase.old .shot-ui:is(.mist, .dawn, .fog) > img { filter: saturate(.8) drop-shadow(0 10px 16px rgba(40, 44, 48, .12)); }
+
+/* New experience media: one bright, soft orange backdrop (old experience keeps the cool greys) */
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog) { background: #fcf0e8; }
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/glow.webp); opacity: .55; }
