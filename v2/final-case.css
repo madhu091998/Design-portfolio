@@ -907,3 +907,9 @@ html[data-theme="dark"] body.craft-page .g-art.sticker { background: var(--bg); 
   body.craft-page .g-art.sticker img { max-width: 72%; max-height: 64%; }
   body.craft-page .g-art.sticker.wide img { max-width: 86%; }
 }
+
+/* Two posters side by side, no shadow */
+body.craft-page .gallery.stack.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+body.craft-page .gallery.duo .g-art.showcase.art-piece { aspect-ratio: 4 / 5; }
+body.craft-page .gallery.duo .g-art.showcase.art-piece img { height: 84%; box-shadow: none; }
+@media (max-width: 600px) { body.craft-page .gallery.stack.duo { grid-template-columns: minmax(0, 1fr); gap: 0; } }
