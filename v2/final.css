@@ -1,7 +1,7 @@
 /* "Final" version: the Bio layout with the danmiloch.com palette.
    White page, warm grey-brown text, dark brown ink, one orange-red accent. */
 :root {
-  --bg: #f9f9f7;
+  --bg: #fcfcfc;
   --ink: #3e3728;
   --text: #766e5d;
   --muted: #958c7a;
@@ -728,7 +728,7 @@ html[data-theme="dark"] body .timeline li .when.is-now { color: var(--accent); }
 body :is(.sec-head h2, .foot-quote) { font-style: normal; letter-spacing: -0.01em; }
 
 /* Palette after starkvibes.com: warm paper, near-black ink, soft grey, warm rules, one blue accent */
-:root { --bg: #f9f9f7; --line: #e1e1db; }
+:root { --bg: #fcfcfc; --line: #e1e1db; }
 html[data-theme="dark"] { --line: #303438; }
 body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #000; }
 body .theme-btn:hover { background: #f0f0ec; }

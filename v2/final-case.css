@@ -1,7 +1,7 @@
 /* Contracts case study for the "Final" version: same palette as final.html
    (danmiloch.com colours: white page, warm grey-brown text, dark brown ink, orange-red accent). */
 :root {
-  --bg: #f9f9f7;
+  --bg: #fcfcfc;
   --ink: #3e3728;
   --text: #766e5d;
   --muted: #958c7a;
@@ -584,7 +584,7 @@ html[data-theme="dark"] body .try-card .try-btn span { color: #f0efe9; }
 body.blog :is(.hero h1, .cs-h2, .cs-h3, .part-h, .case-t, .ps-name, .mp-t, .sw-h em, .tag em, .craft-page h1, .closer p, .foot-quote) { font-style: normal; letter-spacing: -0.01em; }
 
 /* Palette after starkvibes.com: warm paper, near-black ink, soft grey, warm rules, one blue accent */
-:root { --bg: #f9f9f7; --line: #e1e1db; }
+:root { --bg: #fcfcfc; --line: #e1e1db; }
 html[data-theme="dark"] { --line: #303438; }
 body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #000; }
 body .theme-btn:hover { background: #f0f0ec; }
