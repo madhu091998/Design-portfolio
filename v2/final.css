@@ -809,3 +809,13 @@ body .intro .iris { margin: 64px 0 0; }
 .iris.failed { display: none; }
 @media (max-width: 520px) { body .intro .iris { margin-top: 48px; } .iris-sheet { padding: 6px; } .iris-sheet::before { inset: 6px; } }
 .cursor-tag.plain svg { display: none; }
+
+/* Irises v2: no sheet, no caption; the painting's edges fade softly into the page */
+.iris-sheet { padding: 0; background: none; box-shadow: none; aspect-ratio: 2 / 1;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%, #000 80%, transparent 100%);
+  mask-composite: intersect; }
+.iris-sheet::before { display: none; }
+.iris-sheet:focus-visible { box-shadow: none; outline: 2px solid rgba(17, 17, 17, .25); outline-offset: 4px; }
+@media (max-width: 520px) { .iris-sheet { padding: 0; } }
