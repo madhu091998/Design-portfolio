@@ -196,7 +196,10 @@
       </div>
       <figure class="shot-ui"><video src="../../assets/contracts/new-prefilled.mp4" poster="../../assets/contracts/new-prefilled-poster.jpg" width="1600" height="892" autoplay muted loop playsinline preload="metadata" aria-label="Choosing a commonly used placeholder with pre-filled instructions."></video></figure>
       <p class="step-l">More ways to fill placeholders</p>
-      <figure class="shot-ui"><img src="../../assets/contracts/fill-options.webp?v=2" width="2064" height="1372" loading="lazy" alt="Two other ways to fill a placeholder: upload or enter values, or set a default value."></figure>
+      <figure class="fill-cards">
+        <div class="fc fc-a"><p class="fc-t">Upload or enter values</p><div class="fc-shot"><img src="../../assets/contracts/fill-upload.webp" width="1000" height="1435" loading="lazy" alt="Placeholder settings with Upload or enter values selected. A note says values can be uploaded or entered while sending envelopes."></div></div>
+        <div class="fc fc-b"><p class="fc-t">Set a default value</p><div class="fc-shot"><img src="../../assets/contracts/fill-default.webp" width="1000" height="1435" loading="lazy" alt="Placeholder settings with Set a default value selected. A note says the value applies to all primary recipients."></div></div>
+      </figure>
     </div>
   </div>
   <div class="part reveal">
@@ -491,7 +494,7 @@
       }
       lb.hidden = false; document.documentElement.classList.add("lb-open"); lb.querySelector(".lb-close").focus();
     }
-    document.querySelectorAll(".shot-ui, .old-flow, .quotes .q-card").forEach(function (fig) {
+    document.querySelectorAll(".shot-ui, .old-flow, .quotes .q-card, .fill-cards .fc").forEach(function (fig) {
       var b = document.createElement("button"); b.type = "button"; b.className = "xp"; b.setAttribute("aria-label", "Expand"); b.innerHTML = EXP;
       b.addEventListener("click", function (e) { e.stopPropagation(); open(fig, b); });
       fig.appendChild(b);
