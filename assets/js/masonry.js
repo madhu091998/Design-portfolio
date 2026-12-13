@@ -6,7 +6,7 @@
   if (cur && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, cur.offsetLeft + cur.offsetWidth - tabs.clientWidth);
 })();
 (function () {
-  var galleries = document.querySelectorAll(".gallery:not(.lead)"); /* .lead galleries use a plain grid: first picture full width */
+  var galleries = document.querySelectorAll(".gallery:not(.lead):not(.stack)"); /* .lead and .stack galleries use a plain grid */
   if (!galleries.length) return;
   function cols(g) {
     var w = window.innerWidth, max = +g.getAttribute("data-n") || 3;
