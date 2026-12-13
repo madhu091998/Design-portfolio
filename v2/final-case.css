@@ -828,3 +828,5 @@ body.craft-page .craft-list { margin-top: 56px; }
 html[data-theme="dark"] body.craft-page .craft-tabs { border-color: var(--line); }
 html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"] { color: var(--ink); }
 html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"]::after { background: var(--ink); }
+/* Single pictures run the full content width */
+body.craft-page .craft-project .gallery[data-n="1"] { max-width: none; }
