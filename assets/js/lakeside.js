@@ -84,9 +84,10 @@
     var mask = document.createElement("canvas"); mask.width = cols; mask.height = rows;
     var mctx = mask.getContext("2d"), mimg = mctx.createImageData(cols, rows);
     for (y = 0, i = 0; y < rows; y++) for (x = 0; x < cols; x++, i++) {
-      var nz = (fbm(x / rows * 3.5, y / rows * 3.5) - 0.5) * 0.08;
+      // a torn, uneven outline: broad lobes, smaller bites, and a little grain at the very edge
+      var nz = (fbm(x / rows * 3, y / rows * 3) - 0.5) * 0.16 + (fbm(x / rows * 11 + 7, y / rows * 11 + 2) - 0.5) * 0.08 + (hash(x + 17, y + 91) - 0.5) * 0.025;
       var ex = Math.min(x + 0.5, cols - x - 0.5) / rows * 0.6 + nz, ey = Math.min(y + 0.5, rows - y - 0.5) / rows + nz;
-      var f = sm(-0.02, 0.17, ex) * sm(-0.02, 0.2, ey);       // multiplied, so the corners round off
+      var f = sm(0.0, 0.1, ex) * sm(0.0, 0.12, ey);       // multiplied, so the corners round off
       EDGE[i] = f;
       mimg.data[i * 4 + 3] = Math.pow(f, 1.6) * 255;
     }
