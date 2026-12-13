@@ -809,17 +809,16 @@ body .intro .bio a.co { display: inline-flex; align-items: center; gap: 6px; pad
 body .intro .bio a.co:hover { background: #f5f5f4; border-color: rgba(0,0,0,.12); }
 body .intro .bio a.co .co-mark { display: block; height: 13px; width: auto; flex: none; }
 
-/* Company and project type as small frosted chips in the image's bottom-left corner */
-body .tile .art > .badges { position: absolute; left: 14px; bottom: 14px; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
-body .tile:not(.soon):not(.still):hover .art > .badges { transform: none; }
+/* Company and project type as small chips, just above the project title */
+body .tile .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+body .tile .chips + .cap { margin-top: 0; padding-top: 0; }
 body .tile .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px;
-  font: 500 12px/1 "Geist", system-ui, sans-serif; letter-spacing: -0.05px; color: #232220; white-space: nowrap;
-  background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05); }
+  font: 500 12px/1 "Geist", system-ui, sans-serif; letter-spacing: -0.05px; color: #3a3936; white-space: nowrap;
+  background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 body .tile .badge.org { padding-left: 7px; }
 body .tile .badge .co-mark { display: block; height: 11px; width: auto; flex: none; }
-html[data-theme="dark"] body .tile .badge { color: #f0efe9; background: rgba(28,28,28,.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
-@media (max-width: 600px) { body .tile .art > .badges { left: 10px; bottom: 10px; gap: 5px; } body .tile .badge { height: 22px; padding: 0 7px; font-size: 11.5px; border-radius: 5px; } body .tile .badge.org { padding-left: 6px; } body .tile .badge .co-mark { height: 10px; } }
+html[data-theme="dark"] body .tile .badge { color: #e6e5df; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+@media (max-width: 600px) { body .tile .chips { gap: 5px; margin-bottom: 8px; } body .tile .badge { height: 22px; padding: 0 7px; font-size: 11.5px; border-radius: 5px; } body .tile .badge.org { padding-left: 6px; } body .tile .badge .co-mark { height: 10px; } }
 
 /* Phones: the label sits on its own line under the title, without the leading dot */
 @media (max-width: 600px) {
