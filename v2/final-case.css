@@ -698,7 +698,7 @@ body.blog .phase.old .shot-ui:is(.mist, .dawn, .fog) > img { filter: saturate(.8
 
 /* New experience media: one bright, soft orange backdrop (old experience keeps the cool greys) */
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog) { background: #fcf0e8; }
-body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/glow.webp); opacity: .55; }
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/silk.webp); opacity: .6; }
 
 /* Why it mattered: priorities doc moved to the bottom, full width */
 .blog .why-shots > .q-card:first-child:not(.wide) { grid-column: auto; }
@@ -708,3 +708,7 @@ body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image:
 .fill-cards .fc.fc-a, .fill-cards .fc.fc-b { background: #fcf0e8; }
 .fill-cards .fc-bg { opacity: .4; }
 .fill-cards .fc::after { opacity: .1; }
+/* New experience backdrop v2: silky orange folds with soft highlights */
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/silk.webp); opacity: .6; }
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { opacity: .7; }
+body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog):nth-of-type(even)::before { transform: scaleX(-1); }
