@@ -799,6 +799,7 @@ html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1p
 .cursor-tag.plain svg { display: none; }
 
 /* Lakeside: a procedural painting shown as a grid of dots (replaces the cat strip) */
-body .intro .lakeside { margin: 64px 0 0; }
+body .intro .lakeside { margin: 32px 0 0; }
+body .intro .lakeside + .bio { margin-top: 32px; }
 .lakeside canvas { display: block; width: 100%; aspect-ratio: 2.6 / 1; background: #fcfcfc; }
-@media (max-width: 520px) { body .intro .lakeside { margin-top: 48px; } }
+@media (max-width: 520px) { body .intro .lakeside { margin-top: 24px; } body .intro .lakeside + .bio { margin-top: 24px; } }
