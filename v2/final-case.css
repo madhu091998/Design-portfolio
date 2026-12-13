@@ -862,16 +862,18 @@ body.craft-page .g-art.showcase.paywall img { border-radius: 9% / 4.2%; filter: 
 html[data-theme="dark"] body.craft-page .g-art.showcase.paywall { background: linear-gradient(160deg, #262b20, #1d2119); }
 /* Brainboost card, livelier: the app's pastels as soft blobs on the sage, a faint dot grid and fine grain on top */
 body.craft-page .g-art.trio { isolation: isolate; background:
-  radial-gradient(26% 38% at 14% 22%, rgba(245, 212, 107, .38) 0%, rgba(245, 212, 107, 0) 100%),
-  radial-gradient(24% 34% at 88% 16%, rgba(240, 196, 190, .4) 0%, rgba(240, 196, 190, 0) 100%),
-  radial-gradient(30% 40% at 52% 96%, rgba(214, 196, 232, .45) 0%, rgba(214, 196, 232, 0) 100%),
-  radial-gradient(26% 36% at 92% 86%, rgba(150, 204, 212, .35) 0%, rgba(150, 204, 212, 0) 100%),
-  radial-gradient(22% 30% at 6% 88%, rgba(196, 222, 140, .35) 0%, rgba(196, 222, 140, 0) 100%),
-  linear-gradient(165deg, #d6e8de 0%, #c6dfd2 55%, #b9d6c9 100%); }
+  radial-gradient(26% 38% at 14% 22%, rgba(245, 212, 107, .16) 0%, rgba(245, 212, 107, 0) 100%),
+  radial-gradient(24% 34% at 88% 16%, rgba(240, 196, 190, .18) 0%, rgba(240, 196, 190, 0) 100%),
+  radial-gradient(30% 40% at 52% 96%, rgba(214, 196, 232, .2) 0%, rgba(214, 196, 232, 0) 100%),
+  radial-gradient(26% 36% at 92% 86%, rgba(150, 204, 212, .16) 0%, rgba(150, 204, 212, 0) 100%),
+  radial-gradient(22% 30% at 6% 88%, rgba(196, 222, 140, .16) 0%, rgba(196, 222, 140, 0) 100%),
+  linear-gradient(165deg, #e6f0ea 0%, #dce9e1 55%, #d2e3d9 100%); }
 body.craft-page .g-art.trio::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image: radial-gradient(rgba(40, 80, 64, .16) 1.2px, transparent 1.6px), url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-  background-size: 22px 22px, 180px 180px; mix-blend-mode: multiply; opacity: .3;
+  background-size: 22px 22px, 180px 180px; mix-blend-mode: multiply; opacity: .16;
   -webkit-mask-image: radial-gradient(80% 90% at 50% 50%, #000 30%, transparent 100%); mask-image: radial-gradient(80% 90% at 50% 50%, #000 30%, transparent 100%); }
 body.craft-page .g-art.trio img { position: relative; z-index: 1; }
 @media (max-width: 600px) { body.craft-page .g-art.trio::before { background-size: 14px 14px, 140px 140px; } }
 html[data-theme="dark"] body.craft-page .g-art.trio::before { opacity: .25; }
+body.craft-page .g-art.trio img { filter: drop-shadow(0 22px 36px rgba(30, 64, 50, .22)) drop-shadow(0 2px 4px rgba(30, 64, 50, .08)); }
+@media (max-width: 600px) { body.craft-page .g-art.trio img { filter: drop-shadow(0 10px 16px rgba(30, 64, 50, .2)); } }
