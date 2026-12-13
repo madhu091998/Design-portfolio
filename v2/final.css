@@ -879,3 +879,15 @@ body .tile .art.verdant .phone { z-index: 1; box-shadow: 0 24px 50px -18px rgba(
 body .tile .art > canvas.shader { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
 body .tile .art > canvas.shader.on { opacity: 1; }
 body .tile:not(.soon):not(.still):hover .art > canvas.shader, body .tile:hover .art.mock > canvas.shader { transform: none; }
+
+/* Project tiles: a small up-right arrow slides in after the title on hover */
+.tile .cap b::after {
+  content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 3px; vertical-align: -1px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 11 11 5M6 5h5v5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 11 11 5M6 5h5v5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0; transform: translate(-3px, 3px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.tile:hover .cap b::after, .tile:focus-visible .cap b::after { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .tile .cap b::after { transition: none; } }
