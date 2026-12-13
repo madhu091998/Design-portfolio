@@ -773,3 +773,9 @@ html[data-theme="dark"] .craft-page .g-art { background: rgba(255,255,255,.04); 
 .craft-page .gallery.is-masonry { display: flex; align-items: flex-start; gap: 20px; column-count: auto; }
 .craft-page .gallery.is-masonry .g-col { flex: 1 1 0; min-width: 0; }
 .craft-page .gallery.is-masonry .g-item { display: block; }
+
+/* Visual craft pages have no side nav: the page is centred and wider so the gallery has room */
+body.craft-page .page { max-width: calc(min(1200px, 100vw - 48px) + 48px); }
+body.craft-page .gallery, body.craft-page .gallery:not([data-n="1"]) { width: auto; }
+body.craft-page .gallery[data-n="1"] { max-width: 960px; }
+body.craft-page .gallery.is-masonry { gap: 24px; }
