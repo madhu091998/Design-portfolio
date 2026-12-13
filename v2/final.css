@@ -809,17 +809,15 @@ body .intro .bio a.co { display: inline-flex; align-items: center; gap: 6px; pad
 body .intro .bio a.co:hover { background: #f5f5f4; border-color: rgba(0,0,0,.12); }
 body .intro .bio a.co .co-mark { display: block; height: 13px; width: auto; flex: none; }
 
-/* Company and project type as small chips, at the right end of the title row (above the title on phones) */
-body .tile .tile-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-body .tile .tile-head .cap { flex: 1 1 auto; min-width: 0; margin: 0; }
-body .tile .chips { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; flex: none; }
+/* Company and project type as small chips, under the project description */
+body .tile .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
 body .tile .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px;
   font: 500 12px/1 "Geist", system-ui, sans-serif; letter-spacing: -0.05px; color: #3a3936; white-space: nowrap;
   background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 body .tile .badge.org { padding-left: 7px; }
 body .tile .badge .co-mark { display: block; height: 11px; width: auto; flex: none; }
 html[data-theme="dark"] body .tile .badge { color: #e6e5df; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-@media (max-width: 600px) { body .tile .tile-head { flex-direction: column-reverse; align-items: flex-start; gap: 8px; } body .tile .chips { gap: 5px; } body .tile .badge { height: 22px; padding: 0 7px; font-size: 11.5px; border-radius: 5px; } body .tile .badge.org { padding-left: 6px; } body .tile .badge .co-mark { height: 10px; } }
+@media (max-width: 600px) { body .tile .chips { gap: 5px; margin-top: 10px; } body .tile .badge { height: 22px; padding: 0 7px; font-size: 11.5px; border-radius: 5px; } body .tile .badge.org { padding-left: 6px; } body .tile .badge .co-mark { height: 10px; } }
 
 /* Phones: the label sits on its own line under the title, without the leading dot */
 @media (max-width: 600px) {
