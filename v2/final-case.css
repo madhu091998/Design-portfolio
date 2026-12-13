@@ -849,3 +849,10 @@ html[data-theme="dark"] body.craft-page .craft-desc a { color: var(--ink); text-
 /* Visual craft side nav: just the project numbers, in the margin beside the wide page */
 body.craft-page .craft-nav { left: 48px; gap: 6px; font-variant-numeric: tabular-nums; }
 @media (min-width: 1181px) { body.craft-page .page { max-width: calc(min(1080px, 100vw - 192px) + 48px); } }
+
+/* Trio card: three app screens side by side on the app's sage green, the middle one raised a little */
+body.craft-page .g-art.trio { display: flex; align-items: center; justify-content: center; gap: 4%; aspect-ratio: 16 / 9; background: radial-gradient(70% 90% at 50% 40%, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 70%), linear-gradient(165deg, #d3e5dc 0%, #c2dbcf 55%, #b4d2c5 100%); }
+body.craft-page .g-art.trio img { width: auto; height: 80%; transform: translateY(4%); filter: drop-shadow(0 18px 32px rgba(40, 80, 64, .18)); }
+body.craft-page .g-art.trio img:nth-child(2) { transform: translateY(-4%); }
+@media (max-width: 600px) { body.craft-page .g-art.trio { aspect-ratio: 4 / 3; gap: 3%; } body.craft-page .g-art.trio img { height: 82%; filter: drop-shadow(0 8px 14px rgba(40, 80, 64, .18)); } }
+html[data-theme="dark"] body.craft-page .g-art.trio { background: linear-gradient(165deg, #22302a, #1b2722); }
