@@ -893,3 +893,17 @@ body.craft-page .g-art.showcase.art-piece { aspect-ratio: 5 / 4; background: lin
 body.craft-page .g-art.showcase.art-piece img { position: relative; z-index: 1; height: 88%; border-radius: 4px; filter: none; box-shadow: 0 30px 50px -20px rgba(60, 40, 20, .3), 0 2px 6px rgba(60, 40, 20, .08); }
 @media (max-width: 600px) { body.craft-page .g-art.showcase.art-piece { aspect-ratio: 4 / 5; } body.craft-page .g-art.showcase.art-piece img { height: 86%; border-radius: 3px; } }
 html[data-theme="dark"] body.craft-page .g-art.showcase.art-piece { background: linear-gradient(165deg, #262624, #1e1e1c); }
+
+/* Sticker cards: each sticker sits centred on its own soft tint; the first one spans the row */
+body.craft-page .g-art.sticker { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--bg, #f4f4f2); }
+body.craft-page .g-art.sticker.hero { aspect-ratio: 16 / 9; }
+body.craft-page .g-art.sticker img { width: auto; height: auto; max-width: 66%; max-height: 66%; filter: drop-shadow(0 6px 14px rgba(40, 30, 20, .10)); }
+body.craft-page .g-art.sticker.hero img { max-height: 76%; }
+body.craft-page .g-art.sticker.wide img { max-width: 84%; }
+html[data-theme="dark"] body.craft-page .g-art.sticker { background: var(--bg); }
+@media (max-width: 600px) {
+  body.craft-page .gallery.lead.stickers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  body.craft-page .g-art.sticker.hero { aspect-ratio: 4 / 3; }
+  body.craft-page .g-art.sticker img { max-width: 72%; max-height: 64%; }
+  body.craft-page .g-art.sticker.wide img { max-width: 86%; }
+}
