@@ -1,6 +1,11 @@
 /* Masonry gallery: deals the cards left to right into the shortest column, so the reading order stays natural.
    Without this script the gallery falls back to CSS columns. */
 (function () {
+  /* On narrow screens the craft tabs scroll sideways: bring the current tab into view */
+  var tabs = document.querySelector(".craft-tabs"), cur = tabs && tabs.querySelector("[aria-current]");
+  if (cur && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, cur.offsetLeft + cur.offsetWidth - tabs.clientWidth);
+})();
+(function () {
   var galleries = document.querySelectorAll(".gallery:not(.lead)"); /* .lead galleries use a plain grid: first picture full width */
   if (!galleries.length) return;
   function cols(g) {

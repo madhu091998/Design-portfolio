@@ -811,3 +811,20 @@ body.craft-page .hero .craft-tabs + .intro { margin-top: 24px; }
 @media (max-width: 600px) { body.craft-page .craft-tabs { gap: 4px 6px; margin-top: 20px; } body.craft-page .craft-tabs a { font-size: 15px; line-height: 22px; } }
 html[data-theme="dark"] body.craft-page .craft-tabs a:hover { color: var(--ink); }
 html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"] { color: #111; }
+
+/* Tabs as tabs: a hairline under the row, the current tab in black with a 2px underline sitting on it */
+body.craft-page .craft-tabs { position: relative; gap: 0 28px; margin-top: 32px; border-bottom: 1px solid rgba(0,0,0,.1); }
+body.craft-page .craft-tabs a { position: relative; padding: 0 0 14px; border-radius: 0; }
+body.craft-page .craft-tabs a[aria-current="page"] { background: none; color: #000; }
+body.craft-page .craft-tabs a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #000; }
+body.craft-page .craft-tabs a:focus-visible { outline-offset: 4px; }
+body.craft-page .craft-list { margin-top: 56px; }
+@media (max-width: 600px) {
+  body.craft-page .craft-tabs { gap: 0 18px; margin-top: 24px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  body.craft-page .craft-tabs::-webkit-scrollbar { display: none; }
+  body.craft-page .craft-tabs a { flex: none; padding-bottom: 12px; font-size: 14px; line-height: 20px; }
+  body.craft-page .craft-list { margin-top: 40px; }
+}
+html[data-theme="dark"] body.craft-page .craft-tabs { border-color: var(--line); }
+html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"] { color: var(--ink); }
+html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"]::after { background: var(--ink); }
