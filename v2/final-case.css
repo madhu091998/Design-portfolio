@@ -699,3 +699,7 @@ body.blog .phase.old .shot-ui:is(.mist, .dawn, .fog) > img { filter: saturate(.8
 /* New experience media: one bright, soft orange backdrop (old experience keeps the cool greys) */
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog) { background: #fcf0e8; }
 body.blog .phase.new .shot-ui:is(.mist, .dawn, .fog)::before { background-image: url(../assets/bg/glow.webp); opacity: .55; }
+
+/* Why it mattered: priorities doc moved to the bottom, full width */
+.blog .why-shots > .q-card:first-child:not(.wide) { grid-column: auto; }
+.blog .why-shots > .q-card.wide { grid-column: 1 / -1; }
