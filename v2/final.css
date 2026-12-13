@@ -736,13 +736,8 @@ html:not([data-theme="dark"]) body .resume-btn { background: #fbfbfa; border-col
 
 
 /* Column and text colours after jerryddi.com/work/exa:
-   864px column, black headings and emphasis, warm grey body (#928d8d's hue, darkened to pass 4.5:1), #928d8d labels */
+   black headings and emphasis, warm grey body (#928d8d's hue, darkened to pass 4.5:1), #928d8d labels */
 :root { --ink: #000; --text: #747070; --body: #747070; --muted: #928d8d; --d-ink: #000; --d-grey: #928d8d; }
 html[data-theme="dark"] { --ink: #f0efe9; --text: #a8a3a3; --body: #a8a3a3; --muted: #8a8585; --d-ink: #f0efe9; --d-grey: #8a8585; }
 html[data-theme="dark"], html[data-theme="dark"] body { color: var(--text); }
-@media (min-width: 761px) {
-  body .page:has(> .intro) { padding-left: max(200px, calc((100vw - 864px) / 2)); padding-right: max(24px, calc((100vw - 864px) / 2)); }
-  body .intro { max-width: 864px; }
-}
 body .intro :is(b, strong), body .about-text :is(b, strong) { color: var(--ink); }
-body :is(.sec-head, .about-text, .timeline) { max-width: none; }
