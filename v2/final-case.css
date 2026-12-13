@@ -659,9 +659,6 @@ body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) { isolation: iso
 body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; }
 body.blog .shot-ui.mist::before { background-image: url(../assets/bg/mist.webp); }
 body.blog .shot-ui.dawn::before { background-image: url(../assets/bg/dawn.webp); }
-body.blog .shot-ui.sage::before { background-image: url(../assets/bg/sage.webp); }
-body.blog .shot-ui.haze::before { background-image: url(../assets/bg/haze.webp); }
-body.blog .shot-ui.stone::before { background-image: url(../assets/bg/stone.webp); }
 body.blog .shot-ui.fog::before { background-image: url(../assets/bg/fog.webp); }
 body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) > :is(img, video) { border-radius: 8px 0 0 0; background: #fff; box-shadow: 0 0 0 1px rgba(40, 44, 48, .08), -10px -6px 30px -14px rgba(40, 44, 48, .22); }
 html[data-theme="dark"] body.blog .shot-ui:is(.mist, .dawn, .sage, .haze, .stone, .fog) { background: #15181a; border: 0; }
