@@ -859,4 +859,5 @@ body .tile .art.haze { isolation: isolate;
     linear-gradient(115deg, #a9c3d0 0%, #93b4c3 38%, #b9cfd8 62%, #9fbccb 100%); }
 body .tile .art.haze::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-body .tile .art.haze > img.screen { position: relative; z-index: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 14px 34px -14px rgba(30,52,68,.38), 0 2px 6px rgba(30,52,68,.08); }
+body .tile .art.haze > img.screen { position: absolute; left: 7%; top: 14%; width: 132%; max-width: none; border-radius: 10px 0 0 0; transform-origin: 0 0; z-index: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 14px 34px -14px rgba(30,52,68,.38), 0 2px 6px rgba(30,52,68,.08); }
+@media (max-width: 600px) { body .tile .art.haze > img.screen { width: 132%; border-radius: 6px 0 0 0; } }
