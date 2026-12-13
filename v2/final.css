@@ -809,12 +809,18 @@ body .intro .bio a.co { display: inline-flex; align-items: center; gap: 6px; pad
 body .intro .bio a.co:hover { background: #f5f5f4; border-color: rgba(0,0,0,.12); }
 body .intro .bio a.co .co-mark { display: block; height: 13px; width: auto; flex: none; }
 
-/* Where a project was done: the company's mark and name, at the right end of the caption row */
-body .tile .cap .org { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding-left: 16px; align-self: center;
-  font: 400 14px/20px "Geist", system-ui, sans-serif; font-style: normal; color: var(--d-grey); letter-spacing: -0.1px; }
-body .tile .cap .org .co-mark { display: block; height: 12px; width: auto; flex: none; }
-html[data-theme="dark"] body .tile .cap .org { color: #a5a9ac; }
-@media (max-width: 600px) { body .tile .cap .org { order: -2; flex-basis: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; } }
+/* Company and project type as small frosted badges in the image's top-left corner */
+body .tile .art > .badges { position: absolute; top: 14px; left: 14px; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+body .tile:not(.soon):not(.still):hover .art > .badges { transform: none; }
+body .tile .badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px;
+  font: 500 12.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -0.1px; color: #2b2a28; white-space: nowrap;
+  background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+body .tile .badge.org { padding-left: 8px; }
+body .tile .badge .co-mark { display: block; height: 12px; width: auto; flex: none; }
+html[data-theme="dark"] body .tile .badge { color: #f0efe9; background: rgba(28,28,28,.66); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+@media (max-width: 600px) { body .tile .art > .badges { top: 10px; left: 10px; gap: 5px; } body .tile .badge { height: 23px; padding: 0 8px; font-size: 11.5px; } body .tile .badge.org { padding-left: 7px; } body .tile .badge .co-mark { height: 11px; } }
+
 /* Phones: the label sits on its own line under the title, without the leading dot */
 @media (max-width: 600px) {
   body .work-hero .cap span, body .grid.work-more .cap span { flex-basis: 100%; margin-top: 2px; }
