@@ -680,3 +680,6 @@ body.blog .shot-ui:is(.mist, .dawn, .fog) { padding: 4%; }
 body.blog .shot-ui:is(.mist, .dawn, .fog) > img { box-shadow: 0 0 0 1px rgba(40, 44, 48, .07), 0 14px 34px -18px rgba(40, 44, 48, .28); }
 html[data-theme="dark"] body.blog .shot-ui:is(.mist, .dawn, .fog) > img { box-shadow: 0 0 0 1px rgba(255, 255, 255, .07); }
 @media (max-width: 640px) { body.blog .shot-ui:is(.mist, .dawn, .fog) { padding: 4%; } }
+/* Bigger media: thinner 2.5% gradient border */
+body.blog .shot-ui:is(.mist, .dawn, .fog), body.blog .shot-ui:is(.mist, .dawn, .fog):has(> video) { padding: 2.5%; }
+@media (max-width: 640px) { body.blog .shot-ui:is(.mist, .dawn, .fog), body.blog .shot-ui:is(.mist, .dawn, .fog):has(> video) { padding: 3%; } }
