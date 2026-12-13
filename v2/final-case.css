@@ -753,3 +753,23 @@ html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1p
 .top-links a:hover, .top-links a:focus-visible { color: #000; }
 .top-links a + a::before { content: "\00B7"; display: inline-block; margin: 0 8px; color: #b8b4b4; }
 @media (max-width: 420px) { .top-links { margin-right: 6px; } .top-links a { font-size: 13px; } .top-links a + a::before { margin: 0 6px; } }
+
+/* Visual craft pages: a masonry gallery of cards, each with a title and a grey label underneath */
+.craft-page .gallery { margin-top: 56px; column-count: 2; column-gap: 20px; }
+.craft-page .gallery[data-n="1"] { column-count: 1; max-width: 720px; }
+.craft-page .g-item { display: inline-block; width: 100%; margin: 0 0 32px; break-inside: avoid; scroll-margin-top: 96px; }
+.craft-page .g-art { overflow: hidden; border-radius: 10px; background: #f4f4f2; cursor: zoom-in; }
+.craft-page .g-art img, .craft-page .g-art video { display: block; width: 100%; height: auto; }
+.craft-page .g-art video { cursor: auto; }
+.craft-page .g-art img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.craft-page .g-item figcaption { margin: 12px 0 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #928d8d; }
+.craft-page .g-item figcaption b { display: block; font-weight: 500; color: #000; }
+.craft-page .g-item figcaption span { display: block; }
+.craft-page .g-item figcaption em { display: block; margin-top: 6px; max-width: 34em; font: 400 13px/20px "Geist", system-ui, sans-serif; color: #928d8d; }
+@media (min-width: 1181px) { .craft-page .gallery:not([data-n="1"]) { column-count: 3; width: min(1120px, calc(100vw - 360px)); } }
+@media (max-width: 600px) { .craft-page .gallery { margin-top: 40px; column-count: 1; } .craft-page .g-item { margin-bottom: 28px; } .craft-page .g-art { border-radius: 8px; } .craft-page .g-item figcaption { margin-top: 10px; } }
+html[data-theme="dark"] .craft-page .g-item figcaption b { color: var(--ink); }
+html[data-theme="dark"] .craft-page .g-art { background: rgba(255,255,255,.04); }
+.craft-page .gallery.is-masonry { display: flex; align-items: flex-start; gap: 20px; column-count: auto; }
+.craft-page .gallery.is-masonry .g-col { flex: 1 1 0; min-width: 0; }
+.craft-page .gallery.is-masonry .g-item { display: block; }

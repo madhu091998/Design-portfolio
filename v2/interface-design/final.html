@@ -38,30 +38,14 @@
     </div>
   </header>
 
-  <!-- TODO: add more projects here. Each one is a section.craft-project: a numbered heading, a short label,
-       an optional description, then one or more pictures in .craft-shots. Add it to the side nav too. -->
-  <div class="craft-list">
-    <section class="craft-project" id="pepsico" aria-labelledby="pepsico-h">
-      <h2 class="craft-h reveal" id="pepsico-h"><span class="craft-n">01</span>Exploration for PepsiCo<span class="craft-lab">POC at Lollypop</span></h2>
-      <p class="craft-desc reveal">A proof of concept to help win PepsiCo as a client for a project at Lollypop. I tried a few different variations for it.</p>
-      <div class="craft-shots">
-      <figure class="craft-art reveal"><img src="../../assets/visual-craft/interface-design.webp" width="2048" height="1152" alt="Two phone screens: a pre-trip vehicle inspection list and a driver home screen with alerts and store visits" loading="lazy"></figure>
-      <figure class="craft-art reveal"><img src="../../assets/visual-craft/pepsico-variation-1.webp" width="2000" height="1125" alt="Another variation of the driver app: a home screen with alerts and today's store visits, and the pre-trip vehicle inspection list, in a flatter light style" loading="lazy"></figure>
-      <figure class="craft-art reveal"><img src="../../assets/visual-craft/pepsico-variation-2.webp" width="2000" height="1125" alt="Two blue variations of the driver home screen: a promotion banner, stores visited, miles and hours worked, and today's schedule with a check-in button, one with purple accents and one with orange" loading="lazy"></figure>
-      </div>
-    </section>
-    <section class="craft-project" id="superbowl" aria-labelledby="superbowl-h">
-      <h2 class="craft-h reveal" id="superbowl-h"><span class="craft-n">02</span>Superbowl player stats<span class="craft-lab">Data visualisation</span></h2>
-      <div class="craft-shots">
-      <figure class="craft-art reveal"><img src="../../assets/visual-craft/superbowl-stats.webp" width="2000" height="959" alt="A player stats dashboard on a tablet: Patrick Mahomes of the Kansas City Chiefs, with career passing numbers and charts on a dark red background" loading="lazy"></figure>
-      </div>
-    </section>
-    <section class="craft-project" id="plant-care" aria-labelledby="plant-care-h">
-      <h2 class="craft-h reveal" id="plant-care-h"><span class="craft-n">03</span>Plant care app<span class="craft-lab">Mobile app</span></h2>
-      <div class="craft-shots">
-      <figure class="craft-art reveal"><img src="../../assets/visual-craft/plant-care.webp" width="2000" height="959" alt="Three screens of a plant care app: today's care tasks, a plant profile for Ivy Rose, and choosing a type of pot" loading="lazy"></figure>
-      </div>
-    </section>
+  <!-- TODO: add more pieces here. Each one is a figure.g-item: the picture or video in .g-art, then a caption
+       with the title in <b> and a short label in <span>. Give the first piece of a project an id and add it to the side nav. -->
+  <div class="gallery" data-n="5">
+      <figure class="g-item reveal" id="pepsico"><div class="g-art"><img src="../../assets/visual-craft/interface-design.webp" width="2048" height="1152" alt="Two phone screens: a pre-trip vehicle inspection list and a driver home screen with alerts and store visits" loading="lazy"></div><figcaption><b>Exploration for PepsiCo</b><span>POC at Lollypop</span><em>A proof of concept to help win PepsiCo as a client for a project at Lollypop. I tried a few different variations for it.</em></figcaption></figure>
+      <figure class="g-item reveal"><div class="g-art"><img src="../../assets/visual-craft/pepsico-variation-1.webp" width="2000" height="1125" alt="Another variation of the driver app: a home screen with alerts and today's store visits, and the pre-trip vehicle inspection list, in a flatter light style" loading="lazy"></div><figcaption><b>Exploration for PepsiCo, variation 2</b><span>POC at Lollypop</span></figcaption></figure>
+      <figure class="g-item reveal"><div class="g-art"><img src="../../assets/visual-craft/pepsico-variation-2.webp" width="2000" height="1125" alt="Two blue variations of the driver home screen: a promotion banner, stores visited, miles and hours worked, and today's schedule with a check-in button, one with purple accents and one with orange" loading="lazy"></div><figcaption><b>Exploration for PepsiCo, variation 3</b><span>POC at Lollypop</span></figcaption></figure>
+      <figure class="g-item reveal" id="superbowl"><div class="g-art"><img src="../../assets/visual-craft/superbowl-stats.webp" width="2000" height="959" alt="A player stats dashboard on a tablet: Patrick Mahomes of the Kansas City Chiefs, with career passing numbers and charts on a dark red background" loading="lazy"></div><figcaption><b>Superbowl player stats</b><span>Data visualisation</span></figcaption></figure>
+      <figure class="g-item reveal" id="plant-care"><div class="g-art"><img src="../../assets/visual-craft/plant-care.webp" width="2000" height="959" alt="Three screens of a plant care app: today's care tasks, a plant profile for Ivy Rose, and choosing a type of pot" loading="lazy"></div><figcaption><b>Plant care app</b><span>Mobile app</span></figcaption></figure>
   </div>
 
   <footer class="cs-foot">
@@ -121,7 +105,7 @@
     document.body.appendChild(lb);
     var stage = lb.querySelector(".lb-stage"), last = null;
     function close() { stage.innerHTML = ""; lb.hidden = true; document.documentElement.classList.remove("lb-open"); if (last) last.focus(); }
-    document.querySelectorAll(".craft-shots img").forEach(function (img) {
+    document.querySelectorAll(".gallery img").forEach(function (img) {
       img.tabIndex = 0; img.setAttribute("role", "button"); img.setAttribute("aria-label", "Enlarge: " + img.alt);
       function open() {
         last = img; var i = document.createElement("img"); i.src = img.currentSrc || img.src; i.alt = img.alt; stage.appendChild(i);
@@ -149,5 +133,6 @@
     sync();
   })();
 </script>
+<script src="../../assets/js/masonry.js"></script>
 </body>
 </html>

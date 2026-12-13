@@ -36,15 +36,10 @@
     </div>
   </header>
 
-  <!-- TODO: add more projects here. Each one is a section.craft-project: a numbered heading, a short label,
-       an optional description, then one or more pictures in .craft-shots. Add it to the side nav too. -->
-  <div class="craft-list">
-    <section class="craft-project" id="dashboard" aria-labelledby="dashboard-h">
-      <h2 class="craft-h reveal" id="dashboard-h"><span class="craft-n">01</span>Marketing dashboard animation<span class="craft-lab">Motion</span></h2>
-      <div class="craft-shots">
-      <figure class="craft-art reveal"><video src="../../assets/visual-craft/motion.mp4" poster="../../assets/visual-craft/motion-poster.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="A marketing dashboard animating in: sidebar, spending and leads cards, a report chart and site performance"></video></figure>
-      </div>
-    </section>
+  <!-- TODO: add more pieces here. Each one is a figure.g-item: the picture or video in .g-art, then a caption
+       with the title in <b> and a short label in <span>. Give the first piece of a project an id and add it to the side nav. -->
+  <div class="gallery" data-n="1">
+      <figure class="g-item reveal" id="dashboard"><div class="g-art"><video src="../../assets/visual-craft/motion.mp4" poster="../../assets/visual-craft/motion-poster.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="A marketing dashboard animating in: sidebar, spending and leads cards, a report chart and site performance"></video></div><figcaption><b>Marketing dashboard animation</b><span>Motion</span></figcaption></figure>
   </div>
 
   <footer class="cs-foot">
@@ -104,7 +99,7 @@
     document.body.appendChild(lb);
     var stage = lb.querySelector(".lb-stage"), last = null;
     function close() { stage.innerHTML = ""; lb.hidden = true; document.documentElement.classList.remove("lb-open"); if (last) last.focus(); }
-    document.querySelectorAll(".craft-shots img").forEach(function (img) {
+    document.querySelectorAll(".gallery img").forEach(function (img) {
       img.tabIndex = 0; img.setAttribute("role", "button"); img.setAttribute("aria-label", "Enlarge: " + img.alt);
       function open() {
         last = img; var i = document.createElement("img"); i.src = img.currentSrc || img.src; i.alt = img.alt; stage.appendChild(i);
@@ -132,5 +127,6 @@
     sync();
   })();
 </script>
+<script src="../../assets/js/masonry.js"></script>
 </body>
 </html>
