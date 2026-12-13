@@ -800,3 +800,14 @@ body.craft-page .gallery.lead[style*="--pair"] .g-item:not(:first-child) .g-art 
 body.craft-page .g-art { position: relative; }
 body.craft-page .g-art::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); pointer-events: none; }
 html[data-theme="dark"] body.craft-page .g-art::after { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+
+/* Visual craft tabs: one per craft page, the current one filled with the accent */
+body.craft-page .craft-tabs { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 28px 0 0; }
+body.craft-page .craft-tabs a { padding: 4px 8px; border-radius: 2px; font: 400 17px/24px "Geist", system-ui, sans-serif; color: #928d8d; text-decoration: none; transition: color .15s ease; }
+body.craft-page .craft-tabs a:hover { color: #000; }
+body.craft-page .craft-tabs a[aria-current="page"] { background: var(--accent); color: #fff; }
+body.craft-page .craft-tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.craft-page .hero .craft-tabs + .intro { margin-top: 24px; }
+@media (max-width: 600px) { body.craft-page .craft-tabs { gap: 4px 6px; margin-top: 20px; } body.craft-page .craft-tabs a { font-size: 15px; line-height: 22px; } }
+html[data-theme="dark"] body.craft-page .craft-tabs a:hover { color: var(--ink); }
+html[data-theme="dark"] body.craft-page .craft-tabs a[aria-current="page"] { color: #111; }
