@@ -800,5 +800,5 @@ html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1p
 
 /* Lakeside: a procedural painting shown as a grid of dots (replaces the cat strip) */
 body .intro .lakeside { margin: 64px 0 0; }
-.lakeside canvas { display: block; width: 100%; aspect-ratio: 2.6 / 1; background: #fcfcfc; image-rendering: pixelated; }
+.lakeside canvas { display: block; width: 100%; aspect-ratio: 2.6 / 1; background: #fcfcfc; }
 @media (max-width: 520px) { body .intro .lakeside { margin-top: 48px; } }

@@ -43,24 +43,18 @@
       farTrees: "#6c5a2c", water: "#2a6f82", waterDeep: "#123f4c", grassLit: "#eac35c", grassShade: "#6a4a1e",
       larchLit: "#ffc243", larchShade: "#a2410f", larch: 0.9, pineLit: "#3f6c48", pineShade: "#1e3625",
       bark: "#3f3027", snow: 0, ice: 0, ray: 1.1, warm: 0.6
-    },
-    { // winter
-      skyTop: "#5677a3", skyHor: "#ece4d8", sun: "#fff0cc", mist: "#f0ebe4", mtnFar: "#aebfd2", mtnNear: "#8ea6c0", snowcap: 1,
-      farTrees: "#3e5564", water: "#5c8397", waterDeep: "#2b4c5e", grassLit: "#eef3fa", grassShade: "#7a90ab",
-      larchLit: "#6c5b4c", larchShade: "#2f2620", larch: 0, pineLit: "#3d6552", pineShade: "#203d33",
-      bark: "#3a3029", snow: 1, ice: 0.6, ray: 0.75, warm: 0
     }
   ];
   SEASONS.forEach(function (s) { for (var k in s) if (typeof s[k] === "string") s[k] = hx(s[k]); });
   var SEASON_S = 8;
   function params(t) {
-    var f = (t / SEASON_S) % 4, k = Math.floor(f), b = sm(0.6, 1, f - k);
-    var A = SEASONS[k], B = SEASONS[(k + 1) % 4], P = { w: [0, 0, 0, 0] };
+    var NS = SEASONS.length, f = (t / SEASON_S) % NS, k = Math.floor(f), b = sm(0.6, 1, f - k);
+    var A = SEASONS[k], B = SEASONS[(k + 1) % NS], P = { w: [0, 0, 0, 0] };
     for (var key in A) {
       var a = A[key], c = B[key];
       P[key] = Array.isArray(a) ? [a[0] + (c[0] - a[0]) * b, a[1] + (c[1] - a[1]) * b, a[2] + (c[2] - a[2]) * b] : a + (c - a) * b;
     }
-    P.w[k] = 1 - b; P.w[(k + 1) % 4] += b;
+    P.w[k] = 1 - b; P.w[(k + 1) % NS] += b;
     return P;
   }
 
@@ -73,7 +67,7 @@
     if (!w || !h) return false;
     var cell = w < 500 ? 2.5 : 3;
     cols = Math.round(w / cell); rows = Math.round(h / cell);
-    pitch = Math.max(2, Math.round((w / cols) * dpr));
+    pitch = Math.max(6, Math.round((w / cols) * dpr));
     cv.width = cols * pitch; cv.height = rows * pitch;
     small = document.createElement("canvas"); small.width = cols; small.height = rows;
     sctx = small.getContext("2d"); img = sctx.createImageData(cols, rows);
@@ -105,7 +99,7 @@
     }
     // the dot grid: dark gutters around each square
     var tile = document.createElement("canvas"); tile.width = pitch; tile.height = pitch;
-    var tc = tile.getContext("2d"), gut = Math.max(1, Math.round(pitch * 0.2));
+    var tc = tile.getContext("2d"), gut = 1;
     tc.fillStyle = "rgb(252,252,252)"; tc.fillRect(0, 0, pitch, pitch); tc.clearRect(0, 0, pitch - gut, pitch - gut);
     grid = ctx.createPattern(tile, "repeat");
     return true;
@@ -144,7 +138,7 @@
       r += (mr - r) * a; g += (mg - g) * a; b += (mb - b) * a;
     }
     // a band of luminous mist sitting on the far shore
-    var mist = Math.exp(-Math.pow((v - (HOR - 0.03)) / 0.032, 2)) * (0.45 + 0.4 * fbm(X * 2 + t * 0.03, 3));
+    var mist = Math.exp(-Math.pow((v - (HOR - 0.045)) / 0.075, 2)) * sm(0.25, 0.85, fbm(X * 2.6 + t * 0.03, v * 9 + 3)) * 0.5;
     r += (P.mist[0] - r) * mist; g += (P.mist[1] - g) * mist; b += (P.mist[2] - b) * mist;
     // far treeline
     var ft = FT[x];
@@ -387,8 +381,8 @@
         r = R[n] * vig; g = G[n] * vig; b = B[n] * vig;
         // golden hour: lift the shadows, warm the light, a wash of gold from the sun's side
         var lum = 0.3 * r + 0.59 * g + 0.11 * b;
-        var sx = (x + 0.5) / cols * 2 - SUN_X, sv = VT + ((y + 0.5) / rows) * VS - SUN_Y, sun = Math.exp(-(sx * sx + sv * sv) * 2.2) * 0.12;
-        r = r * 1.02 + 0.03 + lum * 0.04 + sun * 1.0; g = g * 1.0 + 0.02 + lum * 0.008 + sun * 0.78; b = b * 0.92 + 0.012 - lum * 0.03 + sun * 0.4;
+        var sx = (x + 0.5) / cols * 2 - SUN_X, sv = VT + ((y + 0.5) / rows) * VS - SUN_Y, sun = Math.exp(-(sx * sx + sv * sv) * 2.2) * 0.17;
+        r = Math.pow(cl(r), 0.86) * 1.04 + 0.03 + lum * 0.04 + sun * 1.0; g = Math.pow(cl(g), 0.86) * 1.02 + 0.022 + lum * 0.008 + sun * 0.78; b = Math.pow(cl(b), 0.88) * 0.93 + 0.012 - lum * 0.03 + sun * 0.4;
         r = r * r * (3 - 2 * r) * 0.18 + r * 0.82; g = g * g * (3 - 2 * g) * 0.18 + g * 0.82; b = b * b * (3 - 2 * b) * 0.18 + b * 0.82;
         // near the edges, fade towards the page white; dissolved dots become the page itself
         var fw = KEEP[n] ? (1 - EDGE[n]) * 0.4 : 1;
