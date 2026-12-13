@@ -615,16 +615,12 @@ html[data-theme="dark"], html[data-theme="dark"] body { color: var(--text); }
 /* Contracts: "More ways to fill placeholders" as two gradient cards, the screenshot bleeding off the right and bottom */
 .blog .fill-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0 0; }
 .fill-cards .fc { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 408 / 524; border-radius: 6px; }
-.fill-cards .fc::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .32; mix-blend-mode: overlay;
+.fill-cards .fc::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 180px; }
-.fill-cards .fc-a { background:
-  radial-gradient(110% 60% at 0% 0%, #0a0db0 0%, transparent 65%),
-  radial-gradient(90% 55% at 100% 100%, #dfe9fb 0%, transparent 70%),
-  linear-gradient(172deg, #1226d4 0%, #1e48df 38%, #5a8de8 72%, #cddff8 100%); }
-.fill-cards .fc-b { background:
-  radial-gradient(100% 60% at 0% 0%, #020309 0%, transparent 70%),
-  radial-gradient(90% 50% at 100% 100%, #4f79cf 0%, transparent 70%),
-  linear-gradient(176deg, #04050d 0%, #0a1450 46%, #1b3a98 80%, #3963c2 100%); }
+.fill-cards .fc { background-color: #000; }
+.fill-cards .fc-a { background-image: linear-gradient(316deg, #F7F3FF 1.3%, #F7F3FF 17.7%, #083DA9 22.12%, #083DA9 41.88%, #02006F 48.12%, #02006F 75.38%, #000000 78.5%, #000000 100%); }
+.fill-cards .fc-b { background-image: linear-gradient(44deg, #F7F3FF 1.3%, #F7F3FF 17.7%, #083DA9 22.12%, #083DA9 41.88%, #02006F 48.12%, #02006F 75.38%, #000000 78.5%, #000000 100%); }
+.fill-cards .fc-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .fill-cards .fc-t { position: relative; z-index: 1; margin: 0; padding: 12% 32px 0; font: 400 21px/1.25 "Libre Baskerville", Georgia, serif; letter-spacing: -0.01em; color: #fff; }
 .fill-cards .fc-shot { position: absolute; z-index: 1; left: 32px; right: -28px; top: 23%; bottom: 6%; overflow: hidden; border-radius: 6px 0 0 0; background: #fff; box-shadow: 0 22px 44px -14px rgba(2, 6, 40, .55), 0 0 0 1px rgba(255, 255, 255, .25); }
 .fill-cards .fc-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 95%; cursor: zoom-in; }
