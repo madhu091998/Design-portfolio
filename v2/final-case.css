@@ -916,3 +916,13 @@ body.craft-page .gallery.duo .g-art.showcase.art-piece img { height: 84%; box-sh
 body.craft-page .g-art.sticker.logo { aspect-ratio: 2 / 1; }
 body.craft-page .g-art.sticker.logo img { max-width: 72%; }
 @media (max-width: 600px) { body.craft-page .g-art.sticker.logo { aspect-ratio: 3 / 2; } body.craft-page .g-art.sticker.logo img { max-width: 84%; } }
+
+/* Animated icon grids: breathing room around each video, on the same grey as the video */
+body.craft-page .g-art.pad { padding: 5% 7%; background: #f3f3f3; }
+body.craft-page .g-art.pad video {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+          mask-composite: intersect;
+}
+body.craft-page .gallery.lead .g-item:first-child .g-art.pad { padding: 4% 9%; }
