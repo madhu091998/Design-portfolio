@@ -197,8 +197,8 @@
       <figure class="shot-ui"><video src="../../assets/contracts/new-prefilled.mp4" poster="../../assets/contracts/new-prefilled-poster.jpg" width="1600" height="892" autoplay muted loop playsinline preload="metadata" aria-label="Choosing a commonly used placeholder with pre-filled instructions."></video></figure>
       <p class="step-l">More ways to fill placeholders</p>
       <figure class="fill-cards">
-        <div class="fc fc-a" data-angle="316"><p class="fc-t">Upload or enter values</p><div class="fc-shot"><img src="../../assets/contracts/fill-upload.webp" width="1000" height="1435" loading="lazy" alt="Placeholder settings with Upload or enter values selected. A note says values can be uploaded or entered while sending envelopes."></div></div>
-        <div class="fc fc-b" data-angle="44"><p class="fc-t">Set a default value</p><div class="fc-shot"><img src="../../assets/contracts/fill-default.webp" width="1000" height="1435" loading="lazy" alt="Placeholder settings with Set a default value selected. A note says the value applies to all primary recipients."></div></div>
+        <div class="fc fc-a" data-angle="30"><p class="fc-t">Upload or enter values</p><div class="fc-shot"><img src="../../assets/contracts/fill-upload.webp" width="1000" height="1435" loading="lazy" alt="Placeholder settings with Upload or enter values selected. A note says values can be uploaded or entered while sending envelopes."></div></div>
+        <div class="fc fc-b" data-angle="30"><p class="fc-t">Set a default value</p><div class="fc-shot"><img src="../../assets/contracts/fill-default.webp" width="1000" height="1435" loading="lazy" alt="Placeholder settings with Set a default value selected. A note says the value applies to all primary recipients."></div></div>
       </figure>
     </div>
   </div>
@@ -505,14 +505,15 @@
   })();
 </script>
 <script>
-  // "Animated Mesh Gradient" (21st.dev), Ribbon Field style, drawn on a canvas behind each fill card.
-  // Stripe stops are the generator's own (softness 26); wave bends the bands across the axis; the angle sways +-28deg.
+  // "sm" gradient (21st.dev), Ribbon Field style, drawn on a canvas behind each fill card.
+  // Stripe stops are the generator's own (softness 27); wave bends the bands across the axis; the angle sways gently.
   (function () {
     var cards = document.querySelectorAll(".fill-cards .fc[data-angle]");
     if (!cards.length || !window.CanvasRenderingContext2D) return;
-    var STOPS = [[1.3, [247, 243, 255]], [17.7, [247, 243, 255]], [22.12, [8, 61, 169]], [41.88, [8, 61, 169]],
-                 [48.12, [2, 0, 111]], [75.38, [2, 0, 111]], [78.5, [0, 0, 0]], [100, [0, 0, 0]]].map(function (s) { return [s[0] / 100, s[1]]; });
-    var WAVE = 12, SOFTEN = 80, VIGNETTE = 3, CELL = 4, M = 0.12, TAU = Math.PI * 2;
+    var STOPS = [[0, [255, 126, 95]], [12.5, [255, 126, 95]], [15.88, [254, 180, 123]], [34.13, [254, 180, 123]],
+                 [40.88, [255, 202, 167]], [59.13, [255, 202, 167]], [65.88, [255, 173, 143]], [84.13, [255, 173, 143]],
+                 [87.5, [206, 106, 87]], [100, [206, 106, 87]]].map(function (s) { return [s[0] / 100, s[1]]; });
+    var WAVE = 6, SOFTEN = 0, VIGNETTE = 3, SPEED = 0.27, AMT = 0.20, DIR = 1, CELL = 4, M = 0.12, TAU = Math.PI * 2;
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     function colorAt(u, out) {
       if (u <= STOPS[0][0]) { out[0] = STOPS[0][1][0]; out[1] = STOPS[0][1][1]; out[2] = STOPS[0][1][2]; return; }
@@ -527,7 +528,7 @@
     var items = [].map.call(cards, function (card) {
       var cv = document.createElement("canvas"); cv.className = "fc-bg"; cv.setAttribute("aria-hidden", "true");
       card.insertBefore(cv, card.firstChild);
-      return { card: card, cv: cv, ctx: cv.getContext("2d"), small: document.createElement("canvas"), base: parseFloat(card.getAttribute("data-angle")) || 136, visible: false, w: 0, h: 0 };
+      return { card: card, cv: cv, ctx: cv.getContext("2d"), small: document.createElement("canvas"), base: parseFloat(card.getAttribute("data-angle")) || 30, visible: false, w: 0, h: 0 };
     });
     function size(it) {
       var r = it.card.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -539,8 +540,8 @@
     var rgb = [0, 0, 0];
     function draw(it, t) {
       if (!it.w) return;
-      var ph = t * 1.0, spin = ph * 1;
-      var ang = (it.base + Math.sin(spin * 0.6) * 28 * 1.0) * Math.PI / 180;
+      var ph = t * SPEED, spin = ph * DIR;
+      var ang = (it.base + Math.sin(spin * 0.6) * 28 * AMT) * Math.PI / 180;
       var clock = 20.75 + ph * 1.2, amp = (WAVE / 100) * 0.35;
       var W = it.w, H = it.h, dx = Math.sin(ang), dy = -Math.cos(ang), px = Math.cos(ang), py = Math.sin(ang);
       var L = Math.abs(W * dx) + Math.abs(H * dy), Lp = Math.abs(W * px) + Math.abs(H * py);
@@ -557,7 +558,7 @@
       it.sctx.putImageData(it.img, 0, 0);
       var ctx = it.ctx, k = it.dpr;
       ctx.setTransform(k, 0, 0, k, 0, 0);
-      ctx.filter = "blur(" + (SOFTEN / 100) * 10 + "px)";
+      ctx.filter = SOFTEN ? "blur(" + (SOFTEN / 100) * 10 + "px)" : "none";
       ctx.drawImage(it.small, -M * W, -M * H, W * (1 + 2 * M), H * (1 + 2 * M));
       ctx.filter = "none";
       var g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) / 2);
