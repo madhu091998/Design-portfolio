@@ -20,7 +20,7 @@
 
   var ctrl = null, sweeping = false, dir = "ltr", u = 0;
 
-  function dark() { return document.documentElement.getAttribute("data-theme") === "dark"; }
+  function dark() { return document.documentElement.getAttribute("data-mode") === "dark"; }
   function easeInOutSine(x) { return 0.5 - 0.5 * Math.cos(Math.PI * x); }
   function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
   /* where the band is, and how solid, at point x (0 to 1) of the timeline */

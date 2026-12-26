@@ -6,7 +6,7 @@
   <title>Jify · Madhumitha</title>
   <meta name="description" content="Redesigning Jify, a financial wellness app for on-demand salary access and credit.">
   <meta name="theme-color" content="#ffffff">
-  <!-- Dark mode is off for now. To bring it back, restore: try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {} -->
+  <!-- Dark mode is off for now. To bring it back, restore: try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-mode", "dark"); } catch (e) {} -->
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,10 +188,10 @@
   (function () {
     var root = document.documentElement, btn = document.querySelector(".theme-btn");
     if (!btn) return;
-    function sync() { var dark = root.getAttribute("data-theme") === "dark"; btn.setAttribute("aria-pressed", dark ? "true" : "false"); }
+    function sync() { var dark = root.getAttribute("data-mode") === "dark"; btn.setAttribute("aria-pressed", dark ? "true" : "false"); }
     btn.addEventListener("click", function () {
-      var dark = root.getAttribute("data-theme") !== "dark";
-      if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+      var dark = root.getAttribute("data-mode") !== "dark";
+      if (dark) root.setAttribute("data-mode", "dark"); else root.removeAttribute("data-mode");
       try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
       sync();
     });

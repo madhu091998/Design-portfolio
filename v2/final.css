@@ -674,43 +674,43 @@ body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .bri
 body .cs-cat.cs-bump .cs-ink { animation: none; }
 body .cs-cat.cs-press .cs-ink { transform: translateY(-3px) scale(1.07); transition-duration: .12s; }
 
-/* ===== Dark theme (toggle in the top bar; html[data-theme="dark"]) ===== */
+/* ===== Dark theme (toggle in the top bar; html[data-mode="dark"]) ===== */
 .top-actions { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
 .theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #000; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .theme-btn:hover { background: #fbfbfa; }
 .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .theme-btn .i-sun { display: none; }
-html[data-theme="dark"] .theme-btn .i-sun { display: block; }
-html[data-theme="dark"] .theme-btn .i-moon { display: none; }
-html[data-theme="dark"] {
+html[data-mode="dark"] .theme-btn .i-sun { display: block; }
+html[data-mode="dark"] .theme-btn .i-moon { display: none; }
+html[data-mode="dark"] {
   color-scheme: dark;
   --bg: #101214; --ink: #f0efe9; --text: #cfcec8; --muted: #a5a9ac; --body: #cfcec8;
   --line: rgba(255, 255, 255, .1); --link: rgba(236, 236, 236, .3); --accent: #ff8a5c;
   --card: #171a1d; --seafoam: #171a1d; --d-ink: #f0efe9; --d-grey: #a5a9ac;
 }
-html[data-theme="dark"], html[data-theme="dark"] body { background: #101214; color: #cfcec8; }
-html[data-theme="dark"] ::selection { background: rgba(255, 138, 92, .35); color: #fff; }
-html[data-theme="dark"] body .theme-btn, html[data-theme="dark"] body .resume-btn { background: #171a1d; color: #f0efe9; border-color: rgba(255, 255, 255, .12); box-shadow: none; }
-html[data-theme="dark"] body .theme-btn:hover, html[data-theme="dark"] body .resume-btn:hover { background: #22262a; }
-html[data-theme="dark"] body .sidenav a { color: #8a8e91; }
-html[data-theme="dark"] body .sidenav a.on, html[data-theme="dark"] body .sidenav a:hover { color: #f0efe9; }
-html[data-theme="dark"] body :is(.foot-quote, .foot-h) { color: #f0efe9; }
-html[data-theme="dark"] body :is(.foot-quote em, .foot-made, .foot-col a, .foot-base span) { color: #a5a9ac; }
-html[data-theme="dark"] body .foot-col a:hover { color: #f0efe9; }
-html[data-theme="dark"] body :is(.intro .who b, .sec-head h2, .tile .cap b, .work-hero .cap b, .grid.work-more .cap b, .timeline b, .timeline .what b) { color: #f0efe9; }
-html[data-theme="dark"] body :is(.intro .bio p, .intro .bio a, .sec-head p, .tile .brief, .work-hero .tile .brief, .grid.work-more .tile .brief, .about-text p, .about-text a) { color: #cfcec8; }
-html[data-theme="dark"] body :is(.intro .bio a, .about-text a) { text-decoration-color: rgba(181, 181, 181, .4); }
-html[data-theme="dark"] body :is(.intro .bio a, .about-text a):hover { color: #f0efe9; text-decoration-color: #f0efe9; }
-html[data-theme="dark"] body :is(.intro .who span, .intro .links a, .intro .links a + a::before, .tile .cap span, .work-hero .cap span, .grid.work-more .cap span, .sec-head h2 span, .timeline .when, .timeline .what) { color: #a5a9ac; }
-html[data-theme="dark"] body .intro .links a:hover { color: #f0efe9; }
-html[data-theme="dark"] body .timeline .when.is-now { color: var(--accent); }
-html[data-theme="dark"] body .sec-head h2 span::after { color: #4a4a4a; }
-html[data-theme="dark"] body .tile:hover .cap b { text-decoration-color: #f0efe9; }
-html[data-theme="dark"] body .cs-cat { color: #a5a9ac; }
-html[data-theme="dark"] body .foot-cats .fc-ground { stroke: #3a3a3a; }
-html[data-theme="dark"] body .site-foot { border-top-color: rgba(255, 255, 255, .1); }
-html[data-theme="dark"] body .snaps figcaption { color: #a5a9ac; }
-html[data-theme="dark"] body .timeline li .when.is-now { color: var(--accent); }
+html[data-mode="dark"], html[data-mode="dark"] body { background: #101214; color: #cfcec8; }
+html[data-mode="dark"] ::selection { background: rgba(255, 138, 92, .35); color: #fff; }
+html[data-mode="dark"] body .theme-btn, html[data-mode="dark"] body .resume-btn { background: #171a1d; color: #f0efe9; border-color: rgba(255, 255, 255, .12); box-shadow: none; }
+html[data-mode="dark"] body .theme-btn:hover, html[data-mode="dark"] body .resume-btn:hover { background: #22262a; }
+html[data-mode="dark"] body .sidenav a { color: #8a8e91; }
+html[data-mode="dark"] body .sidenav a.on, html[data-mode="dark"] body .sidenav a:hover { color: #f0efe9; }
+html[data-mode="dark"] body :is(.foot-quote, .foot-h) { color: #f0efe9; }
+html[data-mode="dark"] body :is(.foot-quote em, .foot-made, .foot-col a, .foot-base span) { color: #a5a9ac; }
+html[data-mode="dark"] body .foot-col a:hover { color: #f0efe9; }
+html[data-mode="dark"] body :is(.intro .who b, .sec-head h2, .tile .cap b, .work-hero .cap b, .grid.work-more .cap b, .timeline b, .timeline .what b) { color: #f0efe9; }
+html[data-mode="dark"] body :is(.intro .bio p, .intro .bio a, .sec-head p, .tile .brief, .work-hero .tile .brief, .grid.work-more .tile .brief, .about-text p, .about-text a) { color: #cfcec8; }
+html[data-mode="dark"] body :is(.intro .bio a, .about-text a) { text-decoration-color: rgba(181, 181, 181, .4); }
+html[data-mode="dark"] body :is(.intro .bio a, .about-text a):hover { color: #f0efe9; text-decoration-color: #f0efe9; }
+html[data-mode="dark"] body :is(.intro .who span, .intro .links a, .intro .links a + a::before, .tile .cap span, .work-hero .cap span, .grid.work-more .cap span, .sec-head h2 span, .timeline .when, .timeline .what) { color: #a5a9ac; }
+html[data-mode="dark"] body .intro .links a:hover { color: #f0efe9; }
+html[data-mode="dark"] body .timeline .when.is-now { color: var(--accent); }
+html[data-mode="dark"] body .sec-head h2 span::after { color: #4a4a4a; }
+html[data-mode="dark"] body .tile:hover .cap b { text-decoration-color: #f0efe9; }
+html[data-mode="dark"] body .cs-cat { color: #a5a9ac; }
+html[data-mode="dark"] body .foot-cats .fc-ground { stroke: #3a3a3a; }
+html[data-mode="dark"] body .site-foot { border-top-color: rgba(255, 255, 255, .1); }
+html[data-mode="dark"] body .snaps figcaption { color: #a5a9ac; }
+html[data-mode="dark"] body .timeline li .when.is-now { color: var(--accent); }
 
 /* Middle column 32px wider (672px), matching the case studies */
 @media (min-width: 761px) {
@@ -728,34 +728,34 @@ body :is(.sec-head h2, .foot-quote) { font-style: normal; letter-spacing: -0.01e
 
 /* Palette after starkvibes.com: warm paper, near-black ink, soft grey, warm rules, one blue accent */
 :root { --bg: #fcfcfc; --line: #e1e1db; }
-html[data-theme="dark"] { --line: #303438; }
+html[data-mode="dark"] { --line: #303438; }
 body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #000; }
 body .theme-btn:hover { background: #f0f0ec; }
-html:not([data-theme="dark"]) body .resume-btn { background: #fbfbfa; border-color: #e1e1db; }
+html:not([data-mode="dark"]) body .resume-btn { background: #fbfbfa; border-color: #e1e1db; }
 
 
 /* Column and text colours after jerryddi.com/work/exa:
    black headings and emphasis, warm grey body (#928d8d's hue, darkened to pass 4.5:1), #928d8d labels */
 :root { --ink: #000; --text: #747070; --body: #747070; --muted: #928d8d; --d-ink: #000; --d-grey: #928d8d; }
-html[data-theme="dark"] { --ink: #f0efe9; --text: #a8a3a3; --body: #a8a3a3; --muted: #8a8585; --d-ink: #f0efe9; --d-grey: #8a8585; }
-html[data-theme="dark"], html[data-theme="dark"] body { color: var(--text); }
+html[data-mode="dark"] { --ink: #f0efe9; --text: #a8a3a3; --body: #a8a3a3; --muted: #8a8585; --d-ink: #f0efe9; --d-grey: #8a8585; }
+html[data-mode="dark"], html[data-mode="dark"] body { color: var(--text); }
 body .intro :is(b, strong), body .about-text :is(b, strong) { color: var(--ink); }
 
 /* Hairline around landing media, done like rachelchen.tech: an inset 1px ring at 5% ink, drawn over the video so it shows on light frames */
 body .tile .art::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); }
-html[data-theme="dark"] body .tile .art::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+html[data-mode="dark"] body .tile .art::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
 
 /* Text colours as on jerryddi.com/work/exa: #000 headings, #928d8d body and subtext */
 :root { --text: #928d8d; --body: #928d8d; }
 
 /* Landing intro bio: a touch darker than the rest of the body grey */
-html:not([data-theme="dark"]) body .intro .bio :is(p, a) { color: #646060; }
-html:not([data-theme="dark"]) body .intro .bio a { text-decoration-color: rgba(100, 96, 96, .45); }
-html:not([data-theme="dark"]) body .intro .bio a:hover { color: #000; text-decoration-color: #000; }
+html:not([data-mode="dark"]) body .intro .bio :is(p, a) { color: #646060; }
+html:not([data-mode="dark"]) body .intro .bio a { text-decoration-color: rgba(100, 96, 96, .45); }
+html:not([data-mode="dark"]) body .intro .bio a:hover { color: #000; text-decoration-color: #000; }
 
 /* Intro bio in the same black as headings */
-html:not([data-theme="dark"]) body .intro .bio :is(p, a) { color: var(--ink); }
-html:not([data-theme="dark"]) body .intro .bio a { text-decoration-color: rgba(0, 0, 0, .3); }
+html:not([data-mode="dark"]) body .intro .bio :is(p, a) { color: var(--ink); }
+html:not([data-mode="dark"]) body .intro .bio a { text-decoration-color: rgba(0, 0, 0, .3); }
 
 /* Dark mode off for now: hide the toggle */
 body .theme-btn { display: none; }
@@ -767,20 +767,20 @@ body .theme-btn { display: none; }
 @media (hover: none), (pointer: coarse) { .cursor-tag { display: none; } }
 
 /* Resume button: compact black pill, matches the cursor tag */
-html:not([data-theme="dark"]) body .resume-btn { height: 34px; padding: 0 14px 0 15px; gap: 7px; border: 0; border-radius: 999px; background: #111; color: #fff; font: 500 13.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -.005em; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .08); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
-html:not([data-theme="dark"]) body .resume-btn svg { width: 13px; height: 13px; stroke-width: 1.7; opacity: .85; }
-html:not([data-theme="dark"]) body .resume-btn:hover, html:not([data-theme="dark"]) body .resume-btn:focus-visible { background: #000; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .1); }
-html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1px); }
-html:not([data-theme="dark"]) body .resume-btn:focus-visible { outline: 2px solid rgba(17, 17, 17, .35); outline-offset: 2px; }
+html:not([data-mode="dark"]) body .resume-btn { height: 34px; padding: 0 14px 0 15px; gap: 7px; border: 0; border-radius: 999px; background: #111; color: #fff; font: 500 13.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -.005em; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .08); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+html:not([data-mode="dark"]) body .resume-btn svg { width: 13px; height: 13px; stroke-width: 1.7; opacity: .85; }
+html:not([data-mode="dark"]) body .resume-btn:hover, html:not([data-mode="dark"]) body .resume-btn:focus-visible { background: #000; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .1); }
+html:not([data-mode="dark"]) body .resume-btn:active { transform: translateY(1px); }
+html:not([data-mode="dark"]) body .resume-btn:focus-visible { outline: 2px solid rgba(17, 17, 17, .35); outline-offset: 2px; }
 
 /* Footer sign-off in the heading serif */
 body .site-foot .foot-made { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; font-size: 13.5px; letter-spacing: 0; }
 
 /* Resume CTA v2: soft rounded rectangle, layered dark fill, hairline border and top highlight */
-html:not([data-theme="dark"]) body .resume-btn { height: 38px; padding: 0 14px 0 16px; gap: 9px; border: 1px solid #0c0c0c; border-radius: 12px; background: linear-gradient(180deg, #2b2b2b 0%, #1d1d1d 100%); color: #fafafa; font: 500 14px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .04), 0 1px 2px rgba(0, 0, 0, .14), 0 4px 12px -6px rgba(0, 0, 0, .3); }
-html:not([data-theme="dark"]) body .resume-btn svg { width: 15px; height: 15px; stroke-width: 1.5; opacity: .92; }
-html:not([data-theme="dark"]) body .resume-btn:hover, html:not([data-theme="dark"]) body .resume-btn:focus-visible { background: linear-gradient(180deg, #333 0%, #222 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 2px 4px rgba(0, 0, 0, .14), 0 8px 18px -8px rgba(0, 0, 0, .35); }
-html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 1px rgba(0, 0, 0, .14); }
+html:not([data-mode="dark"]) body .resume-btn { height: 38px; padding: 0 14px 0 16px; gap: 9px; border: 1px solid #0c0c0c; border-radius: 12px; background: linear-gradient(180deg, #2b2b2b 0%, #1d1d1d 100%); color: #fafafa; font: 500 14px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .04), 0 1px 2px rgba(0, 0, 0, .14), 0 4px 12px -6px rgba(0, 0, 0, .3); }
+html:not([data-mode="dark"]) body .resume-btn svg { width: 15px; height: 15px; stroke-width: 1.5; opacity: .92; }
+html:not([data-mode="dark"]) body .resume-btn:hover, html:not([data-mode="dark"]) body .resume-btn:focus-visible { background: linear-gradient(180deg, #333 0%, #222 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 2px 4px rgba(0, 0, 0, .14), 0 8px 18px -8px rgba(0, 0, 0, .35); }
+html:not([data-mode="dark"]) body .resume-btn:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 1px rgba(0, 0, 0, .14); }
 
 /* Top bar contact links (moved from the intro) */
 .top-links { display: flex; align-items: center; margin-right: 10px; }
@@ -790,10 +790,10 @@ html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1p
 @media (max-width: 420px) { .top-links { margin-right: 6px; } .top-links a { font-size: 13px; } .top-links a + a::before { margin: 0 6px; } }
 
 /* Resume CTA v3: quiet outline button */
-html:not([data-theme="dark"]) body .resume-btn { height: 32px; padding: 0 11px 0 12px; gap: 6px; border: 1px solid rgba(0, 0, 0, .1); border-radius: 10px; background: #fff; color: #1a1a1a; font: 500 13.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); transition: background-color .2s ease, border-color .2s ease; }
-html:not([data-theme="dark"]) body .resume-btn svg { width: 14px; height: 14px; stroke-width: 1.5; opacity: .6; }
-html:not([data-theme="dark"]) body .resume-btn:hover, html:not([data-theme="dark"]) body .resume-btn:focus-visible { background: #f6f6f5; border-color: rgba(0, 0, 0, .14); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
-html:not([data-theme="dark"]) body .resume-btn:active { transform: translateY(1px); box-shadow: none; }
+html:not([data-mode="dark"]) body .resume-btn { height: 32px; padding: 0 11px 0 12px; gap: 6px; border: 1px solid rgba(0, 0, 0, .1); border-radius: 10px; background: #fff; color: #1a1a1a; font: 500 13.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); transition: background-color .2s ease, border-color .2s ease; }
+html:not([data-mode="dark"]) body .resume-btn svg { width: 14px; height: 14px; stroke-width: 1.5; opacity: .6; }
+html:not([data-mode="dark"]) body .resume-btn:hover, html:not([data-mode="dark"]) body .resume-btn:focus-visible { background: #f6f6f5; border-color: rgba(0, 0, 0, .14); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+html:not([data-mode="dark"]) body .resume-btn:active { transform: translateY(1px); box-shadow: none; }
 
 .cursor-tag.plain svg { display: none; }
 
@@ -817,7 +817,7 @@ body .tile .badge { display: inline-flex; align-items: center; gap: 6px; height:
   background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 body .tile .badge.org { padding-left: 7px; }
 body .tile .badge .co-mark { display: block; height: 11px; width: auto; flex: none; }
-html[data-theme="dark"] body .tile .badge { color: #e6e5df; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+html[data-mode="dark"] body .tile .badge { color: #e6e5df; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
 @media (max-width: 600px) { body .tile .chips { gap: 5px; margin-top: 10px; } body .tile .badge { height: 22px; padding: 0 7px; font-size: 11.5px; border-radius: 5px; } body .tile .badge.org { padding-left: 6px; } body .tile .badge .co-mark { height: 10px; } }
 
 /* Phones: the label sits on its own line under the title, without the leading dot */
@@ -891,3 +891,6 @@ body .tile:not(.soon):not(.still):hover .art > canvas.shader, body .tile:hover .
 }
 .tile:hover .cap b::after, .tile:focus-visible .cap b::after { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .tile .cap b::after { transition: none; } }
+
+/* The claude.ai viewer sets data-theme on <html> to match its own theme. The site stays light; its own dark mode uses data-mode. */
+:root { color-scheme: light; }
