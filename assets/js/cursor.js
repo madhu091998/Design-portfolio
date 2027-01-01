@@ -28,7 +28,7 @@
     ".cur.down .cur-press { scale: .9; }" +
     /* arrow and hand */
     ".cur-body { left: -1.6px; top: -1.1px; width: 21px; height: 21px; scale: .4; opacity: 0; transform-origin: 1.6px 1.1px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; }" +
-    ".cur-hand { left: -8.6px; top: -1.4px; width: 22px; height: 22px; transform-origin: 8.6px 1.4px; }" +
+    ".cur-hand { left: -8.6px; top: -1.4px; width: 22px; height: 22px; transform-origin: 8.6px 1.4px; rotate: -18deg; }" +
     ".cur[data-s=arrow] .cur-arrow, .cur:is([data-s=link],[data-s=tag],[data-s=plus]) .cur-hand { scale: 1; opacity: 1; }" +
     ".cur-body path { fill: #fff; stroke: var(--c); stroke-width: 2.1; stroke-linejoin: round; stroke-linecap: round; }" +
     ".cur-body .edge { stroke: #fff; stroke-width: 4; }" +
@@ -55,7 +55,7 @@
   cur.innerHTML = '<div class="cur-tag"><span></span></div>' +
     '<div class="cur-press"><div class="cur-lean">' +
     '<svg class="cur-body cur-arrow" viewBox="0 0 28 28"><path class="edge" d=' + HEAD + '<path d=' + HEAD + '</svg>' +
-    '<svg class="cur-body cur-hand" viewBox="0 0 28 28"><path class="edge" d=' + HAND + '<path d=' + HAND + '<g class="more"><path class="edge" d=' + MORE + '<path d=' + MORE + '</g></svg>' +
+    '<svg class="cur-body cur-hand" viewBox="0 0 28 28"><path class="edge" d=' + HAND + '<path d=' + HAND + '<g class="more" transform="translate(-1.5 4) rotate(18 30.5 20.5)"><path class="edge" d=' + MORE + '<path d=' + MORE + '</g></svg>' +
     '</div></div>' +
     '<svg class="cur-bar" viewBox="0 0 20 23"><path d="M10 2v19"/></svg>';
   document.body.appendChild(cur);
@@ -126,9 +126,9 @@
   function draw() {
     lean.style.transform = "rotate(" + turn.toFixed(2) + "deg)";
     if (state !== "tag") return;
-    var left = x + 21 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
+    var left = x + 24 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
     tag.style.transformOrigin = left ? "100% 0" : "0 0";
-    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 5 : 18)).toFixed(2) + "px," + (ly - y + (up ? -23 : 8)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
+    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 9 : 21)).toFixed(2) + "px," + (ly - y + (up ? -23 : 8)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
   }
 
   function frame(now) {
