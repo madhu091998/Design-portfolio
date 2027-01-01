@@ -903,3 +903,7 @@ body .wordmark:hover .wm-text span { color: #0a0a0a; }
 /* Text colours: one black and one grey throughout */
 :root { --ink: #0a0a0a; --d-ink: #0a0a0a; --text: #737373; --body: #737373; --muted: #737373; --d-grey: #737373; }
 html[data-mode="dark"] { --ink: #f0efe9; --d-ink: #f0efe9; --text: #a8a3a3; --body: #a8a3a3; --muted: #8a8585; --d-grey: #8a8585; }
+
+/* Intro chips: lighter and a touch smaller, so they sit in the line instead of standing out of it */
+body .intro .bio a.co { height: 22px; padding: 0 6px 0 5px; gap: 5px; font-size: 15px; margin: 0 1px; vertical-align: -0.5px; border-color: rgba(0, 0, 0, .07); border-radius: 6px; }
+body .intro .bio a.co .co-mark { height: 12px; }
