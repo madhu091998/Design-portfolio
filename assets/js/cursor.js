@@ -1,9 +1,9 @@
-/* Site cursor: a hand-drawn orange outline with a squiggle for a tail. It changes with what is under it.
+/* Site cursor: one small arrow, drawn as an orange outline.
      arrow  everywhere
-     link   links and buttons: an open ring, so the text stays readable
-     tag    project tiles: the arrow carries plain orange text that types itself
-     plus   images that open larger
-     bar    running text
+     link   links and buttons: the same arrow with a soft tint inside
+     tag    project tiles: plain orange text types itself beside the arrow
+     plus   images that open larger: a small plus beside the arrow
+     bar    running text: a thin bar
    The tip always sits exactly on the pointer; the body leans slightly and the label trails.
    Mouse only. Without JavaScript, on touch, or over native video controls, the normal cursor is used. */
 (function () {
@@ -28,21 +28,16 @@
     ".cur.down .cur-press { scale: .9; }" +
     /* body */
     ".cur-body { left: -2.3px; top: -1.6px; width: 30px; height: 30px; scale: .4; opacity: 0; transform-origin: 2.3px 1.6px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; }" +
-    ".cur:is([data-s=arrow],[data-s=tag]) .cur-body { scale: 1; opacity: 1; }" +
+    ".cur:not([data-s=bar]) .cur-body { scale: 1; opacity: 1; }" +
     ".cur-body path { fill: #fff; stroke: var(--c); stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }" +
-    ".cur-body .tail { fill: none; }" +
     ".cur-body .edge { stroke: #fff; stroke-width: 4; }" +
-    /* ring, on links */
-    ".cur-ring { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; box-sizing: border-box; border: 2.1px solid var(--c); border-radius: 54% 46% 50% 50% / 47% 52% 48% 53%; box-shadow: 0 0 0 1.2px rgba(255,255,255,.85), inset 0 0 0 1.2px rgba(255,255,255,.85); opacity: 0; scale: .4; transition: opacity .1s ease, scale .22s cubic-bezier(.2,.8,.2,1); }" +
-    ".cur[data-s=link] .cur-ring { opacity: 1; scale: 1; }" +
-    /* plus, on images that open larger */
-    ".cur-plus { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border: 2.1px solid var(--c); border-radius: 54% 46% 50% 50% / 47% 52% 48% 53%; background: #fff; box-shadow: 0 0 0 1.2px #fff; opacity: 0; scale: .4; transition: opacity .1s ease, scale .22s cubic-bezier(.2,.8,.2,1); }" +
-    ".cur-plus::before, .cur-plus::after { content: ''; position: absolute; left: 7.1px; top: 12px; width: 11.6px; height: 1.9px; border-radius: 2px; background: var(--c); }" +
-    ".cur-plus::after { rotate: 90deg; }" +
-    ".cur[data-s=plus] .cur-plus { opacity: 1; scale: 1; }" +
+    ".cur-body .skin { transition: fill .18s ease; }" +
+    ".cur[data-s=link] .cur-body .skin { fill: #ffdccd; }" +
+    ".cur-body .more { opacity: 0; transition: opacity .15s ease; }" +
+    ".cur[data-s=plus] .cur-body .more { opacity: 1; }" +
     /* bar on text */
-    ".cur-bar { left: -12px; top: -14px; width: 24px; height: 28px; opacity: 0; scale: 1 .4; transition: opacity .1s ease, scale .2s cubic-bezier(.2,.8,.2,1); }" +
-    ".cur-bar path { fill: none; stroke: var(--c); stroke-width: 2.6; stroke-linecap: round; }" +
+    ".cur-bar { left: -10px; top: -11.5px; width: 20px; height: 23px; opacity: 0; scale: 1 .6; transition: opacity .1s ease, scale .2s cubic-bezier(.2,.8,.2,1); }" +
+    ".cur-bar path { fill: none; stroke: var(--c); stroke-width: 2.3; stroke-linecap: round; }" +
     ".cur[data-s=bar] .cur-bar { opacity: 1; scale: 1; }" +
     /* label */
     ".cur-tag { position: absolute; left: 0; top: 0; }" +
@@ -55,16 +50,16 @@
 
   var cur = document.createElement("div");
   cur.className = "cur"; cur.setAttribute("aria-hidden", "true"); cur.dataset.s = "arrow";
-  var HEAD = '"M3.1 3.4C2.9 2.4 3.7 1.9 4.6 2.3c4.3 1.9 8.3 3.3 12.3 4.7 1.3.5 1.3 1.7.1 2.2-2 .9-3.7 1.3-5 2.7-1.2 1.2-1.7 2.8-2.6 4.7-.6 1.2-1.8 1.1-2.2-.2C6 12 4.2 8 3.1 3.4z"/>';
-  var TAIL = '"M12.2 12.4c2.5 1.2 1 3.6 3.2 4.3 2.2.7 2.3-2.2 4.4-1.5s.8 3.5 3 4.3c1.1.4 2-.1 2.7-.9"/>';
+  var HEAD = '"M3.2 3.6C2.9 2.5 3.8 1.9 4.8 2.4 10.5 5.2 15.3 7.7 20 9.8c1.2.6 1.1 1.8-.2 2.1-1.7.4-3.2.5-4.7 1 1.4 1.8 3 3.4 4.3 5.3.8 1.3-2.1 3.4-3.2 2.4-1.7-1.6-2.8-3.7-4.3-5.5-.9 1.3-1.4 2.6-2.2 3.9-.7 1.1-1.9.9-2.2-.4C6.1 13.6 4.6 8.7 3.2 3.6z"/>';
+  var MORE = '"M26.5 17v7M23 20.5h7"/>';
   cur.innerHTML = '<div class="cur-tag"><span></span></div>' +
     '<div class="cur-press"><div class="cur-lean">' +
-    '<svg class="cur-body" viewBox="0 0 28 28"><path class="edge tail" d=' + TAIL + '<path class="edge" d=' + HEAD + '<path class="tail" d=' + TAIL + '<path d=' + HEAD + '</svg>' +
-    '</div><i class="cur-ring"></i><i class="cur-plus"></i></div>' +
-    '<svg class="cur-bar" viewBox="0 0 24 28"><path/></svg>';
+    '<svg class="cur-body" viewBox="0 0 28 28"><path class="edge" d=' + HEAD + '<path class="skin" d=' + HEAD + '<g class="more"><path class="edge" d=' + MORE + '<path d=' + MORE + '</g></svg>' +
+    '</div></div>' +
+    '<svg class="cur-bar" viewBox="0 0 20 23"><path d="M10 2v19"/></svg>';
   document.body.appendChild(cur);
   function $(s) { return cur.querySelector(s); }
-  var tag = $(".cur-tag"), label = tag.firstChild, lean = $(".cur-lean"), bar = $(".cur-bar path");
+  var tag = $(".cur-tag"), label = tag.firstChild, lean = $(".cur-lean");
 
   /* Remember which elements asked for a zoom cursor, before the normal cursor is hidden */
   var zoom = new WeakSet();
@@ -129,12 +124,10 @@
   function clamp(v, m) { return Math.max(-m, Math.min(m, v)); }
   function draw() {
     lean.style.transform = "rotate(" + turn.toFixed(2) + "deg)";
-    var b = clamp(vx / 500, 2);                                /* ends of the bar trail, the middle stays on the pointer */
-    bar.setAttribute("d", "M" + (12 - b).toFixed(2) + " 2.5Q" + (12 + b).toFixed(2) + " 14 " + (12 - b).toFixed(2) + " 25.5");
     if (state !== "tag") return;
-    var left = x + 33 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
+    var left = x + 27 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
     tag.style.transformOrigin = left ? "100% 0" : "0 0";
-    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 8 : 30)).toFixed(2) + "px," + (ly - y + (up ? -26 : 12)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
+    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 6 : 24)).toFixed(2) + "px," + (ly - y + (up ? -24 : 13)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
   }
 
   function frame(now) {
@@ -145,7 +138,7 @@
     else {
       /* springs, in two steps per frame so they stay stable; stiff enough to settle without bouncing */
       for (var i = 0, h = dt / 2; i < 2; i++) {
-        turnV += ((clamp((vx - vy) / 110, 9) - turn) * 240 - turnV * 29) * h; turn += turnV * h;
+        turnV += ((clamp((vx - vy) / 160, 5) - turn) * 240 - turnV * 29) * h; turn += turnV * h;
         lvx += ((x - lx) * 1100 - lvx * 64) * h; lx += lvx * h;
         lvy += ((y - ly) * 1100 - lvy * 64) * h; ly += lvy * h;
       }
