@@ -536,15 +536,15 @@ body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .bri
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/geist-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/geist-latin-500-normal.woff2") format("woff2"); }
 body.bio-home { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
-body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief { color: #928d8d; }
+body .tile .brief, body .work-hero .tile .brief, body .grid.work-more .tile .brief { color: #737373; }
 
 /* Section headings in the same style as the name: 16px / 24, medium, number in grey */
-body .sec-head h2 { display: flex; align-items: baseline; gap: 0; font: 500 16px/24px "Geist", system-ui, sans-serif; font-style: normal; letter-spacing: normal; color: #000; }
-body .sec-head h2 span { font: 400 16px/24px "Geist", system-ui, sans-serif; color: #928d8d; letter-spacing: normal; }
+body .sec-head h2 { display: flex; align-items: baseline; gap: 0; font: 500 16px/24px "Geist", system-ui, sans-serif; font-style: normal; letter-spacing: normal; color: #0a0a0a; }
+body .sec-head h2 span { font: 400 16px/24px "Geist", system-ui, sans-serif; color: #737373; letter-spacing: normal; }
 body .sec-head h2 span::after { content: "/"; margin: 0 8px 0 6px; color: #c9c9c2; }
 body .sec-head p { margin-top: 0; }
 /* Heading text back in the italic serif; sized so it optically matches the 16px number */
-body .sec-head h2 { font: italic 400 18px/24px "Libre Baskerville", Georgia, serif; color: #000; }
+body .sec-head h2 { font: italic 400 18px/24px "Libre Baskerville", Georgia, serif; color: #0a0a0a; }
 body .sec-head h2 span { font-style: normal; }
 body .intro .bio p { text-wrap: pretty; } body .intro .bio a { text-underline-offset: 3px; text-decoration-color: rgba(21,21,21,.2); }
 
@@ -557,7 +557,7 @@ body .intro .who .avatar img { border-radius: 50%; }
 :root { --body: #747070; }
 body .intro .bio p, body .intro .bio a { color: var(--body); }
 body .intro .bio a { text-decoration-color: rgba(92, 92, 92, .45); }
-body .intro .bio a:hover { color: #000; text-decoration-color: #000; }
+body .intro .bio a:hover { color: #0a0a0a; text-decoration-color: #000; }
 body .about-text p { color: var(--body); }
 
 /* More breathing room in multi-line paragraphs: 14px / 23px, 18px between paragraphs */
@@ -581,12 +581,12 @@ body .about-text a, body .sec-head p a {
   color: var(--body); text-decoration: underline; text-decoration-color: rgba(92, 92, 92, .45);
   text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s ease, text-decoration-color .2s ease;
 }
-body .about-text a:hover, body .sec-head p a:hover { color: #000; text-decoration-color: #000; }
+body .about-text a:hover, body .sec-head p a:hover { color: #0a0a0a; text-decoration-color: #000; }
 
 /* Cat strip under the intro: outlines in grey, as tall as the 3-line bio paragraph (3 × 23px) */
 body .intro .cat-strip { margin: 40px 0 0; }
 body .cat-strip svg { display: block; width: 100%; height: auto; max-height: 69px; overflow: visible; }
-body .cs-cat { color: #928d8d; cursor: pointer; outline: none; transition: color .35s ease; }
+body .cs-cat { color: #737373; cursor: pointer; outline: none; transition: color .35s ease; }
 body .cs-cat use { fill: currentColor; stroke: currentColor; stroke-linejoin: round; }
 body .cs-cat .cs-hit { fill: transparent; }
 body .cs-cat .cs-ink { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.34, 1.6, .5, 1); }
@@ -608,14 +608,14 @@ body .foot-cats .cs-meow { font: italic 400 15px/1 "Libre Baskerville", Georgia,
 @media (prefers-reduced-motion: reduce) { body .foot-cats .cs-meow { animation: cs-meow-still 1.2s linear forwards; } }
 
 /* Footer type in the same system as the rest of the page: serif for the one line, Geist 14px for everything else, no caps or orange */
-body .site-foot .foot-quote { font: 400 24px/30px "Libre Baskerville", Georgia, serif; letter-spacing: normal; color: #000; max-width: 420px; }
-body .site-foot .foot-quote em { font-style: italic; color: #928d8d; }
-body .site-foot .foot-made { margin-top: 14px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #928d8d; }
+body .site-foot .foot-quote { font: 400 24px/30px "Libre Baskerville", Georgia, serif; letter-spacing: normal; color: #0a0a0a; max-width: 420px; }
+body .site-foot .foot-quote em { font-style: italic; color: #737373; }
+body .site-foot .foot-made { margin-top: 14px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #737373; }
 body .site-foot .foot-col { gap: 6px; text-transform: none; letter-spacing: normal; }
-body .site-foot .foot-h { margin: 0 0 4px; font: 500 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #000; }
-body .site-foot .foot-col a { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #928d8d; }
-body .site-foot .foot-col a:hover, body .site-foot .foot-col a:focus-visible { color: #000; }
-body .site-foot .foot-base span { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; color: #928d8d; }
+body .site-foot .foot-h { margin: 0 0 4px; font: 500 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #0a0a0a; }
+body .site-foot .foot-col a { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: #737373; }
+body .site-foot .foot-col a:hover, body .site-foot .foot-col a:focus-visible { color: #0a0a0a; }
+body .site-foot .foot-base span { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: normal; color: #737373; }
 
 /* A little more air between the name block and the bio */
 body .intro .bio { margin-top: 28px; }
@@ -676,7 +676,7 @@ body .cs-cat.cs-press .cs-ink { transform: translateY(-3px) scale(1.07); transit
 
 /* ===== Dark theme (toggle in the top bar; html[data-mode="dark"]) ===== */
 .top-actions { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
-.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #000; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(21, 21, 21, .1); background: #fff; color: #0a0a0a; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 43, 45, .06); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .theme-btn:hover { background: #fbfbfa; }
 .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .theme-btn .i-sun { display: none; }
@@ -729,7 +729,7 @@ body :is(.sec-head h2, .foot-quote) { font-style: normal; letter-spacing: -0.01e
 /* Palette after starkvibes.com: warm paper, near-black ink, soft grey, warm rules, one blue accent */
 :root { --bg: #fcfcfc; --line: #e1e1db; }
 html[data-mode="dark"] { --line: #303438; }
-body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #000; }
+body .theme-btn { background: #fbfbfa; border-color: #e1e1db; color: #0a0a0a; }
 body .theme-btn:hover { background: #f0f0ec; }
 html:not([data-mode="dark"]) body .resume-btn { background: #fbfbfa; border-color: #e1e1db; }
 
@@ -749,9 +749,9 @@ html[data-mode="dark"] body .tile .art::after { box-shadow: inset 0 0 0 1px rgba
 :root { --text: #928d8d; --body: #928d8d; }
 
 /* Landing intro bio: a touch darker than the rest of the body grey */
-html:not([data-mode="dark"]) body .intro .bio :is(p, a) { color: #646060; }
+html:not([data-mode="dark"]) body .intro .bio :is(p, a) { color: #737373; }
 html:not([data-mode="dark"]) body .intro .bio a { text-decoration-color: rgba(100, 96, 96, .45); }
-html:not([data-mode="dark"]) body .intro .bio a:hover { color: #000; text-decoration-color: #000; }
+html:not([data-mode="dark"]) body .intro .bio a:hover { color: #0a0a0a; text-decoration-color: #000; }
 
 /* Intro bio in the same black as headings */
 html:not([data-mode="dark"]) body .intro .bio :is(p, a) { color: var(--ink); }
@@ -784,13 +784,13 @@ html:not([data-mode="dark"]) body .resume-btn:active { transform: translateY(1px
 
 /* Top bar contact links (moved from the intro) */
 .top-links { display: flex; align-items: center; margin-right: 10px; }
-.top-links a { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: -.01em; color: #928d8d; text-decoration: none; padding: 4px 0; transition: color .2s ease; }
-.top-links a:hover, .top-links a:focus-visible { color: #000; }
+.top-links a { font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: -.01em; color: #737373; text-decoration: none; padding: 4px 0; transition: color .2s ease; }
+.top-links a:hover, .top-links a:focus-visible { color: #0a0a0a; }
 .top-links a + a::before { content: "\00B7"; display: inline-block; margin: 0 8px; color: #b8b4b4; }
 @media (max-width: 420px) { .top-links { margin-right: 6px; } .top-links a { font-size: 13px; } .top-links a + a::before { margin: 0 6px; } }
 
 /* Resume CTA v3: quiet outline button */
-html:not([data-mode="dark"]) body .resume-btn { height: 32px; padding: 0 11px 0 12px; gap: 6px; border: 1px solid rgba(0, 0, 0, .1); border-radius: 10px; background: #fff; color: #1a1a1a; font: 500 13.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); transition: background-color .2s ease, border-color .2s ease; }
+html:not([data-mode="dark"]) body .resume-btn { height: 32px; padding: 0 11px 0 12px; gap: 6px; border: 1px solid rgba(0, 0, 0, .1); border-radius: 10px; background: #fff; color: #0a0a0a; font: 500 13.5px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); transition: background-color .2s ease, border-color .2s ease; }
 html:not([data-mode="dark"]) body .resume-btn svg { width: 14px; height: 14px; stroke-width: 1.5; opacity: .6; }
 html:not([data-mode="dark"]) body .resume-btn:hover, html:not([data-mode="dark"]) body .resume-btn:focus-visible { background: #f6f6f5; border-color: rgba(0, 0, 0, .14); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
 html:not([data-mode="dark"]) body .resume-btn:active { transform: translateY(1px); box-shadow: none; }
@@ -813,7 +813,7 @@ body .intro .bio a.co .co-mark { display: block; height: 13px; width: auto; flex
 /* Company and project type as small chips, under the project description */
 body .tile .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
 body .tile .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px;
-  font: 500 12px/1 "Geist", system-ui, sans-serif; letter-spacing: -0.05px; color: #3a3936; white-space: nowrap;
+  font: 500 12px/1 "Geist", system-ui, sans-serif; letter-spacing: -0.05px; color: #0a0a0a; white-space: nowrap;
   background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 body .tile .badge.org { padding-left: 7px; }
 body .tile .badge .co-mark { display: block; height: 11px; width: auto; flex: none; }
@@ -896,6 +896,10 @@ body .tile:not(.soon):not(.still):hover .art > canvas.shader, body .tile:hover .
 :root { color-scheme: light; }
 
 /* Wordmark: madhu.design as text */
-body .wordmark .wm-text { font: 500 16px/1 "Geist", system-ui, -apple-system, sans-serif; letter-spacing: -0.01em; color: #151515; }
-body .wordmark .wm-text span { color: #8a8a86; transition: color .2s ease; }
-body .wordmark:hover .wm-text span { color: #151515; }
+body .wordmark .wm-text { font: 500 16px/1 "Geist", system-ui, -apple-system, sans-serif; letter-spacing: -0.01em; color: #0a0a0a; }
+body .wordmark .wm-text span { color: #737373; transition: color .2s ease; }
+body .wordmark:hover .wm-text span { color: #0a0a0a; }
+
+/* Text colours: one black and one grey throughout */
+:root { --ink: #0a0a0a; --d-ink: #0a0a0a; --text: #737373; --body: #737373; --muted: #737373; --d-grey: #737373; }
+html[data-mode="dark"] { --ink: #f0efe9; --d-ink: #f0efe9; --text: #a8a3a3; --body: #a8a3a3; --muted: #8a8585; --d-grey: #8a8585; }
