@@ -894,3 +894,8 @@ body .tile:not(.soon):not(.still):hover .art > canvas.shader, body .tile:hover .
 
 /* The claude.ai viewer sets data-theme on <html> to match its own theme. The site stays light; its own dark mode uses data-mode. */
 :root { color-scheme: light; }
+
+/* Wordmark: madhu.design as text */
+body .wordmark .wm-text { font: 500 16px/1 "Geist", system-ui, -apple-system, sans-serif; letter-spacing: -0.01em; color: #151515; }
+body .wordmark .wm-text span { color: #8a8a86; transition: color .2s ease; }
+body .wordmark:hover .wm-text span { color: #151515; }
