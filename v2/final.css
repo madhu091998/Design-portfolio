@@ -894,3 +894,7 @@ body .tile:not(.soon):not(.still):hover .art > canvas.shader, body .tile:hover .
 
 /* The claude.ai viewer sets data-theme on <html> to match its own theme. The site stays light; its own dark mode uses data-mode. */
 :root { color-scheme: light; }
+
+/* Intro: even line breaks, and the full stop sits right after a company chip */
+body .intro .bio p { text-wrap: balance; }
+body .intro .bio a.co { margin: 0 0 0 1px; }
