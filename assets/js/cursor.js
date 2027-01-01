@@ -27,9 +27,9 @@
     ".cur-press { transition: scale .2s cubic-bezier(.2,.8,.2,1); }" +
     ".cur.down .cur-press { scale: .9; }" +
     /* body */
-    ".cur-body { left: -2.3px; top: -1.6px; width: 30px; height: 30px; scale: .4; opacity: 0; transform-origin: 2.3px 1.6px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; }" +
+    ".cur-body { left: -1.9px; top: -1.3px; width: 25px; height: 25px; scale: .4; opacity: 0; transform-origin: 1.9px 1.3px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; }" +
     ".cur:not([data-s=bar]) .cur-body { scale: 1; opacity: 1; }" +
-    ".cur-body path { fill: #fff; stroke: var(--c); stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }" +
+    ".cur-body path { fill: #fff; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }" +
     ".cur-body .edge { stroke: #fff; stroke-width: 4; }" +
     ".cur-body .skin { transition: fill .18s ease; }" +
     ".cur[data-s=link] .cur-body .skin { fill: #ffdccd; }" +
@@ -125,9 +125,9 @@
   function draw() {
     lean.style.transform = "rotate(" + turn.toFixed(2) + "deg)";
     if (state !== "tag") return;
-    var left = x + 27 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
+    var left = x + 24 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
     tag.style.transformOrigin = left ? "100% 0" : "0 0";
-    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 6 : 24)).toFixed(2) + "px," + (ly - y + (up ? -24 : 13)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
+    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 5 : 21)).toFixed(2) + "px," + (ly - y + (up ? -24 : 10)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
   }
 
   function frame(now) {
