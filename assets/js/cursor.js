@@ -1,4 +1,4 @@
-/* Site cursor: drawn in orange outline, and it changes with what is under it.
+/* Site cursor: a hand-drawn orange outline with a squiggle for a tail. It changes with what is under it.
      arrow  everywhere
      link   links and buttons: an open ring, so the text stays readable
      tag    project tiles: the arrow carries plain orange text that types itself
@@ -12,8 +12,11 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NATIVE = "video[controls], input, textarea, select, iframe";
 
+  var FONT = document.currentScript.src.replace(/js\/cursor\.js.*$/, "fonts/shantell-sans-latin-500-normal.woff2");   /* Shantell Sans, SIL OFL */
+
   var css = document.createElement("style");
   css.textContent =
+    "@font-face { font-family: 'Shantell Sans'; font-weight: 500; font-display: swap; src: url('" + FONT + "') format('woff2'); }" +
     "html.has-cur, html.has-cur * { cursor: none !important; }" +
     "html.has-cur :is(" + NATIVE + ") { cursor: auto !important; }" +
     ".cur { position: fixed; left: 0; top: 0; z-index: 2147483000; width: 0; height: 0; pointer-events: none; }" +
@@ -24,15 +27,16 @@
     ".cur-press { transition: scale .2s cubic-bezier(.2,.8,.2,1); }" +
     ".cur.down .cur-press { scale: .9; }" +
     /* body */
-    ".cur-body { left: -2.7px; top: -2.7px; width: 28px; height: 28px; scale: .4; opacity: 0; transform-origin: 2.7px 2.7px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; filter: drop-shadow(0 1.5px 2px rgba(0,0,0,.2)); }" +
+    ".cur-body { left: -2.3px; top: -1.6px; width: 30px; height: 30px; scale: .4; opacity: 0; transform-origin: 2.3px 1.6px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; }" +
     ".cur:is([data-s=arrow],[data-s=tag]) .cur-body { scale: 1; opacity: 1; }" +
-    ".cur-body .edge { fill: #fff; stroke: #fff; stroke-width: 6; stroke-linejoin: round; }" +
-    ".cur-body .skin { fill: #fff; stroke: var(--c); stroke-width: 2.7; stroke-linejoin: round; }" +
+    ".cur-body path { fill: #fff; stroke: var(--c); stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }" +
+    ".cur-body .tail { fill: none; }" +
+    ".cur-body .edge { stroke: #fff; stroke-width: 4; }" +
     /* ring, on links */
-    ".cur-ring { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; box-sizing: border-box; border: 2.1px solid var(--c); border-radius: 50%; box-shadow: 0 0 0 1.2px rgba(255,255,255,.85), inset 0 0 0 1.2px rgba(255,255,255,.85); opacity: 0; scale: .4; transition: opacity .1s ease, scale .22s cubic-bezier(.2,.8,.2,1); }" +
+    ".cur-ring { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; box-sizing: border-box; border: 2.1px solid var(--c); border-radius: 54% 46% 50% 50% / 47% 52% 48% 53%; box-shadow: 0 0 0 1.2px rgba(255,255,255,.85), inset 0 0 0 1.2px rgba(255,255,255,.85); opacity: 0; scale: .4; transition: opacity .1s ease, scale .22s cubic-bezier(.2,.8,.2,1); }" +
     ".cur[data-s=link] .cur-ring { opacity: 1; scale: 1; }" +
     /* plus, on images that open larger */
-    ".cur-plus { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border: 2.1px solid var(--c); border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #fff, 0 2px 6px rgba(0,0,0,.18); opacity: 0; scale: .4; transition: opacity .1s ease, scale .22s cubic-bezier(.2,.8,.2,1); }" +
+    ".cur-plus { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border: 2.1px solid var(--c); border-radius: 54% 46% 50% 50% / 47% 52% 48% 53%; background: #fff; box-shadow: 0 0 0 1.2px #fff; opacity: 0; scale: .4; transition: opacity .1s ease, scale .22s cubic-bezier(.2,.8,.2,1); }" +
     ".cur-plus::before, .cur-plus::after { content: ''; position: absolute; left: 7.1px; top: 12px; width: 11.6px; height: 1.9px; border-radius: 2px; background: var(--c); }" +
     ".cur-plus::after { rotate: 90deg; }" +
     ".cur[data-s=plus] .cur-plus { opacity: 1; scale: 1; }" +
@@ -42,18 +46,20 @@
     ".cur[data-s=bar] .cur-bar { opacity: 1; scale: 1; }" +
     /* label */
     ".cur-tag { position: absolute; left: 0; top: 0; }" +
-    ".cur-tag span { display: block; padding: 2px; color: var(--c); font: 500 14px/1 'Geist', system-ui, sans-serif; letter-spacing: -.005em; white-space: pre; text-shadow: 1.5px 0px 0 #fff, -1.5px 0px 0 #fff, 0px 1.5px 0 #fff, 0px -1.5px 0 #fff, 1.1px 1.1px 0 #fff, -1.1px 1.1px 0 #fff, 1.1px -1.1px 0 #fff, -1.1px -1.1px 0 #fff, 0 0 5px rgba(255,255,255,.7); opacity: 0; transition: opacity .12s ease; }" +
+    ".cur-tag span { display: block; padding: 2px; color: var(--c); font: 500 15px/1 'Shantell Sans', 'Geist', system-ui, sans-serif; white-space: pre; text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, .7px .7px #fff, -.7px .7px #fff, .7px -.7px #fff, -.7px -.7px #fff; opacity: 0; transition: opacity .12s ease; }" +
     ".cur[data-s=tag] .cur-tag span { opacity: 1; }" +
     (reduce ? ".cur, .cur * { transition: none !important; animation: none !important; }" : "") +
     "@media print { .cur { display: none; } }";
   document.head.appendChild(css);
+  if (document.fonts && document.fonts.load) document.fonts.load("500 15px 'Shantell Sans'").catch(function () {});
 
   var cur = document.createElement("div");
   cur.className = "cur"; cur.setAttribute("aria-hidden", "true"); cur.dataset.s = "arrow";
-  var KITE = "M4.5 4.5 L29 13.2 L19.6 19.6 L13.2 29 Z";
+  var HEAD = '"M3.1 3.4C2.9 2.4 3.7 1.9 4.6 2.3c4.3 1.9 8.3 3.3 12.3 4.7 1.3.5 1.3 1.7.1 2.2-2 .9-3.7 1.3-5 2.7-1.2 1.2-1.7 2.8-2.6 4.7-.6 1.2-1.8 1.1-2.2-.2C6 12 4.2 8 3.1 3.4z"/>';
+  var TAIL = '"M12.2 12.4c2.5 1.2 1 3.6 3.2 4.3 2.2.7 2.3-2.2 4.4-1.5s.8 3.5 3 4.3c1.1.4 2-.1 2.7-.9"/>';
   cur.innerHTML = '<div class="cur-tag"><span></span></div>' +
     '<div class="cur-press"><div class="cur-lean">' +
-    '<svg class="cur-body" viewBox="0 0 36 36"><path class="edge" d="' + KITE + '"/><path class="skin" d="' + KITE + '"/></svg>' +
+    '<svg class="cur-body" viewBox="0 0 28 28"><path class="edge tail" d=' + TAIL + '<path class="edge" d=' + HEAD + '<path class="tail" d=' + TAIL + '<path d=' + HEAD + '</svg>' +
     '</div><i class="cur-ring"></i><i class="cur-plus"></i></div>' +
     '<svg class="cur-bar" viewBox="0 0 24 28"><path/></svg>';
   document.body.appendChild(cur);
@@ -126,9 +132,9 @@
     var b = clamp(vx / 500, 2);                                /* ends of the bar trail, the middle stays on the pointer */
     bar.setAttribute("d", "M" + (12 - b).toFixed(2) + " 2.5Q" + (12 + b).toFixed(2) + " 14 " + (12 - b).toFixed(2) + " 25.5");
     if (state !== "tag") return;
-    var left = x + 26 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
+    var left = x + 33 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
     tag.style.transformOrigin = left ? "100% 0" : "0 0";
-    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 4 : 23)).toFixed(2) + "px," + (ly - y + (up ? -24 : 13)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
+    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 8 : 30)).toFixed(2) + "px," + (ly - y + (up ? -26 : 12)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
   }
 
   function frame(now) {
