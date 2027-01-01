@@ -1,8 +1,8 @@
-/* Site cursor: one small arrow, drawn as an orange outline.
-     arrow  everywhere
-     link   links and buttons: the same arrow with a soft tint inside
-     tag    project tiles: plain orange text types itself beside the arrow
-     plus   images that open larger: a small plus beside the arrow
+/* Site cursor, drawn as a small orange outline: an arrow, or a pointing hand on anything you can click.
+     arrow  everywhere else
+     link   links, buttons and other clickable things: the hand
+     tag    project tiles: the hand, and plain orange text that types itself beside it
+     plus   images that open larger: the hand with a small plus
      bar    running text: a thin bar
    The tip always sits exactly on the pointer; the body leans slightly and the label trails.
    Mouse only. Without JavaScript, on touch, or over native video controls, the normal cursor is used. */
@@ -26,13 +26,12 @@
     ".cur-lean, .cur-press { position: absolute; transform-origin: 0 0; }" +
     ".cur-press { transition: scale .2s cubic-bezier(.2,.8,.2,1); }" +
     ".cur.down .cur-press { scale: .9; }" +
-    /* body */
+    /* arrow and hand */
     ".cur-body { left: -1.6px; top: -1.1px; width: 21px; height: 21px; scale: .4; opacity: 0; transform-origin: 1.6px 1.1px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; }" +
-    ".cur:not([data-s=bar]) .cur-body { scale: 1; opacity: 1; }" +
+    ".cur-hand { left: -8.6px; top: -1.4px; width: 22px; height: 22px; transform-origin: 8.6px 1.4px; }" +
+    ".cur[data-s=arrow] .cur-arrow, .cur:is([data-s=link],[data-s=tag],[data-s=plus]) .cur-hand { scale: 1; opacity: 1; }" +
     ".cur-body path { fill: #fff; stroke: var(--c); stroke-width: 2.1; stroke-linejoin: round; stroke-linecap: round; }" +
     ".cur-body .edge { stroke: #fff; stroke-width: 4; }" +
-    ".cur-body .skin { transition: fill .18s ease; }" +
-    ".cur[data-s=link] .cur-body .skin { fill: #ffdccd; }" +
     ".cur-body .more { opacity: 0; transition: opacity .15s ease; }" +
     ".cur[data-s=plus] .cur-body .more { opacity: 1; }" +
     /* bar on text */
@@ -51,20 +50,22 @@
   var cur = document.createElement("div");
   cur.className = "cur"; cur.setAttribute("aria-hidden", "true"); cur.dataset.s = "arrow";
   var HEAD = '"M3.2 3.6C2.9 2.5 3.8 1.9 4.8 2.4 10.5 5.2 15.3 7.7 20 9.8c1.2.6 1.1 1.8-.2 2.1-1.7.4-3.2.5-4.7 1 1.4 1.8 3 3.4 4.3 5.3.8 1.3-2.1 3.4-3.2 2.4-1.7-1.6-2.8-3.7-4.3-5.5-.9 1.3-1.4 2.6-2.2 3.9-.7 1.1-1.9.9-2.2-.4C6.1 13.6 4.6 8.7 3.2 3.6z"/>';
-  var MORE = '"M26.5 17v7M23 20.5h7"/>';
+  var HAND = '"M8.9 14.4V4.8c0-2.6 4-2.6 4 0v6c.5-1.2 3.5-1.1 3.7.7.6-1 3.3-.8 3.5 1.1.7-.8 3-.4 3 1.7v3.4c0 4.7-2.7 7.5-7.1 7.5-3.5 0-5.4-1.5-7-4.2L5.3 16.5c-1-1.7 1.3-3.6 2.8-2.4z"/>';
+  var MORE = '"M30.5 17v7M27 20.5h7"/>';
   cur.innerHTML = '<div class="cur-tag"><span></span></div>' +
     '<div class="cur-press"><div class="cur-lean">' +
-    '<svg class="cur-body" viewBox="0 0 28 28"><path class="edge" d=' + HEAD + '<path class="skin" d=' + HEAD + '<g class="more"><path class="edge" d=' + MORE + '<path d=' + MORE + '</g></svg>' +
+    '<svg class="cur-body cur-arrow" viewBox="0 0 28 28"><path class="edge" d=' + HEAD + '<path d=' + HEAD + '</svg>' +
+    '<svg class="cur-body cur-hand" viewBox="0 0 28 28"><path class="edge" d=' + HAND + '<path d=' + HAND + '<g class="more"><path class="edge" d=' + MORE + '<path d=' + MORE + '</g></svg>' +
     '</div></div>' +
     '<svg class="cur-bar" viewBox="0 0 20 23"><path d="M10 2v19"/></svg>';
   document.body.appendChild(cur);
   function $(s) { return cur.querySelector(s); }
   var tag = $(".cur-tag"), label = tag.firstChild, lean = $(".cur-lean");
 
-  /* Remember which elements asked for a zoom cursor, before the normal cursor is hidden */
-  var zoom = new WeakSet();
+  /* Remember which elements asked for a zoom or hand cursor, before the normal cursor is hidden */
+  var zoom = new WeakSet(), click = new WeakSet();
   function start() {
-    document.body.querySelectorAll("*").forEach(function (el) { if (getComputedStyle(el).cursor === "zoom-in") zoom.add(el); });
+    document.body.querySelectorAll("*").forEach(function (el) { var c = getComputedStyle(el).cursor; if (c === "zoom-in") zoom.add(el); else if (c === "pointer") click.add(el); });
     root.classList.add("has-cur"); started = true;
   }
 
@@ -85,7 +86,7 @@
     if (!el || el.closest(NATIVE)) return "native";
     if (el.closest("a.tile, [data-cursor]")) return "tag";
     if (zoom.has(el)) return "plus";
-    if (el.closest("a[href], button, [role=button], label, summary")) return "link";
+    if (click.has(el) || el.closest("a[href], button, [role=button], label, summary")) return "link";
     return onText(x, y) ? "bar" : "arrow";
   }
 
