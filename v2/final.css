@@ -894,13 +894,3 @@ body .tile:not(.soon):not(.still):hover .art > canvas.shader, body .tile:hover .
 
 /* The claude.ai viewer sets data-theme on <html> to match its own theme. The site stays light; its own dark mode uses data-mode. */
 :root { color-scheme: light; }
-
-/* Soft pastel mist behind the top of the landing page, with film grain, fading into the page */
-body.bio-home .mist { position: absolute; top: 0; left: 0; right: 0; height: min(980px, 115vh); z-index: -1; pointer-events: none;
-  background: url(../assets/bg/pastel-mist.webp) center top / cover no-repeat;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
-body.bio-home .mist::after { content: ""; position: absolute; inset: 0; background: url(../assets/bg/grain.png) 0 0 / 120px 120px repeat; opacity: .45; mix-blend-mode: multiply; }
-html[data-mode="dark"] body.bio-home .mist { display: none; }
-body.bio-home { position: relative; z-index: 0; }
-/* Phone: lighter frosted bars so the mist shows through instead of a hard band */
-@media (max-width: 760px) { body.bio-home .topbar, body.bio-home .sidenav { background: color-mix(in srgb, var(--bg) 12%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); } }
