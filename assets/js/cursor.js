@@ -27,21 +27,21 @@
     ".cur-press { transition: scale .2s cubic-bezier(.2,.8,.2,1); }" +
     ".cur.down .cur-press { scale: .9; }" +
     /* body */
-    ".cur-body { left: -1.9px; top: -1.3px; width: 25px; height: 25px; scale: .4; opacity: 0; transform-origin: 1.9px 1.3px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; }" +
+    ".cur-body { left: -1.6px; top: -1.1px; width: 21px; height: 21px; scale: .4; opacity: 0; transform-origin: 1.6px 1.1px; transition: scale .22s cubic-bezier(.2,.8,.2,1), opacity .1s ease; }" +
     ".cur:not([data-s=bar]) .cur-body { scale: 1; opacity: 1; }" +
-    ".cur-body path { fill: #fff; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }" +
+    ".cur-body path { fill: #fff; stroke: var(--c); stroke-width: 2.1; stroke-linejoin: round; stroke-linecap: round; }" +
     ".cur-body .edge { stroke: #fff; stroke-width: 4; }" +
     ".cur-body .skin { transition: fill .18s ease; }" +
     ".cur[data-s=link] .cur-body .skin { fill: #ffdccd; }" +
     ".cur-body .more { opacity: 0; transition: opacity .15s ease; }" +
     ".cur[data-s=plus] .cur-body .more { opacity: 1; }" +
     /* bar on text */
-    ".cur-bar { left: -10px; top: -11.5px; width: 20px; height: 23px; opacity: 0; scale: 1 .6; transition: opacity .1s ease, scale .2s cubic-bezier(.2,.8,.2,1); }" +
+    ".cur-bar { left: -8.7px; top: -10px; width: 17.4px; height: 20px; opacity: 0; scale: 1 .6; transition: opacity .1s ease, scale .2s cubic-bezier(.2,.8,.2,1); }" +
     ".cur-bar path { fill: none; stroke: var(--c); stroke-width: 2.3; stroke-linecap: round; }" +
     ".cur[data-s=bar] .cur-bar { opacity: 1; scale: 1; }" +
     /* label */
     ".cur-tag { position: absolute; left: 0; top: 0; }" +
-    ".cur-tag span { display: block; padding: 2px; color: var(--c); font: 500 15px/1 'Shantell Sans', 'Geist', system-ui, sans-serif; white-space: pre; text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, .7px .7px #fff, -.7px .7px #fff, .7px -.7px #fff, -.7px -.7px #fff; opacity: 0; transition: opacity .12s ease; }" +
+    ".cur-tag span { display: block; padding: 2px; color: var(--c); font: 500 14px/1 'Shantell Sans', 'Geist', system-ui, sans-serif; white-space: pre; text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, .7px .7px #fff, -.7px .7px #fff, .7px -.7px #fff, -.7px -.7px #fff; opacity: 0; transition: opacity .12s ease; }" +
     ".cur[data-s=tag] .cur-tag span { opacity: 1; }" +
     (reduce ? ".cur, .cur * { transition: none !important; animation: none !important; }" : "") +
     "@media print { .cur { display: none; } }";
@@ -125,9 +125,9 @@
   function draw() {
     lean.style.transform = "rotate(" + turn.toFixed(2) + "deg)";
     if (state !== "tag") return;
-    var left = x + 24 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
+    var left = x + 21 + tagW > innerWidth - 8, up = y + 70 > innerHeight;
     tag.style.transformOrigin = left ? "100% 0" : "0 0";
-    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 5 : 21)).toFixed(2) + "px," + (ly - y + (up ? -24 : 10)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
+    tag.style.transform = "translate(" + (lx - x + (left ? -tag.offsetWidth - 5 : 18)).toFixed(2) + "px," + (ly - y + (up ? -23 : 8)).toFixed(2) + "px) rotate(" + clamp(lvx / 220, 3).toFixed(2) + "deg)";
   }
 
   function frame(now) {
