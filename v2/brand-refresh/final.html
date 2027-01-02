@@ -154,25 +154,11 @@
   .blog .ds .nds-mark svg { clip-path:none }
 }
     .blog .ds .nds-lib h3, .blog .ds .nds-lib h3 { letter-spacing: 0; }
-    /* Library comparison: one question, two answers */
-    .lq { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 32px; }
-    .blog .ds .lq p { margin: 0; font: 500 18px/26px "Geist", system-ui, sans-serif; color: #0a0a0a; }
-    .lq span { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: 8px; font: 500 15px/1 "IBM Plex Sans", system-ui, sans-serif; color: #2a101d; background: #f89650; }
-    .lc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .lc > div { display: flex; flex-direction: column; min-width: 0; }
-    .blog .ds .lc h3 { margin: 0 0 4px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: 0; color: #737373; }
-    .blog .ds .lc p { margin: 0 0 16px; font: 500 26px/32px "Geist", system-ui, sans-serif; letter-spacing: -.02em; color: #0a0a0a; }
-    .blog .ds .lc ul { flex: 1; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .blog .ds .lc li { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 60px; box-sizing: border-box; margin: 0; padding: 12px 18px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); font: 500 15px/22px "Geist", system-ui, sans-serif; color: #0a0a0a; transition: background-color .6s ease, box-shadow .6s ease; transition-delay: var(--t, 0s); }
-    .blog .ds .lc li small { font: 400 14px/20px "Geist", system-ui, sans-serif; color: #6b6b6b; }
-    .blog .ds .lc.go li { background: #feeee2; box-shadow: inset 0 0 0 1px #f89650; }
-    .lc:not(.go) li { transition-duration: 0s; transition-delay: 0s; }
     /* pause button, used by the illustrations */
     .libx-play { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: #737373; transition: background-color .2s ease, color .2s ease; }
     .libx-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .libx-play .p2, .libx-play.off .p1 { display: none; }
     .libx-play.off .p2 { display: inline; fill: currentColor; }
-    @media (max-width: 600px) { .lc { grid-template-columns: 1fr; gap: 32px; } .lq { margin-bottom: 28px; } .blog .ds .lc p { font-size: 24px; line-height: 30px; } }
     /* Theme tabs: one control as wide as the screen below it, with a colour preview in every tab */
     .th-tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 12px; background: #e9e9e8; }
     .th-pill { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 9px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .08), 0 4px 10px -4px rgba(0, 0, 0, .12); transition: transform .42s cubic-bezier(.3, 1.2, .4, 1), width .42s cubic-bezier(.3, 1.2, .4, 1); }
@@ -325,13 +311,6 @@
       <p>Most of the old components were Ant Design components with our styles added on top. The look of one button could be set in several places, so it was hard to know where to change it.</p>
       <p>This also affected how we worked with <strong>AI agents</strong>. We were using them to design screens, and they often got our components wrong. <span class="todo">Confirm this reason with Mrinmoy</span></p>
     </div>
-    <figure class="reveal"><div class="nds-panel">
-      <div class="lq"><p>Where do you change how this button looks?</p><span aria-hidden="true">Save</span></div>
-      <div class="lc" id="lib">
-        <div><h3>Old library, Ant Design</h3><p>In several places</p><ul><li style="--t:.3s">Ant Design's button</li><li style="--t:1.1s">Our styles on top</li><li style="--t:1.9s">Changes made on one screen</li></ul></div>
-        <div><h3>New library, shadcn and Radix</h3><p>In one place</p><ul><li style="--t:.3s">Our button<small>Colours, spacing, states and options</small></li></ul></div>
-      </div>
-    </div></figure>
     <div class="prose reveal">
       <p>With shadcn, the components are in our own code, and Radix handles behaviour like opening menus and keyboard use. Each component has its styles and a fixed list of options in one place, so <strong>people and agents have clear rules to follow</strong>.</p>
       <p>Engineering led the move. My part was making sure the new components had the right look and states.</p>
@@ -488,12 +467,6 @@ addEventListener("resize",wire);document.fonts&&document.fonts.ready.then(wire);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});$$(".nds-mark").forEach(m=>io.observe(m));
 $("#bars").innerHTML=BARS.map((b,i)=>`<path class="nds-seg-p" style="--fx:${b[1]};--fy:${b[2]};--i:${i}" fill="${b[0]}" d="${b[3]}"/>`).join("");
-/* Library comparison: each place lights up in turn when the figure comes into view, then stays lit */
-{
-const lib=$("#lib");
-if(calm)lib.classList.add("go");
-else new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6)lib.classList.add("go");else if(!e.isIntersecting)lib.classList.remove("go")},{threshold:[0,.6]}).observe(lib);
-}
 /* Theme tabs: the highlight slides, and the screens fade in place because they line up exactly */
 {
 const box=$(".th-tabs"),pill=$(".th-pill"),tabs=$$("button",box),imgs=$$(".th-screen img"),txt=$$(".th-text p"),panel=$("#th-panel");
