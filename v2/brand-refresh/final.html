@@ -62,37 +62,14 @@
     .k-rows button[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 1px var(--on); font-weight: 500; }
     .cap-s { margin: 12px 0 0; font: 400 13px/20px "Geist", system-ui, sans-serif; color: #737373; }
 
-    .diff { width: 100%; margin: 28px 0 0; border-collapse: separate; border-spacing: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.08); background: #fff; font: 400 14px/20px "Geist", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-    .diff :is(th, td) { padding: 11px 16px; text-align: left; border-top: 1px solid rgba(0,0,0,.06); font-weight: 400; } .diff thead th { border-top: 0; color: #737373; font-size: 13px; } .diff tbody th { color: #0a0a0a; }
-    .diff td { width: 27%; color: #202020; white-space: nowrap; } .diff em { display: inline-block; width: 16px; font-style: normal; }
-    .diff .del { background: #fdf3f2; } .diff .del em { color: #b3372a; } .diff .add { background: #f1f8f3; } .diff .add em { color: #22744a; } .diff .same { padding-left: 32px; } .diff .same span { margin-left: 12px; color: #737373; }
     .sw { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
 
-    .hue-split { display: grid; grid-template-columns: 200px 96px 1fr; align-items: stretch; margin: 32px 0 0; padding: 32px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
-    .hue-split p { margin: 0; font: 400 13px/19px "Geist", system-ui, sans-serif; color: #737373; } .hue-split b { display: block; font-weight: 500; font-size: 14px; color: #0a0a0a; }
-    .sp-from { align-self: center; } .sp-chip { height: 72px; border-radius: 8px; margin-bottom: 12px; background: #1E55F9; }
-    .sp-lines { width: 100%; height: 100%; fill: none; stroke: #c9c9c9; stroke-width: 1.5; } .sp-lines path { vector-effect: non-scaling-stroke; }
-    .sp-to { display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px; } .sp-to > div { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 14px; min-height: 60px; } .sp-to > div > i { width: 36px; height: 36px; border-radius: 8px; }
-    .sp-eg { display: flex; align-items: center; gap: 12px; } .sp-eg .box { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #202020; } .sp-eg .box svg { width: 12px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .sp-eg .tab { padding-bottom: 4px; border-bottom: 2px solid #202020; font: 500 14px/20px "Geist", system-ui, sans-serif; } .sp-eg .k-fake { display: inline-grid; place-items: center; height: 34px; padding: 0 14px; border-radius: 8px; background: #F89650; color: #2A101D; font: 500 14px/1 "Geist", system-ui, sans-serif; } .sp-eg .lk { color: #1E55F9; font: 500 14px/20px "Geist", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-    .btns { margin: 32px 0 0; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
-    .btns .pair { display: grid; grid-template-columns: 1fr 1fr; } .btns .pair + .pair { border-top: 1px solid rgba(0,0,0,.08); }
-    .btns .pair > div { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 32px 20px; } .btns .pair > div + div { border-left: 1px solid rgba(0,0,0,.08); }
-    .btns p { margin: 0; font: 400 13px/18px "Geist", system-ui, sans-serif; color: #737373; text-align: center; } .btns p b { font-weight: 500; color: #0a0a0a; }
-    .btns .demo { display: inline-grid; place-items: center; height: 40px; padding: 0 16px; border-radius: 8px; background: #F89650; font: 500 14px/1 "Geist", system-ui, sans-serif; }
-    .states { display: none; flex-wrap: wrap; justify-content: center; gap: 10px; } .states span { display: grid; gap: 6px; justify-items: center; font: 400 12px/16px "Geist", system-ui, sans-serif; color: #737373; } .states i { display: grid; place-items: center; height: 34px; padding: 0 12px; border-radius: 8px; font: 500 13px/1 "Geist", system-ui, sans-serif; font-style: normal; color: var(--p-t); }
-    @media (hover: none) { .states { display: flex; } .btns .k-btn, .try-hint { display: none; } }
 
-    .looks { list-style: none; margin: 8px 0 0; padding: 0; }
     @media (max-width: 700px) {
       .live-kit { margin-top: 28px; } .lk-in { grid-template-columns: 44px 1fr; } .k-side { padding: 16px 10px; } .k-grid { grid-template-columns: 1fr; } .k-cell { min-height: 0; padding: 16px 16px 20px; } .k-cell:nth-child(odd) { border-right: 0; } .k-cell:nth-last-child(2) { border-bottom: 1px solid rgba(0,0,0,.06); }
       .lk-top { padding-left: 16px; }
-      .diff thead { display: none; } .diff tr { display: grid; grid-template-columns: 1fr 1fr; } .diff tbody th { grid-column: 1 / -1; padding: 12px 14px 8px; } .diff td { width: auto; border-top: 0; padding: 8px 14px; } .diff .same { grid-column: 1 / -1; padding-left: 14px; padding-bottom: 12px; }
-      .hue-split { grid-template-columns: 1fr; padding: 20px; } .sp-lines { height: 40px; } .sp-lines .d { display: none; } .sp-chip { height: 48px; } .sp-to > div { grid-template-columns: 32px 1fr auto; gap: 12px; }
-      .btns .pair > div { padding: 24px 10px; }
     }
-    @media (min-width: 701px) { .sp-lines .m { display: none; } }
     @media (prefers-reduced-motion: reduce) { .kit, .kit * { transition: none !important; } }
   </style>
 </head>
@@ -106,12 +83,9 @@
 <nav class="sidenav" aria-label="On this page">
   <a href="#top" class="on">Overview</a>
   <a href="#problem">The problem</a>
-  <a href="#directions">Directions explored</a>
-  <a href="#code">Building it in code</a>
-  <a href="#colour">Changing how colour is used</a>
-  <a href="#buttons">Orange buttons</a>
-  <a href="#details">Sidebar, loader and controls</a>
-  <a href="#qa">Design QA</a>
+  <a href="#direction">The direction</a>
+  <a href="#versions">From v2 to v3</a>
+  <a href="#code">How I worked</a>
   <a href="#outcome">Outcome</a>
   <a href="#learned">What I learned</a>
 </nav>
@@ -126,7 +100,7 @@
       <div><dt>Platform</dt><dd>Web app</dd></div>
     </dl>
     <div class="prose intro">
-      <p>Everstage's website had moved to a new maroon and orange brand, but the product was still navy and blue. I adapted the brand for the product and built the changes in code.</p>
+      <p>Everstage's website had moved to a new maroon and orange brand, but the product was still navy and blue. I adapted the brand for the product and built the changes in code, first on our v2 components and then on v3.</p>
     </div>
     <!-- Image A (hero): swap in matching before and after screens here once they exist -->
     <figure class="live-kit kit reveal" id="kit">
@@ -135,7 +109,7 @@
         <div class="k-side" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></div>
         <div class="k-grid">
           <div class="k-cell"><p>Primary button</p><button class="k-btn" type="button">Save changes</button></div>
-          <div class="k-cell"><p>Link</p><a class="k-link" href="#colour">See how colour is used</a></div>
+          <div class="k-cell"><p>Link</p><a class="k-link" href="#versions">From v2 to v3</a></div>
           <div class="k-cell"><p>Tabs</p><div class="k-tabs pick"><button type="button" aria-pressed="true">Details</button><button type="button" aria-pressed="false">People</button><button type="button" aria-pressed="false">History</button></div></div>
           <div class="k-cell"><p>Controls</p><div class="k-ctl"><label><input type="checkbox" checked>Checkbox</label><label><input type="radio" checked>Radio</label><label><input type="checkbox" role="switch" class="k-sw" checked>Switch</label></div></div>
           <div class="k-cell"><p>Selected row</p><div class="k-rows pick"><button type="button" aria-pressed="false">Row one</button><button type="button" aria-pressed="true">Row two</button></div></div>
@@ -154,113 +128,47 @@
     <div class="slots two"><figure class="slot reveal "><p><b>Image to add</b>Everstage's website (01-website.png)</p></figure><figure class="slot reveal "><p><b>Image to add</b>The old app (02-old-app.png)</p></figure></div>
   </section>
 
-  <section class="sec" id="directions" aria-labelledby="directions-h">
-    <h2 class="cs-h2 reveal" id="directions-h">Directions explored</h2>
+  <section class="sec" id="direction" aria-labelledby="direction-h">
+    <h2 class="cs-h2 reveal" id="direction-h">The direction</h2>
     <div class="prose reveal">
       <p>I designed three variations on the same product screen to compare how much of the brand colour to use and where.</p>
-    </div>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">01</span>Light with blue</h3>
-      <div class="prose">
-        <p>A light grey sidebar and top bar, with the existing blue for selected states and the full-colour logo. This was the smallest change from the old design.</p>
-      </div>
-    </div>
-    <figure class="slot reveal "><p><b>Image to add</b>03-variation-light-blue.png</p></figure>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">02</span>Light with maroon</h3>
-      <div class="prose">
-        <p>The same light layout, with maroon replacing blue for tabs, selected rows and icons.</p>
-      </div>
-    </div>
-    <figure class="slot reveal "><p><b>Image to add</b>04-variation-light-maroon.png</p></figure>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">03</span>Maroon sidebar</h3>
-      <div class="prose">
-        <p>A dark maroon sidebar and top bar with a warm gradient at the bottom. Tables and forms stayed on a white background.</p>
-      </div>
-    </div>
-    <figure class="slot reveal "><p><b>Image to add</b>05-variation-maroon-sidebar.png</p></figure>
-    <div class="prose reveal" style="margin-top:40px">
       <p>The team chose the maroon sidebar, paired with orange for the primary buttons. Together, they matched Everstage's refreshed website most closely. <mark class="todo">Confirm who made the choice</mark></p>
     </div>
-    <figure class="slot reveal "><p><b>Image to add</b>The final product screen, with an orange primary button visible</p></figure>
+    <figure class="slot reveal "><p><b>Image to add</b>The three variations side by side (images 03 to 05)</p></figure>
+  </section>
+
+  <section class="sec" id="versions" aria-labelledby="versions-h">
+    <h2 class="cs-h2 reveal" id="versions-h">From v2 to v3</h2>
+    <div class="prose reveal">
+      <p>While I was working on the refresh, engineering was moving the product from its existing components (v2) to a new component library (v3). They were separate efforts that overlapped. <mark class="todo">Confirm wording with Mrinmoy</mark></p>
+    </div>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">01</span>Starting on v2</h3>
+      <div class="prose">
+        <p>I first built the changes on the existing components. Most of them were to shared colours and components, so they applied across many screens. Some screens didn't use the shared colours, so I found and replaced 36 hardcoded blue values.</p>
+      </div>
+    </div>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">02</span>Why we moved to v3</h3>
+      <div class="prose">
+        <p><mark class="todo" style="margin-left:0">Add the reason for the move, in your words</mark></p>
+      </div>
+    </div>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">03</span>Adapting it for v3</h3>
+      <div class="prose">
+        <p>I then adapted the changes for the new components. The new library used code as its design reference, so at this stage I worked from Storybook and the codebase instead of Figma.</p>
+      </div>
+    </div>
+    <figure class="slot reveal "><p><b>Image to add</b>The same component in v2 and v3, from Storybook</p></figure>
   </section>
 
   <section class="sec" id="code" aria-labelledby="code-h">
-    <h2 class="cs-h2 reveal" id="code-h">Building it in code</h2>
+    <h2 class="cs-h2 reveal" id="code-h">How I worked</h2>
     <div class="prose reveal">
       <p>I used Storybook, which shows our components and their states in one place, as my reference. I reviewed the components there, then used Claude Code to make the changes in the product's codebase.</p>
-      <p>Most of the changes were to shared colours and components, so they applied across many screens. I also removed the blue tint from the greys and updated the success, warning and error colours.</p>
-      <p>Some screens didn't use the shared colours. In my first version, I found and replaced 36 hardcoded blue values.</p>
-      <p>I documented the old value, new value and affected areas for each change, for engineers to refer to.</p>
+      <p>After the main changes were in, I went through the product one area at a time and fixed what was off. I logged about 100 changes, and documented the old value, new value and affected areas for engineers to refer to.</p>
     </div>
-    <div class="reveal"><table class="diff"><thead><tr><th scope="col">Used for</th><th scope="col">Old value</th><th scope="col">New value</th></tr></thead><tbody><tr><th scope="row">Primary button</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#1E55F9" aria-hidden="true"></i>#1E55F9</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#F89650" aria-hidden="true"></i>#F89650</td></tr><tr><th scope="row">Primary button, hover</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#1946CF" aria-hidden="true"></i>#1946CF</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#FAA76C" aria-hidden="true"></i>#FAA76C</td></tr><tr><th scope="row">Primary button, pressed</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#1438A6" aria-hidden="true"></i>#1438A6</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#FBB584" aria-hidden="true"></i>#FBB584</td></tr><tr><th scope="row">Primary button text</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#FFFFFF" aria-hidden="true"></i>#FFFFFF</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#2A101D" aria-hidden="true"></i>#2A101D</td></tr><tr><th scope="row">Links</th><td class="same" colspan="2"><i class="sw" style="background:#1E55F9" aria-hidden="true"></i>#1E55F9<span>Unchanged</span></td></tr><tr><th scope="row">Selected and active states</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#1E55F9" aria-hidden="true"></i>#1E55F9</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#202020" aria-hidden="true"></i>#202020</td></tr><tr><th scope="row">Sidebar</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#091862" aria-hidden="true"></i>#091862</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#341424" aria-hidden="true"></i>#341424</td></tr></tbody></table>
-    <p class="cap-s">Some of the changes, with their old and new values.</p></div>
-    <div class="prose reveal" style="margin-top:32px">
-      <p>While I was working on the refresh, engineering was moving the product to a new component library. I first built the changes on the existing components, then adapted them for the new ones. The new library used code as its design reference, so at this stage I worked from Storybook and the codebase instead of Figma. <mark class="todo">Confirm wording with Mrinmoy</mark></p>
-    </div>
-    <figure class="slot reveal "><p><b>Image to add</b>One component in Storybook, before and after</p></figure>
-  </section>
-
-  <section class="sec" id="colour" aria-labelledby="colour-h">
-    <h2 class="cs-h2 reveal" id="colour-h">Changing how colour is used</h2>
-    <div class="prose reveal">
-      <p>The old design used the same blue for buttons, links, tabs, checkboxes and selected rows. Once we'd decided on orange for primary buttons, I had to work out what the other elements should use. I split the blue into three:</p>
-    </div>
-    <figure class="hue-split kit reveal" aria-label="The old design used one blue for everything. It became orange for primary buttons, blue for links, and near-black for selected and active states.">
-      <div class="sp-from"><div class="sp-chip"></div><p><b>One blue</b>Buttons, links, tabs, checkboxes and selected rows</p></div>
-      <svg class="sp-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M8 50C50 50 50 15 92 15M8 50H92M8 50C50 50 50 85 92 85"/></g><g class="m"><path d="M50 10V90"/></g></svg>
-      <div class="sp-to">
-        <div><i style="background:#F89650"></i><p><b>Orange</b>Primary buttons</p><span class="sp-eg" aria-hidden="true"><span class="k-fake">Save</span></span></div>
-        <div><i style="background:#1E55F9"></i><p><b>Blue</b>Links</p><span class="sp-eg" aria-hidden="true"><span class="lk">View details</span></span></div>
-        <div><i style="background:#202020"></i><p><b>Near-black</b>Selected and active states</p><span class="sp-eg" aria-hidden="true"><span class="tab">Details</span><span class="box"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span></span></div>
-      </div>
-    </figure>
-  </section>
-
-  <section class="sec" id="buttons" aria-labelledby="buttons-h">
-    <h2 class="cs-h2 reveal" id="buttons-h">Orange buttons</h2>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">01</span>Text contrast</h3>
-      <div class="prose">
-        <p>White text on the orange had a contrast ratio of 2.2:1, below the 4.5:1 accessibility guideline. I used dark maroon text instead, which is about 8:1.</p>
-      </div>
-    </div>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">02</span>Hover state</h3>
-      <div class="prose">
-        <p>Our buttons usually get darker on hover. Darkening this orange made it look brown, so the hover state is lighter.</p>
-      </div>
-    </div>
-    <figure class="btns kit reveal">
-      <div class="pair">
-        <div class="old"><p><b>Before</b></p><button class="k-btn" type="button">Save changes</button><div class="states " aria-hidden="true"><span><i style="background:var(--p)">Save</i>Default</span><span><i style="background:var(--p-h)">Save</i>Hover</span><span><i style="background:var(--p-a)">Save</i>Pressed</span></div></div>
-        <div><p><b>After</b></p><button class="k-btn" type="button">Save changes</button><div class="states " aria-hidden="true"><span><i style="background:var(--p)">Save</i>Default</span><span><i style="background:var(--p-h)">Save</i>Hover</span><span><i style="background:var(--p-a)">Save</i>Pressed</span></div></div>
-      </div>
-      <div class="pair">
-        <div><span class="demo" style="color:#fff">Save changes</span><p><b>2.2:1</b> with white text</p></div>
-        <div><span class="demo" style="color:#2A101D">Save changes</span><p><b>About 8:1</b> with maroon text</p></div>
-      </div>
-    </figure>
-    <p class="cap-s try-hint reveal">Hover over, press or tab to the top two buttons to see their states.</p>
-  </section>
-
-  <section class="sec" id="details" aria-labelledby="details-h">
-    <h2 class="cs-h2 reveal" id="details-h">Sidebar, loader and controls</h2>
-    <div class="prose reveal">
-      <p><b class="lead">Sidebar:</b> Maroon, with a warm gradient and fine lines at the bottom.</p>
-      <p><b class="lead">Loader:</b> An animated version of the Everstage logo, used for larger loading states.</p>
-      <p><b class="lead">Controls:</b> Updated checkboxes, radios, switches, steppers and the calendar.</p>
-    </div>
-    <div class="slots three"><figure class="slot reveal "><p><b>Image to add</b>Short loop of the sidebar</p></figure><figure class="slot reveal "><p><b>Image to add</b>Short loop of the loader</p></figure><figure class="slot reveal "><p><b>Image to add</b>Short loop of the controls</p></figure></div>
-  </section>
-
-  <section class="sec" id="qa" aria-labelledby="qa-h">
-    <h2 class="cs-h2 reveal" id="qa-h">Design QA</h2>
-    <div class="prose reveal">
-      <p>After the main changes were in, I went through the product one area at a time and fixed issues with borders, spacing, hover states and contrast. I logged about 100 changes, most with before and after screenshots.</p>
-    </div>
-    <figure class="slot reveal "><p><b>Image to add</b>6 to 8 before and after pairs, picked by you</p></figure>
   </section>
 
   <section class="sec" id="outcome" aria-labelledby="outcome-h">
@@ -274,8 +182,7 @@
   <section class="sec" id="learned" aria-labelledby="learned-h">
     <h2 class="cs-h2 reveal" id="learned-h">What I learned</h2>
     <div class="prose reveal">
-      <p>Deciding where to use orange took more thought than choosing the palette. Limiting it to primary buttons made the other colour decisions easier.</p>
-      <p>Working in code also let me check changes on real screens, where I found issues I would have missed in a mockup. <mark class="todo">Confirm this section reflects your view</mark></p>
+      <p>Working in code let me check changes on real screens, where I found issues I would have missed in a mockup. <mark class="todo">Confirm this reflects your view</mark></p>
     </div>
   </section>
 
