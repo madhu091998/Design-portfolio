@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Redesigning Everstage's design system · Madhumitha</title>
-  <meta name="description" content="Translating Everstage's new brand into a product theme, and using AI agents to update shared React components.">
+  <meta name="description" content="Translated Everstage's new brand into its product UI, using AI agents to update shared components directly in code alongside engineering.">
   <!-- Draft: don't publish while any orange note is left on this page -->
   <meta name="theme-color" content="#ffffff">
   <!-- Dark mode is off for now. To bring it back, restore: try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-mode", "dark"); } catch (e) {} -->
@@ -186,6 +186,8 @@
       .chg-shot li i::before { content: counter(chg); position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; }
     }
     .blog .ds figure > img.shot { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+    .blog .ds .nds-loader { padding-block: 40px; min-height: 0; }
+    .blog .ds .nds-loader svg { height: 44px; }
     /* Theme tabs: plain text labels, a line under the chosen one */
     .th-tabs { display: flex; gap: 28px; border-bottom: 1px solid #e5e5e5; }
     .th-tabs button { margin: 0 0 -1px; padding: 10px 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: none; font: 400 15px/22px "Geist", system-ui, sans-serif; color: #737373; white-space: nowrap; transition: color .2s ease, border-color .2s ease; }
@@ -333,7 +335,7 @@
     <h2 class="cs-h2 reveal" id="in-code-h">Working directly in the codebase</h2>
     <div class="prose reveal">
       <p>One of the most interesting parts of this project was being able to work directly in the product codebase.</p>
-      <p>Using Claude Code, I could inspect existing React components, describe what needed to change, see the results in the product, and keep refining them.</p>
+      <p>Using Claude Code, I could inspect existing components, describe what needed to change, see the results in the product, and keep refining them.</p>
     </div>
     <figure class="reveal"><img class="shot" src="../../assets/brand-refresh/storybook-badge.webp" width="2000" height="898" loading="lazy" decoding="async" alt="Storybook with a list of components on the left and the badge component in six colours and eight sizes"><figcaption>The badge component in Storybook, in every colour and size.</figcaption></figure>
     <div class="prose reveal">
