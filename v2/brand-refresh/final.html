@@ -29,7 +29,6 @@
     .blog .ds .todo { display: inline-block; padding: 1px 8px; border-radius: 4px; font: 500 13px/1.5 "Geist", system-ui, sans-serif; color: #8a3a12; background: #feeadc; }
     .blog .ds .phase { margin-top: 24px; } .blog .ds .phase strong { display: block; font-weight: 500; color: #0a0a0a; } .blog .ds .phase p { margin: 2px 0 0; }
     .blog .ds .sub { margin-top: 44px; } .blog .ds .sub .cs-h3 { margin: 0 0 10px; display: block; } .blog .ds .sub .pn { margin-right: 12px; font: 400 13px/1 "Geist", system-ui, sans-serif; color: var(--mid); }
-    .blog .ds .cs-facts { margin-top: 32px; }
     .blog .ds figure + .prose, .blog .ds pre + .prose { margin-top: 28px; }
     .ds pre { margin: 20px 0 0; padding: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: 13px/1.7 "Geist Mono", ui-monospace, monospace; color: #303030; }
     .ds pre i { font-style: normal; color: #757575; } .ds pre .del { color: #a3281c; } .ds pre .add { color: #187146; }
@@ -166,7 +165,8 @@
 </div>
 
 <nav class="sidenav" aria-label="On this page">
-  <a href="#top" class="on">Summary</a>
+  <a href="#top" class="on">Overview</a>
+  <a href="#problem">The problem</a>
   <a href="#brand">The challenge</a>
   <a href="#direction">Approach</a>
   <a href="#library">New library</a>
@@ -179,6 +179,12 @@
 <main class="page ds" id="top">
   <header class="hero">
     <h1>Updating the design system for Everstage's three products</h1>
+    <dl class="cs-facts">
+      <div><dt>My role</dt><dd>Product design and front-end build</dd></div>
+      <div><dt>Team</dt><dd>Mrinmoy Roy, Engineers</dd></div>
+      <div><dt>Timeline</dt><dd>June to December 2026</dd></div>
+      <div><dt>Worked in</dt><dd>Figma, Storybook, Claude Code, React</dd></div>
+    </dl>
     <div class="prose intro">
       <p>Everstage has three products: ICM for commissions, CPQ for quotes, and TQM for territories and quotas. I designed a new look they can all share, and used AI agents to make the changes in code.</p>
     </div>
@@ -193,18 +199,13 @@
     </div>
   </header>
 
-  <section id="short" aria-label="Summary" style="margin-top:48px">
+  <section class="sec" id="problem" aria-labelledby="problem-h">
+    <h2 class="cs-h2 reveal" id="problem-h">The problem</h2>
     <div class="prose reveal">
-      <p><strong>The problem:</strong> Everstage had rebranded, and its website was now maroon and orange. All three products were still navy and blue, so the website and the products no longer looked like they came from the same company.</p>
+      <p>Everstage had rebranded, and its website was now maroon and orange. All three products were still navy and blue, so the website and the products no longer looked like they came from the same company.</p>
       <p>The products also had their own inconsistencies. Some features had built their own versions of the same components, so buttons, spacing and colours could change from page to page. To update the look, we would have had to fix many of these one by one.</p>
       <p>We couldn't just swap the old blue for the new brand colour either. The same blue was used for buttons, links, tabs and selected items, so all of them would have changed together.</p>
     </div>
-    <dl class="cs-facts reveal">
-      <div><dt>My role</dt><dd>Product design and front-end build</dd></div>
-      <div><dt>Team</dt><dd>Mrinmoy Roy, Engineers</dd></div>
-      <div><dt>Timeline</dt><dd>June to December 2026</dd></div>
-      <div><dt>Worked in</dt><dd>Figma, Storybook, Claude Code, React</dd></div>
-    </dl>
   </section>
 
   <section class="sec" id="brand" aria-labelledby="brand-h">
