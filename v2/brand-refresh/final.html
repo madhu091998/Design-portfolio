@@ -154,47 +154,64 @@
   .blog .ds .nds-mark svg { clip-path:none }
 }
     .blog .ds .nds-lib h3, .blog .ds .nds-lib h3 { letter-spacing: 0; }
-    /* Library comparison: wires run from wherever the look is set to the button it changes */
-    .blog .ds #lib { position: relative; }
-    .blog .ds #lib ul { padding-right: 28px; }
-    .blog .ds #lib li { transition: border-color .3s ease, box-shadow .3s ease; }
-    .blog .ds #lib li.lit { border-color: #f89650; box-shadow: 0 0 0 1px #f89650; }
-    .blog .ds #lib .own span { transition: color .25s ease; }
-    .blog .ds #lib .own span.lit, .blog .ds #lib i.lit { color: #0a0a0a; }
-    .blog .ds #lib i { font-style: normal; padding-bottom: 1px; transition: color .2s ease, box-shadow .2s ease; }
-    .blog .ds #lib i.lit { box-shadow: 0 2px 0 #f89650; }
-    .lb-stage { position: relative; display: grid; place-items: center; height: 92px; margin-top: 16px; border: 1px solid #e8e8e8; border-radius: 8px; background: #fff; }
-    .lb-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; fill: none; }
-    .lb-wires .w { stroke: #d4d4d4; stroke-width: 1.5; }
-    .lb-wires circle { fill: #d4d4d4; transition: fill .3s ease; }
-    .lb-wires circle.lit { fill: #f89650; }
-    .lb-wires .f { stroke: #f89650; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0 2; opacity: 0; }
-    .lb-wires .f.go { animation: lb-go .75s cubic-bezier(.45, 0, .3, 1) both; }
-    @keyframes lb-go {
+    /* Library comparison: the button sits on top, with everything that sets its look feeding into it from below */
+    .libx { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .libx-card { --ac: 30, 85, 249; position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; padding: 22px; border-radius: 16px; overflow: hidden; background: radial-gradient(90% 60% at 50% 32%, #fff 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(180deg, #e9eefb 0%, #f3f5fc 100%); }
+    .libx-card.new { --ac: 240, 128, 52; background: radial-gradient(90% 60% at 50% 32%, #fff 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(180deg, #fbe9dc 0%, #fdf4ec 100%); }
+    .libx-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(rgba(var(--ac), .28) 1px, transparent 1.3px) 50% 0 / 16px 16px; -webkit-mask-image: radial-gradient(60% 46% at 50% 36%, #000, transparent); mask-image: radial-gradient(60% 46% at 50% 36%, #000, transparent); }
+    .blog .ds .libx-card h3 { margin: 0; padding-right: 32px; font: 500 14px/20px "Geist", system-ui, sans-serif; letter-spacing: 0; color: #0a0a0a; }
+    .blog .ds .libx-card > p { margin: 16px 0 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #6b6b6b; }
+    .libx-stage { position: relative; display: grid; place-items: center; height: 148px; margin-bottom: 44px; }
+    .libx-wires { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; fill: none; pointer-events: none; }
+    .libx-wires .w { stroke: rgba(var(--ac), .2); stroke-width: 1.5; transition: stroke .5s ease; }
+    .libx-wires .w.lit { stroke: rgba(var(--ac), .6); }
+    .libx-wires .f { stroke: rgb(var(--ac)); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 2; opacity: 0; filter: drop-shadow(0 0 5px rgba(var(--ac), .7)); }
+    .libx-wires .f.go { animation: libx-go .8s cubic-bezier(.5, 0, .3, 1) both; }
+    .libx-wires circle { fill: #fff; stroke: rgba(var(--ac), .35); stroke-width: 1.5; transition: fill .3s ease, stroke .3s ease; }
+    .libx-wires circle.lit { fill: rgb(var(--ac)); stroke: rgb(var(--ac)); }
+    @keyframes libx-go {
       0% { opacity: 1; stroke-dasharray: 0 2; stroke-dashoffset: 0; }
-      35% { stroke-dasharray: .3 2; stroke-dashoffset: 0; }
-      75% { stroke-dasharray: .3 2; stroke-dashoffset: -.7; }
+      30% { stroke-dasharray: .28 2; stroke-dashoffset: 0; }
+      75% { stroke-dasharray: .28 2; stroke-dashoffset: -.72; }
       99% { opacity: 1; }
       100% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: -1; }
     }
-    .lb-btn { box-sizing: border-box; display: grid; place-items: center; height: 38px; min-width: 76px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; font: 500 14px/1 "IBM Plex Sans", system-ui, sans-serif; color: #2a101d; background: #f89650; transition: all .3s cubic-bezier(.2, 0, 0, 1); }
-    .lb-btn[data-v="none"] { color: #a3a3a3; background: #f5f5f5; border: 1px dashed #c9c9c9; }
-    .lb-btn[data-v="o1"] { height: 32px; min-width: 64px; padding: 0 15px; border-radius: 6px; color: #fff; background: #1677ff; font-weight: 400; }
-    .lb-btn[data-v="o2"] { color: #fff; background: #1e55f9; }
-    .lb-btn[data-v="o3"] { height: 44px; min-width: 96px; border-radius: 4px; color: #fff; background: #1e55f9; }
-    .lb-btn[data-v="hover"] { background: #faa76c; }
-    .lb-btn[data-v="focus"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2a101d; }
-    .lb-btn[data-v="disabled"] { opacity: .4; }
-    .lb-btn[data-v="ghost"] { color: #202020; background: #fff; border-color: #cfcfcf; }
-    .lb-btn[data-v="text"] { color: #202020; background: transparent; }
-    .lb-btn[data-v="link"] { color: #1e55f9; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
-    .lb-btn[data-v="dashed"] { color: #202020; background: #fff; border: 1px dashed #a3a3a3; }
-    .lb-play { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: #737373; }
-    .lb-play:hover { background: #e8e8e8; color: #0a0a0a; }
-    .lb-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .lb-play .p2, .lb-play.off .p1 { display: none; }
-    .lb-play.off .p2 { display: inline; fill: currentColor; }
-    @media (prefers-reduced-motion: reduce) { .lb-play { display: none; } .lb-wires .f { display: none; } }
+    .blog .ds .libx-card ul { flex: 1; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .blog .ds .libx-card.old ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .blog .ds .libx-card li { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin: 0; padding: 14px; border: 0; border-radius: 12px; font: 400 13px/18px "Geist", system-ui, sans-serif; color: #404040; background: rgba(255, 255, 255, .72); box-shadow: 0 0 0 1px rgba(var(--ac), .1); transition: background-color .4s ease, box-shadow .4s ease, transform .5s cubic-bezier(.2, 1.3, .4, 1), color .3s ease; }
+    .blog .ds .libx-card li.lit { color: #0a0a0a; background: #fff; box-shadow: 0 0 0 1px rgba(var(--ac), .32), 0 10px 22px -10px rgba(var(--ac), .42); }
+    .blog .ds .libx-card.old li.now { transform: translateY(-4px); }
+    .libx-card li > svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease; }
+    .libx-card li.lit > svg { stroke: rgb(var(--ac)); }
+    .blog .ds .libx-card li.own { justify-content: center; gap: 3px; padding: 14px 16px; }
+    .blog .ds .libx-card .own b { font-weight: 500; font-size: 14px; line-height: 20px; color: #0a0a0a; }
+    .blog .ds .libx-card .own span { color: #737373; transition: color .3s ease; }
+    .blog .ds .libx-card .own span.lit { color: #0a0a0a; }
+    .blog .ds .libx-card .own i { margin: 0 -3px; padding: 1px 3px; border-radius: 5px; font-style: normal; transition: background-color .25s ease, color .25s ease; }
+    .blog .ds .libx-card .own i.lit { color: #5a2604; background: rgba(var(--ac), .2); }
+    .libx-btn { position: relative; box-sizing: border-box; display: grid; place-items: center; height: 46px; min-width: 96px; padding: 0 24px; border: 1px solid transparent; border-radius: 10px; font: 500 16px/1 "IBM Plex Sans", system-ui, sans-serif; color: #2a101d; background: #f89650; box-shadow: 0 10px 20px -10px rgba(var(--ac), .55); transition: all .45s cubic-bezier(.2, 1.2, .4, 1); }
+    .libx-btn::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; }
+    .libx-btn.hit::after { animation: libx-hit .7s ease-out both; }
+    @keyframes libx-hit { from { box-shadow: 0 0 0 0 rgba(var(--ac), .45); } to { box-shadow: 0 0 0 16px rgba(var(--ac), 0); } }
+    .libx-btn[data-v="none"] { color: rgba(var(--ac), .45); background: rgba(255, 255, 255, .5); border: 1px dashed rgba(var(--ac), .4); box-shadow: none; }
+    .libx-btn[data-v="o1"] { height: 38px; min-width: 78px; padding: 0 18px; border-radius: 6px; font-weight: 400; font-size: 15px; color: #fff; background: #1677ff; }
+    .libx-btn[data-v="o2"] { color: #fff; background: #1e55f9; }
+    .libx-btn[data-v="o3"] { height: 54px; min-width: 124px; border-radius: 4px; color: #fff; background: #1e55f9; }
+    .libx-btn[data-v="hover"] { background: #faa76c; }
+    .libx-btn[data-v="focus"] { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #2a101d; }
+    .libx-btn[data-v="disabled"] { opacity: .45; box-shadow: none; }
+    .libx-btn[data-v="ghost"] { color: #202020; background: #fff; border-color: #d2cfcd; box-shadow: none; }
+    .libx-btn[data-v="text"] { color: #202020; background: rgba(255, 255, 255, 0); box-shadow: none; }
+    .libx-btn[data-v="link"] { color: #1e55f9; background: rgba(255, 255, 255, 0); box-shadow: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .libx-btn[data-v="dashed"] { color: #202020; background: #fff; border: 1px dashed #a19c99; box-shadow: none; }
+    .libx-play { position: absolute; right: 14px; top: 16px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: #8a8a8a; transition: background-color .2s ease, color .2s ease; }
+    .libx-play:hover { background: rgba(255, 255, 255, .8); color: #0a0a0a; }
+    .libx-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .libx-play .p2, .libx-play.off .p1 { display: none; }
+    .libx-play.off .p2 { display: inline; fill: currentColor; }
+    @media (max-width: 760px) { .libx { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .libx-card { padding: 18px 16px; } .blog .ds .libx-card.old li { padding: 12px 10px; font-size: 12.5px; line-height: 17px; } .blog .ds .libx-card.old ul { gap: 6px; } }
+    @media (prefers-reduced-motion: reduce) { .libx-play, .libx-wires .f { display: none; } .libx-btn::after { animation: none !important; } }
     /* Theme tabs: one control as wide as the screen below it, with a colour preview in every tab */
     .th-tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 12px; background: #e9e9e8; }
     .th-pill { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 9px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .08), 0 4px 10px -4px rgba(0, 0, 0, .12); transition: transform .42s cubic-bezier(.3, 1.2, .4, 1), width .42s cubic-bezier(.3, 1.2, .4, 1); }
@@ -306,11 +323,10 @@
       <p>Most of the old components were Ant Design components with our styles added on top. The look of one button could be set in several places, so it was hard to know where to change it.</p>
       <p>This also affected how we worked with <strong>AI agents</strong>. We were using them to design screens, and they often got our components wrong. <span class="todo">Confirm this reason with Mrinmoy</span></p>
     </div>
-    <figure class="reveal"><div class="nds-panel nds-lib" id="lib">
-      <svg class="lb-wires" aria-hidden="true"></svg>
-      <div><h3>Old library, Ant Design</h3><ul><li>Ant Design's button</li><li>Our styles on top</li><li>Changes made on one screen</li></ul><div class="lb-stage" aria-hidden="true"><span class="lb-btn">Save</span></div><p>The look is set in several places.</p></div>
-      <div><h3>New library, shadcn and Radix</h3><ul><li class="own"><b>Our button</b><span>Colours and spacing</span><span>Hover, focus and disabled states</span><span>Options: <i>filled</i>, <i>ghost</i>, <i>text</i>, <i>link</i>, <i>dashed</i></span></li></ul><div class="lb-stage" aria-hidden="true"><span class="lb-btn">Save</span></div><p>The look is set in one place.</p></div>
-      <button type="button" class="lb-play" aria-label="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M5.5 4v8M10.5 4v8"/><path class="p2" d="M6 4.2v7.6L12 8z"/></svg></button>
+    <figure class="reveal"><div class="libx" id="lib">
+      <div class="libx-card old"><svg class="libx-wires" aria-hidden="true"></svg><h3>Old library, Ant Design</h3><div class="libx-stage" aria-hidden="true"><span class="libx-btn">Save</span></div><ul><li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 15 5.500v7L9 15.800 3 12.500v-7zM3.200 5.600 9 8.900l5.800-3.300M9 8.900v6.700"/></svg>Ant Design's button</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.500 15.500 6 9 9.500 2.500 6zM2.500 9.200 9 12.700l6.500-3.500M2.500 12.200 9 15.700l6.500-3.500"/></svg>Our styles on top</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.500" y="3.500" width="13" height="11" rx="2"/><path d="M2.500 7h13M5.500 10.500h3"/></svg>Changes made on one screen</li></ul><p>The look is set in several places.</p></div>
+      <div class="libx-card new"><svg class="libx-wires" aria-hidden="true"></svg><h3>New library, shadcn and Radix</h3><div class="libx-stage" aria-hidden="true"><span class="libx-btn">Save</span></div><ul><li class="own"><b>Our button</b><span>Colours and spacing</span><span>Hover, focus and disabled states</span><span>Options: <i>filled</i>, <i>ghost</i>, <i>text</i>, <i>link</i>, <i>dashed</i></span></li></ul><p>The look is set in one place.</p></div>
+      <button type="button" class="libx-play" aria-label="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M5.5 4v8M10.5 4v8"/><path class="p2" d="M6 4.2v7.6L12 8z"/></svg></button>
     </div></figure>
     <div class="prose reveal">
       <p>With shadcn, the components are in our own code, and Radix handles behaviour like opening menus and keyboard use. Each component has its styles and a fixed list of options in one place, so <strong>people and agents have clear rules to follow</strong>.</p>
@@ -468,36 +484,37 @@ addEventListener("resize",wire);document.fonts&&document.fonts.ready.then(wire);
 seg($("#iseg"),i=>$("#ills").classList.toggle("on",!!i));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});$$(".nds-mark").forEach(m=>io.observe(m));
 $("#bars").innerHTML=BARS.map((b,i)=>`<path class="nds-seg-p" style="--fx:${b[1]};--fy:${b[2]};--i:${i}" fill="${b[0]}" d="${b[3]}"/>`).join("");
-/* Library comparison: each place that sets the look lights up, sends it along its wire, and the button changes */
+/* Library comparison: each place that sets the look lights up, sends it up its wire, and the button changes */
 {
-const lib=$("#lib"),svg=$(".lb-wires"),cols=$$(":scope > div",lib),lis=$$("li",lib),btn=$$(".lb-btn",lib),play=$(".lb-play"),parts=$$(".own span",lib),opts=$$(".own i",lib);
-const el=(n,c)=>{const x=document.createElementNS(NS,n);x.setAttribute("class",c);svg.append(x);return x};
-const wires=lis.map((li,i)=>({li,c:i<3?0:1,w:el("path","w"),f:el("path","f")})),dots=cols.map(()=>el("circle","d"));
+const lib=$("#lib"),cards=$$(".libx-card",lib),lis=$$("li",lib),btn=$$(".libx-btn",lib),play=$(".libx-play"),parts=$$(".own span",lib),opts=$$(".own i",lib);
+const el=(svg,n,c)=>{const x=document.createElementNS(NS,n);x.setAttribute("class",c);svg.append(x);return x};
+const wires=lis.map((li,i)=>{const c=i<3?0:1,svg=cards[c].querySelector(".libx-wires");return{li,c,w:el(svg,"path","w"),f:el(svg,"path","f")}});
+const dots=cards.map(c=>el(c.querySelector(".libx-wires"),"circle","d"));
 wires.forEach(x=>x.f.setAttribute("pathLength",1));
-const lay=()=>{
-  const o=lib.getBoundingClientRect();
-  wires.forEach(x=>{
-    const r=x.li.getBoundingClientRect(),s=cols[x.c].querySelector(".lb-stage").getBoundingClientRect();
-    const x0=r.right-o.left,y0=r.top+r.height/2-o.top,tx=s.right-o.left-12,y1=s.top+s.height/2-o.top,x1=s.left+s.width/2-o.left+62;
-    const d=`M${x0} ${y0}H${tx-8}Q${tx} ${y0} ${tx} ${y0+8}V${y1-8}Q${tx} ${y1} ${tx-8} ${y1}H${x1}`;
-    x.w.setAttribute("d",d);x.f.setAttribute("d",d);
-    dots[x.c].setAttribute("cx",x1);dots[x.c].setAttribute("cy",y1);dots[x.c].setAttribute("r",3.5);
-  });
-};
-const look=(c,v)=>{btn[c].dataset.v=v},lit=(a,on)=>a.forEach(x=>x.classList.toggle("lit",on)),only=(a,k)=>a.forEach((x,i)=>x.classList.toggle("lit",i===k));
-const send=i=>{const f=wires[i].f;f.classList.remove("go");f.getBoundingClientRect();f.classList.add("go")};
-const reset=()=>{lit([...lis,...parts,...opts,...dots],false);look(0,"none");look(1,"none")};
-const S=[[700,reset]];
-["o1","o2","o3"].forEach((v,i)=>S.push([620,()=>{lis[i].classList.add("lit");send(i)}],[780,()=>{look(0,v);dots[0].classList.add("lit")}]));
-S.push([500,()=>{}]);
-S.push([620,()=>{lis[3].classList.add("lit");only(parts,0);send(3)}],[1000,()=>{look(1,"filled");dots[1].classList.add("lit")}]);
-["hover","focus","disabled"].forEach(v=>S.push([750,()=>{only(parts,1);look(1,v)}]));
-["filled","ghost","text","link","dashed"].forEach((v,i)=>S.push([800,()=>{only(parts,2);only(opts,i);look(1,v)}]));
-S.push([2600,()=>{only(parts,-1);only(opts,-1);look(1,"filled")}]);
+/* offsets, not screen positions, so the lift on a box never bends its wire */
+const lay=()=>wires.forEach(x=>{
+  const s=cards[x.c].querySelector(".libx-stage"),x1=s.offsetLeft+s.offsetWidth/2,y1=s.offsetTop+s.offsetHeight/2+38,x0=x.li.offsetLeft+x.li.offsetWidth/2,y0=x.li.offsetTop,b=(y0-y1)*.6;
+  const d=`M${x0} ${y0}C${x0} ${y0-b} ${x1} ${y1+b} ${x1} ${y1}`;
+  x.w.setAttribute("d",d);x.f.setAttribute("d",d);
+  dots[x.c].setAttribute("cx",x1);dots[x.c].setAttribute("cy",y1);dots[x.c].setAttribute("r",3.5);
+});
+const look=(c,v)=>{btn[c].dataset.v=v},lit=(a,on)=>a.forEach(x=>x.classList.toggle("lit",on)),only=(a,k)=>a.forEach((x,i)=>x.classList.toggle("lit",i===k)),now=k=>lis.forEach((x,i)=>x.classList.toggle("now",i===k));
+const again=(x,c)=>{x.classList.remove(c);x.getBoundingClientRect();x.classList.add(c)};
+const ws=wires.map(x=>x.w);
+const send=i=>{lis[i].classList.add("lit");now(i);again(wires[i].f,"go")};
+const land=(i,c,v)=>{ws[i].classList.add("lit");dots[c].classList.add("lit");look(c,v);again(btn[c],"hit")};
+const reset=()=>{lit([...lis,...parts,...opts,...dots,...ws],false);now(-1);btn.forEach(b=>b.classList.remove("hit"));look(0,"none");look(1,"none")};
+const S=[[800,reset]];
+["o1","o2","o3"].forEach((v,i)=>S.push([660,()=>send(i)],[820,()=>land(i,0,v)]));
+S.push([500,()=>now(-1)]);
+S.push([660,()=>{send(3);only(parts,0)}],[1100,()=>land(3,1,"filled")]);
+["hover","focus","disabled"].forEach(v=>S.push([800,()=>{only(parts,1);look(1,v)}]));
+["filled","ghost","text","link","dashed"].forEach((v,i)=>S.push([850,()=>{only(parts,2);only(opts,i);look(1,v)}]));
+S.push([2800,()=>{only(parts,-1);only(opts,-1);look(1,"filled")}]);
 let k=0,tm=0,seen=false,on=true;
 const step=()=>{const [d,fn]=S[k];fn();k=(k+1)%S.length;tm=setTimeout(step,d)};
 const sync=()=>{clearTimeout(tm);if(seen&&on&&!document.hidden)step()};
-if(calm){lit([...lis,...dots],true);look(0,"o3");look(1,"filled")}
+if(calm){lit([...lis,...dots,...ws],true);look(0,"o3");look(1,"filled")}
 else{
   reset();
   new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was&&on)k=0;if(seen!==was)sync()},{threshold:.35}).observe(lib);
