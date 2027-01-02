@@ -159,29 +159,33 @@
     .libx-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .libx-play .p2, .libx-play.off .p1 { display: none; }
     .libx-play.off .p2 { display: inline; fill: currentColor; }
-    /* Components: one screen before and after, with an arrow to each change */
-    .blog .ds .chg-shot + .chg-shot { margin-top: 32px; }
+    /* Components: one screen before and after, with a hand-drawn arrow to each change */
+    @font-face { font-family: "Kalam"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/kalam-latin-400-normal.woff2") format("woff2"); }
+    .blog .ds .chg-shot + .chg-shot { margin-top: 36px; }
     .blog .ds .chg-shot > p { margin: 0 0 10px; font: 500 14px/20px "Geist", system-ui, sans-serif; color: #0a0a0a; }
-    .chg-shot > div { position: relative; container-type: inline-size; --w: .755; --c: #d53e09; }
+    .chg-shot > div { position: relative; container-type: inline-size; --c: #a82e20; }
     .chg-shot.before > div { --c: #737373; }
-    .blog .ds .chg-shot img { display: block; width: calc(var(--w) * 100%); height: auto; margin: 0; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .09); }
+    .blog .ds .chg-shot img { display: block; width: 70%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .09); }
+    .chg-shot svg { position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+    .chg-shot path { stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; transition: stroke-dashoffset .7s cubic-bezier(.4, 0, .2, 1) calc(var(--n) * .22s); }
+    .chg-shot path + path { transition-duration: .25s; transition-delay: calc(var(--n) * .22s + .6s); }
+    .chg-shot.wait path { stroke-dashoffset: 1; stroke-opacity: 0; transition: none; }
     .blog .ds .chg-shot ol { list-style: none; margin: 0; padding: 0; counter-reset: chg; }
-    .blog .ds .chg-shot li { counter-increment: chg; position: absolute; left: calc(var(--x) * var(--w) * 100%); right: 0; top: calc(var(--y) * var(--w) * 1cqw); display: grid; grid-template-columns: 1fr 160px; gap: 10px; align-items: center; margin: 0; padding: 0; transform: translateY(-50%); font: 400 14px/19px "Geist", system-ui, sans-serif; color: #0a0a0a; }
-    .blog .ds .chg-shot.before li { color: #737373; }
-    .chg-shot li i { position: relative; height: 1.5px; margin-left: 3px; border-radius: 1px; background: var(--c); }
-    .chg-shot li i::before { content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; border: solid var(--c); border-width: 0 0 1.5px 1.5px; transform: translateY(-50%) rotate(45deg); }
-    @container (max-width: 600px) {
+    .blog .ds .chg-shot li { counter-increment: chg; position: absolute; left: 80.6%; right: 0; top: calc(var(--t) * 1cqw); margin: 0; padding: 0; transform: translateY(-50%); font: 400 min(18px, 2.16cqw)/1.22 "Kalam", "Shantell Sans", cursive; color: var(--c); }
+    .blog .ds .chg-shot li span { text-wrap: balance; }
+    .chg-shot li i { display: none; }
+    .blog .ds .chg figcaption { margin-top: 20px; }
+    @container (max-width: 700px) {
+      .chg-shot svg { display: none; }
       .blog .ds .chg-shot img { width: 100%; }
       .blog .ds .chg-shot ol { display: grid; gap: 6px; margin-top: 14px; }
-      .blog .ds .chg-shot li { position: static; display: block; padding-left: 28px; transform: none; }
-      .blog .ds .chg-shot li::before { content: counter(chg); float: left; margin-left: -28px; }
-      .blog .ds .chg-shot li::before, .chg-shot li i::before { box-sizing: border-box; width: 19px; height: 19px; border: 0; border-radius: 50%; background: var(--c); color: #fff; font: 500 11px/19px "Geist", system-ui, sans-serif; text-align: center; }
-      .chg-shot li i { position: absolute; left: min(calc(var(--x) * 100cqw + 12px), calc(100cqw - 14px)); top: calc(var(--y) * 1cqw); width: 0; height: 0; margin: 0; background: none; }
-      .chg-shot li i::before { content: counter(chg); left: 0; top: 0; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; }
+      .blog .ds .chg-shot li { position: static; padding-left: 28px; transform: none; font-size: 17px; }
+      .blog .ds .chg-shot li::before { content: counter(chg); float: left; margin: 1px 0 0 -28px; }
+      .blog .ds .chg-shot li::before, .chg-shot li i::before { box-sizing: border-box; width: 19px; height: 19px; border-radius: 50%; background: var(--c); color: #fff; font: 500 11px/19px "Geist", system-ui, sans-serif; text-align: center; }
+      .chg-shot li i { display: block; position: absolute; left: min(calc(var(--x) * 1cqw + 12px), calc(100cqw - 14px)); top: calc(var(--y) * 1cqw); width: 0; height: 0; }
+      .chg-shot li i::before { content: counter(chg); position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; }
     }
     .blog .ds figure > img.shot { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
-    .chg-shot li span { text-wrap: balance; }
-    .blog .ds .chg figcaption { margin-top: 20px; }
     /* Theme tabs: plain text labels, a line under the chosen one */
     .th-tabs { display: flex; gap: 28px; border-bottom: 1px solid #e5e5e5; }
     .th-tabs button { margin: 0 0 -1px; padding: 10px 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: none; font: 400 15px/22px "Geist", system-ui, sans-serif; color: #737373; white-space: nowrap; transition: color .2s ease, border-color .2s ease; }
@@ -355,8 +359,8 @@
       <div class="prose"><p>I fixed things that didn't match, like border colours, spacing and sizes. When something looked off, I checked if it was happening on other screens too. That decided where I fixed it.</p></div>
     </div>
     <figure class="reveal chg">
-      <div class="chg-shot before"><p>Before</p><div><img src="../../assets/brand-refresh/eva-before.webp" width="1400" height="800" loading="lazy" decoding="async" alt="Commission Plans with a navy side nav and a tall blue Eva banner"><ol><li style="--x:1.0000;--y:3.21"><i aria-hidden="true"></i><span>Navy navigation</span></li><li style="--x:1.0000;--y:18.71"><i aria-hidden="true"></i><span>Tall banner that pushed the page down</span></li><li style="--x:0.4679;--y:27.71"><i aria-hidden="true"></i><span>Tabs under the banner</span></li><li style="--x:0.9914;--y:45.71"><i aria-hidden="true"></i><span>Cards with a shadow</span></li></ol></div></div>
-      <div class="chg-shot after"><p>After</p><div><img src="../../assets/brand-refresh/eva-after.webp" width="1400" height="716" loading="lazy" decoding="async" alt="Commission Plans with a maroon side nav and a slim Eva bar"><ol><li style="--x:1.0000;--y:3.21"><i aria-hidden="true"></i><span>Maroon navigation</span></li><li style="--x:0.4357;--y:14.43"><i aria-hidden="true"></i><span>Tabs moved up, with simpler counts</span></li><li style="--x:1.0000;--y:23.36"><i aria-hidden="true"></i><span>Banner is now one slim bar</span></li><li style="--x:0.9900;--y:40.00"><i aria-hidden="true"></i><span>Cards without the shadow</span></li></ol></div></div>
+      <div class="chg-shot before"><p>Before</p><div><img src="../../assets/brand-refresh/eva-before.webp" width="1400" height="800" loading="lazy" decoding="async" alt="Commission Plans with a navy side nav and a tall blue Eva banner"><svg viewBox="0 0 832 333" fill="none" aria-hidden="true"><g style="--n:0"><path pathLength="1" d="M662 24 C644 38 614 36 590 21"/><path pathLength="1" d="M595.4 30.6 L590.0 21.0 L599.5 20.0"/></g><g style="--n:1"><path pathLength="1" d="M662 88 C642 76 610 84 590 107"/><path pathLength="1" d="M599.3 105.0 L590.0 107.0 L592.6 96.3"/></g><g style="--n:2"><path pathLength="1" d="M662 168 C600 190 520 184 440 170 C384 160 330 156 281 163"/><path pathLength="1" d="M291.4 167.9 L281.0 163.0 L288.6 156.5"/></g><g style="--n:3"><path pathLength="1" d="M662 262 C648 280 628 280 625 265 C623 252 641 252 638 266 C634 284 606 278 585 258"/><path pathLength="1" d="M587.9 267.0 L585.0 258.0 L595.9 259.3"/></g></svg><ol><li style="--x:100.00;--y:3.21;--t:2.88"><i aria-hidden="true"></i><span>Navy navigation</span></li><li style="--x:100.00;--y:18.71;--t:11.06"><i aria-hidden="true"></i><span>Tall banner pushing the page down</span></li><li style="--x:46.79;--y:27.71;--t:19.71"><i aria-hidden="true"></i><span>Tabs under the banner</span></li><li style="--x:99.14;--y:45.71;--t:31.49"><i aria-hidden="true"></i><span>Cards with a shadow</span></li></ol></div></div>
+      <div class="chg-shot after"><p>After</p><div><img src="../../assets/brand-refresh/eva-after.webp" width="1400" height="716" loading="lazy" decoding="async" alt="Commission Plans with a maroon side nav and a slim Eva bar"><svg viewBox="0 0 832 298" fill="none" aria-hidden="true"><g style="--n:0"><path pathLength="1" d="M662 22 C644 8 614 8 590 20"/><path pathLength="1" d="M601.0 20.4 L590.0 20.0 L594.1 11.4"/></g><g style="--n:1"><path pathLength="1" d="M662 78 C600 52 520 58 474 82 C446 97 426 76 446 65 C468 55 470 92 424 95 C372 97 318 72 262 84"/><path pathLength="1" d="M270.6 88.0 L262.0 84.0 L270.5 77.0"/></g><g style="--n:2"><path pathLength="1" d="M662 148 C642 166 610 160 590 139"/><path pathLength="1" d="M592.1 150.3 L590.0 139.0 L599.7 141.5"/></g><g style="--n:3"><path pathLength="1" d="M662 230 C640 214 606 218 585 236"/><path pathLength="1" d="M594.3 234.0 L585.0 236.0 L587.4 225.3"/></g></svg><ol><li style="--x:100.00;--y:3.21;--t:2.64"><i aria-hidden="true"></i><span>Maroon navigation</span></li><li style="--x:43.57;--y:14.43;--t:9.62"><i aria-hidden="true"></i><span>Tabs moved up, with simpler counts</span></li><li style="--x:100.00;--y:23.36;--t:17.55"><i aria-hidden="true"></i><span>Banner is now one slim bar</span></li><li style="--x:99.00;--y:40.00;--t:27.88"><i aria-hidden="true"></i><span>Cards without the shadow</span></li></ol></div></div>
       <figcaption>Eva is our AI assistant, and her suggestions show on several pages. I redesigned the banner once, and every page picked it up.</figcaption></figure>
     <div class="sub reveal">
       <h3 class="cs-h3">Loader</h3>
@@ -512,6 +516,11 @@ if(fine)$$("li",il).forEach(li=>{
   li.addEventListener("pointermove",e=>{const r=li.getBoundingClientRect();li.style.setProperty("--mx",e.clientX-r.left+"px");li.style.setProperty("--my",e.clientY-r.top+"px");li.classList.add("peek")});
   li.addEventListener("pointerleave",()=>li.classList.remove("peek"));
 });
+}
+// the arrows draw themselves the first time each screen comes into view
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } }), { threshold: .45 });
+  document.querySelectorAll(".chg-shot").forEach(s => { s.classList.add("wait"); io.observe(s); });
 }
 }
 </script>
