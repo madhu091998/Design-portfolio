@@ -238,14 +238,13 @@
 
 <nav class="sidenav" aria-label="On this page">
   <a href="#top" class="on">Overview</a>
-  <a href="#problem">The problem</a>
-  <a href="#brand">The challenge</a>
-  <a href="#direction">Approach</a>
-  <a href="#library">New library</a>
-  <a href="#components">Tokens and components</a>
-  <a href="#illustrations">Illustrations</a>
-  <a href="#outcome">Now</a>
-  <a href="#learned">What I learned</a>
+  <a href="#challenge">The design challenge</a>
+  <a href="#direction">Finding a direction</a>
+  <a href="#in-code">Designing directly in code</a>
+  <a href="#system">Updating the design system</a>
+  <a href="#illustrations">Updating illustrations at scale</a>
+  <a href="#outcomes">Outcomes</a>
+  <a href="#takeaways">What I took away</a>
 </nav>
 
 <main class="page ds" id="top">
@@ -258,7 +257,8 @@
       <div><dt>Worked in</dt><dd>Figma, Storybook, Claude Code, React</dd></div>
     </dl>
     <div class="prose intro">
-      <p>Everstage has three products: ICM for commissions, CPQ for quotes, and TQM for territories and quotas. I designed a new look they can all share, and used AI agents to make the changes in code.</p>
+      <p>I designed the new look and used AI agents to build much of it in React with our engineers.</p>
+      <p><strong>The problem:</strong> Everstage has three products: ICM for commissions, CPQ for quotes, and TQM for territories and quotas. The company had rebranded, and its website was now maroon and orange. All three products were still navy and blue, so the website and the products no longer looked like they came from the same company.</p>
     </div>
     <div class="reveal" style="margin-top:32px">
       <div class="nds-hero" id="cmp">
@@ -271,35 +271,24 @@
     </div>
   </header>
 
-  <section class="sec" id="problem" aria-labelledby="problem-h">
-    <h2 class="cs-h2 reveal" id="problem-h">The problem</h2>
-    <div class="prose reveal">
-      <p>Everstage had rebranded, and its website was now maroon and orange. All three products were still navy and blue, so the website and the products no longer looked like they came from the same company.</p>
-      <p>The products also had their own inconsistencies. Some features had built their own versions of the same components, so buttons, spacing and colours could change from page to page. To update the look, we would have had to fix many of these one by one.</p>
-      <p>We couldn't just swap the old blue for the new brand colour either. The same blue was used for buttons, links, tabs and selected items, so all of them would have changed together.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="brand" aria-labelledby="brand-h">
-    <h2 class="cs-h2 reveal" id="brand-h">The brand was made for marketing</h2>
+  <section class="sec" id="challenge" aria-labelledby="challenge-h">
+    <h2 class="cs-h2 reveal" id="challenge-h">The design challenge</h2>
     <div class="prose reveal">
       <p>The new brand was created for the website, with a dark maroon background, large headlines and bright accents. That made it <strong>hard to apply directly to our products</strong>, where people are reading tables, comparing numbers and filling in forms.</p>
-      <p>So before changing any screens, I <strong>explored how the brand should work inside the product</strong>: how much of it to use, and where it would get in the way of the data.</p>
     </div>
     <figure class="reveal"><div class="nds-duo">
       <div><img src="../../assets/brand-refresh/website.webp" width="900" height="558" alt="Everstage website with a full maroon background, a large headline and one orange button"><figcaption>Marketing website</figcaption></div>
       <div><div class="nds-shot"><div class="nds-app new" data-app></div></div><figcaption>Product, simplified</figcaption></div>
     </div></figure>
+    <div class="prose reveal">
+      <p>We couldn't just swap the old blue for the new brand colour either. The same blue was used for buttons, links, tabs and selected items, so all of them would have changed together.</p>
+      <p>The products also had their own inconsistencies. Some features had built their own versions of the same components, so buttons, spacing and colours could change from page to page. To update the look, we would have had to fix many of these one by one.</p>
+      <p>So before changing any screens, I <strong>explored how the brand should work inside the product</strong>: how much of it to use, and where it would get in the way of the data. There were two parts to this: finding a theme that worked inside the product, and then fitting our components into it.</p>
+    </div>
   </section>
 
   <section class="sec" id="direction" aria-labelledby="direction-h">
-    <h2 class="cs-h2 reveal" id="direction-h">How I approached it</h2>
-    <div class="prose reveal">
-      <p>There were two parts to this: finding a theme that worked inside the product, and then fitting our components into it.</p>
-    </div>
-    <div class="sub reveal">
-      <h3 class="cs-h3"><span class="pn">01</span>Finding the theme</h3>
-    </div>
+    <h2 class="cs-h2 reveal" id="direction-h">Finding a direction</h2>
     <div class="prose phase reveal"><strong>Exploring options</strong><p>I made three themes based on the marketing website, each using the brand in a different way. I also tried different colours for the main buttons. <span class="todo">Add your button colour screenshot</span></p></div>
     <figure class="reveal"><div class="nds-panel">
       <div class="th-tabs" role="tablist" aria-label="The three themes"><span class="th-pill" aria-hidden="true"></span><button type="button" role="tab" id="th-1" aria-controls="th-panel" aria-selected="true" tabindex="0"><span class="th-sw" style="--side:#341424;--pick:#202020" aria-hidden="true"></span>Maroon sidebar</button><button type="button" role="tab" id="th-2" aria-controls="th-panel" aria-selected="false" tabindex="-1"><span class="th-sw" style="--side:#e4e6eb;--pick:#1e55f9" aria-hidden="true"></span>Light with blue</button><button type="button" role="tab" id="th-3" aria-controls="th-panel" aria-selected="false" tabindex="-1"><span class="th-sw" style="--side:#e4e6eb;--pick:#7b1e3a" aria-hidden="true"></span>Light with maroon</button></div>
@@ -308,14 +297,17 @@
     <div class="prose phase reveal"><strong>Design critiques</strong><p>I took the options to the other designers on the team. We discussed them in critique sessions and narrowed it down to one theme.</p></div>
     <div class="prose phase reveal"><strong>Testing on the busiest screens</strong><p>A theme can look fine on a simple page, so I tried it on the modules with the most UI: lots of tables, filters, tabs and forms on one screen. <span class="todo">Name 2 or 3 modules</span></p></div>
     <div class="prose phase reveal"><strong>Leadership reviews</strong><p>I then took it to leadership for review. We settled on the maroon sidebar with orange buttons, which also went well with the website.</p></div>
-    <div class="sub reveal">
-      <h3 class="cs-h3"><span class="pn">02</span>Fitting the components into the theme</h3>
-      <div class="prose"><p>The theme was only one part. The website doesn't have most of what a product needs, like tables, dropdowns, date pickers and status tags, so there was nothing to copy for those.</p><p>I used Storybook to see every component we had. I went through them one by one and worked out what had to change for each one to fit the theme. I also fixed things that didn't match, like border colours, spacing and sizes.</p></div>
-    </div>
   </section>
 
-  <section class="sec" id="library" aria-labelledby="library-h">
-    <h2 class="cs-h2 reveal" id="library-h">Why the component library was changing</h2>
+  <section class="sec" id="in-code" aria-labelledby="in-code-h">
+    <h2 class="cs-h2 reveal" id="in-code-h">Designing directly in code</h2>
+    <div class="prose reveal">
+      <p>The theme was only one part. The website doesn't have most of what a product needs, like tables, dropdowns, date pickers and status tags, so there was nothing to copy for those.</p>
+      <p>I used <strong>Storybook</strong> to see every component we had. I went through them one by one and worked out what had to change for each one to fit the theme. Then I used <strong>Claude Code</strong> to make the changes in the product's codebase. <span class="todo">Add a screenshot of Storybook or Claude Code</span></p>
+    </div>
+    <div class="sub reveal">
+      <h3 class="cs-h3">Why the component library was changing</h3>
+    </div>
     <div class="prose reveal">
       <p>While I was working on this, engineering was moving our products from a component library based on <strong>Ant Design</strong> to a new one based on <strong>shadcn and Radix</strong>.</p>
       <p>Most of the old components were Ant Design components with our styles added on top. The look of one button could be set in several places, so it was hard to know where to change it.</p>
@@ -327,8 +319,8 @@
     </div>
   </section>
 
-  <section class="sec" id="components" aria-labelledby="components-h">
-    <h2 class="cs-h2 reveal" id="components-h">Updating the tokens and components</h2>
+  <section class="sec" id="system" aria-labelledby="system-h">
+    <h2 class="cs-h2 reveal" id="system-h">Updating the design system</h2>
     <div class="prose reveal">
       <p>I made the changes in two places: the tokens, which set the colours, and the components that use them.</p>
     </div>
@@ -349,7 +341,7 @@
 <span class="add">+ filled: "bg-cta text-cta-content"</span></pre>
     <div class="sub reveal">
       <h3 class="cs-h3">Components</h3>
-      <div class="prose"><p>When something looked off, I checked if it was happening on other screens too. That decided where I fixed it.</p></div>
+      <div class="prose"><p>I fixed things that didn't match, like border colours, spacing and sizes. When something looked off, I checked if it was happening on other screens too. That decided where I fixed it.</p></div>
     </div>
     <figure class="reveal"><div class="nds-panel"><ul class="fixes">
       <li><strong>Only on one screen</strong><p>In the datasheet column search, every column had the same icon and the rows were squeezed together. I fixed it there.</p><div class="fix-pair"><div><span>Before</span><img src="../../assets/brand-refresh/columns-before.webp" width="600" height="694" loading="lazy" decoding="async" alt="Column search with the same icon on every row and tight rows"></div><div><span>After</span><img src="../../assets/brand-refresh/columns-after.webp" width="600" height="694" loading="lazy" decoding="async" alt="Column search with date and text icons and taller rows"></div></div></li>
@@ -364,7 +356,7 @@
   </section>
 
   <section class="sec" id="illustrations" aria-labelledby="illustrations-h">
-    <h2 class="cs-h2 reveal" id="illustrations-h">Rebranding the illustrations</h2>
+    <h2 class="cs-h2 reveal" id="illustrations-h">Updating illustrations at scale</h2>
     <div class="prose reveal">
       <p>The products use illustrations for things like empty pages and error messages. They were all in the old blue, so they didn't fit the new theme. I recoloured <strong>94 illustrations</strong> to match it. <span class="todo">Confirm these are live</span></p>
     </div>
@@ -375,22 +367,23 @@
     </div>
   </section>
 
-  <section class="sec" id="outcome" aria-labelledby="outcome-h">
-    <h2 class="cs-h2 reveal" id="outcome-h">Where it is now</h2>
+  <section class="sec" id="outcomes" aria-labelledby="outcomes-h">
+    <h2 class="cs-h2 reveal" id="outcomes-h">Outcomes</h2>
     <div class="prose reveal">
-      <p>Engineering merged the work, and I'm credited as a co-author. The new look is now part of the component library. Anything still on the old components will get it when it moves over. <span class="todo">Confirm rollout</span></p>
+      <p>Engineering merged the work, and I'm credited as a co-author. The new look is now part of the component library.</p>
+      <p>Anything still on the old components will get it when it moves over. <span class="todo">Confirm rollout</span></p>
       <p><span class="todo">Add a quote from Mrinmoy, your manager or a customer, or remove this line</span></p>
     </div>
   </section>
 
-  <section class="sec" id="learned" aria-labelledby="learned-h">
-    <h2 class="cs-h2 reveal" id="learned-h">What I learned</h2>
+  <section class="sec" id="takeaways" aria-labelledby="takeaways-h">
+    <h2 class="cs-h2 reveal" id="takeaways-h">What I took away</h2>
     <ul class="learn reveal">
+<li><strong>Agents let me fix things myself.</strong> I'm not a developer, but I could describe a change, see it in the product and correct it, without writing it up for someone else.</li>
 <li><strong>Applying a brand is different from creating one.</strong> I was working with a brand made for marketing, so a lot was already decided. The number of screens, the existing components and the move to a new library all affected the final design.</li>
 <li><strong>The product team needs time to explore.</strong> I couldn't just update the colours in our components. I first had to understand the new brand and try it on real screens, and that time should be planned for.</li>
 <li><strong>Handling three products on my own was new for me.</strong> I had to keep them consistent and decide what to work on first. Starting with the shared components helped, because one change covered many screens.</li>
 <li><strong>Regular feedback helped a lot.</strong> I was the only designer on the project, so critiques with the other designers and leadership reviews helped me see what I had missed.</li>
-<li><strong>Agents let me fix things myself.</strong> I'm not a developer, but I could describe a change, see it in the product and correct it, without writing it up for someone else.</li>
 </ul>
     <div class="prose credit reveal" style="margin-top:40px"><p>The new library was built by Mrinmoy Roy and the engineering team. The brand and website were designed by <span class="todo">Add name or team</span>.</p></div>
   </section>
