@@ -329,25 +329,14 @@
   <section class="sec" id="system" aria-labelledby="system-h">
     <h2 class="cs-h2 reveal" id="system-h">Updating the design system</h2>
     <div class="prose reveal">
-      <p>The website doesn't have most of what a product needs, like tables, dropdowns, date pickers and status tags, so there was nothing to copy for those.</p>
-      <p>I used Storybook to see every component we had. I went through them one by one and worked out what had to change for each one to fit the theme.</p>
-      <p>I made the changes in two places: the tokens, which set the colours, and the components that use them.</p>
-    </div>
-    <div class="sub reveal">
-      <h3 class="cs-h3">Tokens</h3>
-      <div class="prose"><p>Buttons, links, tabs, checkboxes and input focus all used <span class="nds-mark line">one token<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4C25 2 45 6 62 4s28-1 37 0"/></svg></span>, <code>primary</code>. If I changed it to orange, everything would turn orange.</p><p>So I split it into three: one for main buttons, one for links, and one for selected states.</p></div>
+      <p>The existing design system used the same token across several components, which made it difficult to update them independently.</p>
+      <p>I restructured the tokens based on their purpose and updated the shared components to use them. This made the system more flexible and allowed changes to carry across multiple screens.</p>
     </div>
     <figure class="reveal"><div class="nds-panel new" id="tok"><div class="nds-bar"><div class="nds-seg" role="group" aria-label="Compare the tokens before and after"><button type="button" aria-pressed="false">Before</button><button type="button" aria-pressed="true">After</button></div></div>
       <div class="nds-map" id="map"><svg aria-hidden="true"></svg><div class="nds-pills"></div>
         <div class="nds-card"><div class="nds-row"><b>Plans</b><span class="nds-cta" data-t="cta">Create plan</span></div><div class="nds-tabs"><span class="on" data-t="primary">Active</span><span>Drafts</span></div><div class="nds-ln sel"><i class="nds-ck" data-t="primary"></i><span>Enterprise AE plan</span></div><div class="nds-inp" data-t="primary">Search plans</div><div class="nds-ln"><span class="nds-lk" data-t="link">View contract</span></div></div>
       </div></div>
       <figcaption id="tokt" aria-live="polite"></figcaption></figure>
-    <div class="prose reveal">
-      <p>Then I updated the shared components to use the new tokens. Screens already using those components picked up the change.</p>
-    </div>
-    <pre class="reveal" tabindex="0" aria-label="Simplified code change"><i>// Button, primary action</i>
-<span class="del">- filled: "bg-primary text-primary-content"</span>
-<span class="add">+ filled: "bg-cta text-cta-content"</span></pre>
     <div class="sub reveal">
       <h3 class="cs-h3">Components</h3>
       <div class="prose"><p>I fixed things that didn't match, like border colours, spacing and sizes. When something looked off, I checked if it was happening on other screens too. That decided where I fixed it.</p></div>
