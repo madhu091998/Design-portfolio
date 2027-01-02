@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redesigning Everstage's design system, in code · Madhumitha</title>
-  <meta name="description" content="Designing one new look for Everstage's three products, and using AI agents to make the changes in code.">
+  <title>Refreshing Everstage's product UI, directly in code · Madhumitha</title>
+  <meta name="description" content="Translating Everstage's new brand into a product theme, and using AI agents to update shared React components.">
   <!-- Draft: don't publish while any orange note is left on this page -->
   <meta name="theme-color" content="#ffffff">
   <!-- Dark mode is off for now. To bring it back, restore: try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-mode", "dark"); } catch (e) {} -->
@@ -240,7 +240,7 @@
   <a href="#top" class="on">Overview</a>
   <a href="#challenge">The design challenge</a>
   <a href="#direction">Finding a direction</a>
-  <a href="#in-code">Designing directly in code</a>
+  <a href="#in-code">Working directly in the codebase</a>
   <a href="#system">Updating the design system</a>
   <a href="#illustrations">Updating illustrations at scale</a>
   <a href="#outcomes">Outcomes</a>
@@ -249,16 +249,15 @@
 
 <main class="page ds" id="top">
   <header class="hero">
-    <h1>Redesigning Everstage's design system, in code</h1>
+    <h1>Refreshing Everstage's product UI, directly in code</h1>
     <dl class="cs-facts">
-      <div><dt>My role</dt><dd>Product design and front-end build</dd></div>
-      <div><dt>Team</dt><dd>Mrinmoy Roy, Engineers</dd></div>
+      <div><dt>My role</dt><dd>Product design · Design-system updates in code</dd></div>
+      <div><dt>Collaborators</dt><dd>Mrinmoy Roy, engineering, and the design team</dd></div>
       <div><dt>Timeline</dt><dd>June to December 2026</dd></div>
       <div><dt>Worked in</dt><dd>Figma, Storybook, Claude Code, React</dd></div>
     </dl>
     <div class="prose intro">
-      <p>I designed the new look and used AI agents to build much of it in React with our engineers.</p>
-      <p><strong>The problem:</strong> Everstage has three products: ICM for commissions, CPQ for quotes, and TQM for territories and quotas. The company had rebranded, and its website was now maroon and orange. All three products were still navy and blue, so the website and the products no longer looked like they came from the same company.</p>
+      <p>I translated Everstage's new brand into a product theme and used AI agents to update shared React components alongside engineering.</p>
     </div>
     <div class="reveal" style="margin-top:32px">
       <div class="nds-hero" id="cmp">
@@ -271,20 +270,26 @@
     </div>
   </header>
 
+  <section class="sec" id="overview" aria-labelledby="overview-h">
+    <h2 class="cs-h2 reveal" id="overview-h">Overview</h2>
+    <div class="prose reveal">
+      <p>Everstage had a new brand, but its products still looked like the old one. The website used maroon and orange, while the product UI was mostly navy and blue.</p>
+      <p>It wasn't just about updating colours. Different parts of the product also had inconsistencies in buttons, spacing, and component styles.</p>
+      <p>My work involved figuring out how the new brand should look inside the product, updating shared components, and using AI agents to make and review changes directly in the codebase.</p>
+    </div>
+  </section>
+
   <section class="sec" id="challenge" aria-labelledby="challenge-h">
     <h2 class="cs-h2 reveal" id="challenge-h">The design challenge</h2>
     <div class="prose reveal">
-      <p>The new brand was created for the website, with a dark maroon background, large headlines and bright accents. That made it <strong>hard to apply directly to our products</strong>, where people are reading tables, comparing numbers and filling in forms.</p>
+      <p>The new brand was designed for marketing, with large typography, strong colours, and plenty of space.</p>
+      <p>But Everstage's products are much more complex. People spend their time working with tables, forms, filters, and reports.</p>
+      <p>The challenge was bringing the new brand into these screens without making them harder to use.</p>
     </div>
     <figure class="reveal"><div class="nds-duo">
       <div><img src="../../assets/brand-refresh/website.webp" width="900" height="558" alt="Everstage website with a full maroon background, a large headline and one orange button"><figcaption>Marketing website</figcaption></div>
       <div><div class="nds-shot"><div class="nds-app new" data-app></div></div><figcaption>Product, simplified</figcaption></div>
     </div></figure>
-    <div class="prose reveal">
-      <p>We couldn't just swap the old blue for the new brand colour either. The same blue was used for buttons, links, tabs and selected items, so all of them would have changed together.</p>
-      <p>The products also had their own inconsistencies. Some features had built their own versions of the same components, so buttons, spacing and colours could change from page to page. To update the look, we would have had to fix many of these one by one.</p>
-      <p>So before changing any screens, I <strong>explored how the brand should work inside the product</strong>: how much of it to use, and where it would get in the way of the data. There were two parts to this: finding a theme that worked inside the product, and then fitting our components into it.</p>
-    </div>
   </section>
 
   <section class="sec" id="direction" aria-labelledby="direction-h">
@@ -300,28 +305,22 @@
   </section>
 
   <section class="sec" id="in-code" aria-labelledby="in-code-h">
-    <h2 class="cs-h2 reveal" id="in-code-h">Designing directly in code</h2>
+    <h2 class="cs-h2 reveal" id="in-code-h">Working directly in the codebase</h2>
     <div class="prose reveal">
-      <p>The theme was only one part. The website doesn't have most of what a product needs, like tables, dropdowns, date pickers and status tags, so there was nothing to copy for those.</p>
-      <p>I used <strong>Storybook</strong> to see every component we had. I went through them one by one and worked out what had to change for each one to fit the theme. Then I used <strong>Claude Code</strong> to make the changes in the product's codebase. <span class="todo">Add a screenshot of Storybook or Claude Code</span></p>
-    </div>
-    <div class="sub reveal">
-      <h3 class="cs-h3">Why the component library was changing</h3>
-    </div>
-    <div class="prose reveal">
-      <p>While I was working on this, engineering was moving our products from a component library based on <strong>Ant Design</strong> to a new one based on <strong>shadcn and Radix</strong>.</p>
-      <p>Most of the old components were Ant Design components with our styles added on top. The look of one button could be set in several places, so it was hard to know where to change it.</p>
-      <p>This also affected how we worked with <strong>AI agents</strong>. We were using them to design screens, and they often got our components wrong. <span class="todo">Confirm this reason with Mrinmoy</span></p>
-    </div>
-    <div class="prose reveal">
-      <p>With shadcn, the components are in our own code, and Radix handles behaviour like opening menus and keyboard use. Each component has its styles and a fixed list of options in one place, so <strong>people and agents have clear rules to follow</strong>.</p>
-      <p>Engineering led the move. My part was making sure the new components had the right look and states.</p>
+      <p>One of the most interesting parts of this project was being able to work directly in the product codebase.</p>
+      <p>Using Claude Code, I could inspect existing React components, describe what needed to change, see the results in the product, and keep refining them.</p>
+      <p><span class="todo">Add a screenshot of Storybook or Claude Code</span></p>
+      <p>I still had to make the design decisions: which colours to use, how components should behave visually, and whether a change worked across different screens.</p>
+      <p>Rather than treating every screen separately, I started looking at shared components first. Updating one component meant the same change could apply across multiple pages.</p>
+      <p>This also helped me work more closely with engineering, who were moving the product to a newer component library.</p>
     </div>
   </section>
 
   <section class="sec" id="system" aria-labelledby="system-h">
     <h2 class="cs-h2 reveal" id="system-h">Updating the design system</h2>
     <div class="prose reveal">
+      <p>The website doesn't have most of what a product needs, like tables, dropdowns, date pickers and status tags, so there was nothing to copy for those.</p>
+      <p>I used Storybook to see every component we had. I went through them one by one and worked out what had to change for each one to fit the theme.</p>
       <p>I made the changes in two places: the tokens, which set the colours, and the components that use them.</p>
     </div>
     <div class="sub reveal">
@@ -378,13 +377,11 @@
 
   <section class="sec" id="takeaways" aria-labelledby="takeaways-h">
     <h2 class="cs-h2 reveal" id="takeaways-h">What I took away</h2>
-    <ul class="learn reveal">
-<li><strong>Agents let me fix things myself.</strong> I'm not a developer, but I could describe a change, see it in the product and correct it, without writing it up for someone else.</li>
-<li><strong>Applying a brand is different from creating one.</strong> I was working with a brand made for marketing, so a lot was already decided. The number of screens, the existing components and the move to a new library all affected the final design.</li>
-<li><strong>The product team needs time to explore.</strong> I couldn't just update the colours in our components. I first had to understand the new brand and try it on real screens, and that time should be planned for.</li>
-<li><strong>Handling three products on my own was new for me.</strong> I had to keep them consistent and decide what to work on first. Starting with the shared components helped, because one change covered many screens.</li>
-<li><strong>Regular feedback helped a lot.</strong> I was the only designer on the project, so critiques with the other designers and leadership reviews helped me see what I had missed.</li>
-</ul>
+    <div class="prose reveal">
+      <p>This project changed how I worked as a designer. I was used to designing interfaces and working with engineering to implement them, but this gave me a way to make and test changes directly in the product.</p>
+      <p>AI agents made the implementation work more accessible to me, but a lot of my time still went into figuring out what should change, reviewing the results, and making sure everything stayed consistent.</p>
+      <p><strong>My biggest takeaway was that working directly in code gave me another way to contribute as a designer, beyond just handing over designs.</strong></p>
+    </div>
     <div class="prose credit reveal" style="margin-top:40px"><p>The new library was built by Mrinmoy Roy and the engineering team. The brand and website were designed by <span class="todo">Add name or team</span>.</p></div>
   </section>
 
