@@ -154,51 +154,25 @@
   .blog .ds .nds-mark svg { clip-path:none }
 }
     .blog .ds .nds-lib h3, .blog .ds .nds-lib h3 { letter-spacing: 0; }
-    /* Library comparison: the same colour change made in each library. Three places on the left, one on the right */
-    .lc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-    .blog .ds .lc-bar p { margin: 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #737373; }
-    .libx-play { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -8px -6px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: #737373; transition: background-color .2s ease, color .2s ease; }
-    .libx-play:hover { background: #e8e8e8; color: #0a0a0a; }
+    /* Library comparison: one question, two answers */
+    .lq { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 32px; }
+    .blog .ds .lq p { margin: 0; font: 500 18px/26px "Geist", system-ui, sans-serif; color: #0a0a0a; }
+    .lq span { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: 8px; font: 500 15px/1 "IBM Plex Sans", system-ui, sans-serif; color: #2a101d; background: #f89650; }
+    .lc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .lc > div { display: flex; flex-direction: column; min-width: 0; }
+    .blog .ds .lc h3 { margin: 0 0 4px; font: 400 14px/20px "Geist", system-ui, sans-serif; letter-spacing: 0; color: #737373; }
+    .blog .ds .lc p { margin: 0 0 16px; font: 500 26px/32px "Geist", system-ui, sans-serif; letter-spacing: -.02em; color: #0a0a0a; }
+    .blog .ds .lc ul { flex: 1; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .blog .ds .lc li { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 60px; box-sizing: border-box; margin: 0; padding: 12px 18px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); font: 500 15px/22px "Geist", system-ui, sans-serif; color: #0a0a0a; transition: background-color .6s ease, box-shadow .6s ease; transition-delay: var(--t, 0s); }
+    .blog .ds .lc li small { font: 400 14px/20px "Geist", system-ui, sans-serif; color: #6b6b6b; }
+    .blog .ds .lc.go li { background: #feeee2; box-shadow: inset 0 0 0 1px #f89650; }
+    .lc:not(.go) li { transition-duration: 0s; transition-delay: 0s; }
+    /* pause button, used by the illustrations */
+    .libx-play { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: #737373; transition: background-color .2s ease, color .2s ease; }
     .libx-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .libx-play .p2, .libx-play.off .p1 { display: none; }
     .libx-play.off .p2 { display: inline; fill: currentColor; }
-    .lc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .lc > div { display: flex; flex-direction: column; min-width: 0; }
-    .blog .ds .lc h3 { margin: 0; font: 500 16px/24px "Geist", system-ui, sans-serif; letter-spacing: 0; color: #0a0a0a; }
-    .blog .ds .lc p { margin: 0 0 16px; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #737373; }
-    .blog .ds .lc ul { flex: 1; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .blog .ds .lc li { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 16px 20px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .07); font: 400 14px/20px "Geist", system-ui, sans-serif; color: #0a0a0a; }
-    .lc li::after { content: ""; position: absolute; inset: -1px; border: 1.5px solid #0a0a0a; border-radius: 13px; opacity: 0; pointer-events: none; }
-    .blog .ds .lc li.one { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 18px; padding: 20px; }
-    .blog .ds .lc .one b { font-weight: 500; }
-    .lc .one > div { display: grid; gap: 8px; }
-    .blog .ds .lc .one small { font: 400 13px/18px "Geist", system-ui, sans-serif; color: #737373; }
-    .lc .bs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .lc .b { flex: none; box-sizing: border-box; display: inline-grid; place-items: center; height: 34px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; font: 500 14px/1 "IBM Plex Sans", system-ui, sans-serif; color: #2a101d; }
-    .lc .k { position: relative; color: #fff; background: #f89650; }
-    .lc .k::after { content: attr(data-t); content: attr(data-t) / ""; position: absolute; inset: -1px; display: grid; place-items: center; border-radius: inherit; color: #2a101d; background: #f89650; }
-    .lc .hov { opacity: .8; } .lc .foc { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #2a101d; } .lc .dis { opacity: .4; }
-    .lc .gh { border-color: #d2cfcd; } .lc .da { border: 1px dashed #a19c99; } .lc .tx, .lc .ln { padding: 0 8px; }
-    .lc .ln { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .lc .k, .lc .k::after, .lc li::after { animation: 10s linear infinite; animation-play-state: paused; }
-    .lc.run .k, .lc.run .k::after, .lc.run li::after { animation-play-state: running; }
-    .lc .k { animation-name: lb1; } .lc .n2 .k { animation-name: lb2; } .lc .n3 .k { animation-name: lb3; }
-    .lc .k::after { animation-name: lc1; } .lc li::after { animation-name: lr1; }
-    .lc .n2 .k::after { animation-name: lc2; } .lc .n2::after { animation-name: lr2; }
-    .lc .n3 .k::after { animation-name: lc3; } .lc .n3::after { animation-name: lr3; }
-    @keyframes lc1 { 0%, 15.0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(.6, 0, .2, 1); } 23.0%, 89.0% { clip-path: inset(0 0 0 0); animation-timing-function: cubic-bezier(.6, 0, .2, 1); } 97.0%, 100% { clip-path: inset(0 0 0 100%); } }
-    @keyframes lb1 { 0%, 23.0% { background-color: #1e55f9; } 23.5%, 88.5% { background-color: #f89650; } 89.0%, 100% { background-color: #1e55f9; } }
-    @keyframes lr1 { 0%, 12.0% { opacity: 0; } 16.0%, 23.0% { opacity: 1; } 27.0%, 100% { opacity: 0; } }
-    @keyframes lc2 { 0%, 29.0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(.6, 0, .2, 1); } 37.0%, 89.0% { clip-path: inset(0 0 0 0); animation-timing-function: cubic-bezier(.6, 0, .2, 1); } 97.0%, 100% { clip-path: inset(0 0 0 100%); } }
-    @keyframes lb2 { 0%, 37.0% { background-color: #1e55f9; } 37.5%, 88.5% { background-color: #f89650; } 89.0%, 100% { background-color: #1e55f9; } }
-    @keyframes lr2 { 0%, 26.0% { opacity: 0; } 30.0%, 37.0% { opacity: 1; } 41.0%, 100% { opacity: 0; } }
-    @keyframes lc3 { 0%, 43.0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(.6, 0, .2, 1); } 51.0%, 89.0% { clip-path: inset(0 0 0 0); animation-timing-function: cubic-bezier(.6, 0, .2, 1); } 97.0%, 100% { clip-path: inset(0 0 0 100%); } }
-    @keyframes lb3 { 0%, 51.0% { background-color: #1e55f9; } 51.5%, 88.5% { background-color: #f89650; } 89.0%, 100% { background-color: #1e55f9; } }
-    @keyframes lr3 { 0%, 40.0% { opacity: 0; } 44.0%, 51.0% { opacity: 1; } 55.0%, 100% { opacity: 0; } }
-    @media (max-width: 760px) { .lc { grid-template-columns: 1fr; gap: 28px; } }
-    @media (max-width: 900px) { .lc .bs { gap: 6px; } .lc .one .b { padding: 0 10px; font-size: 13px; } .lc .one .tx, .lc .one .ln { padding: 0 6px; } }
-    @media (max-width: 480px) { .blog .ds .lc-bar p { font-size: 13px; } }
-    @media (prefers-reduced-motion: reduce) { .lc .k, .lc .k::after, .lc li::after { animation: none !important; } .libx-play { display: none; } }
+    @media (max-width: 600px) { .lc { grid-template-columns: 1fr; gap: 32px; } .lq { margin-bottom: 28px; } .blog .ds .lc p { font-size: 24px; line-height: 30px; } }
     /* Theme tabs: one control as wide as the screen below it, with a colour preview in every tab */
     .th-tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 12px; background: #e9e9e8; }
     .th-pill { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 9px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .08), 0 4px 10px -4px rgba(0, 0, 0, .12); transition: transform .42s cubic-bezier(.3, 1.2, .4, 1), width .42s cubic-bezier(.3, 1.2, .4, 1); }
@@ -352,10 +326,10 @@
       <p>This also affected how we worked with <strong>AI agents</strong>. We were using them to design screens, and they often got our components wrong. <span class="todo">Confirm this reason with Mrinmoy</span></p>
     </div>
     <figure class="reveal"><div class="nds-panel">
-      <div class="lc-bar"><p>Example: changing a button from blue to orange</p><button type="button" class="libx-play" id="lplay" aria-label="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M5.5 4v8M10.5 4v8"/><path class="p2" d="M6 4.2v7.6L12 8z"/></svg></button></div>
+      <div class="lq"><p>Where do you change how this button looks?</p><span aria-hidden="true">Save</span></div>
       <div class="lc" id="lib">
-        <div><h3>Old library, Ant Design</h3><p>The look is set in several places.</p><ul><li>Ant Design's button<span class="b k" data-t="Save" aria-hidden="true">Save</span></li><li class="n2">Our styles on top<span class="b k" data-t="Save" aria-hidden="true">Save</span></li><li class="n3">Changes made on one screen<span class="b k" data-t="Save" aria-hidden="true">Save</span></li></ul></div>
-        <div><h3>New library, shadcn and Radix</h3><p>The look is set in one place.</p><ul><li class="one"><b>Our button</b><div><small>Colours and spacing</small><span class="bs"><span class="b k" data-t="Save" aria-hidden="true">Save</span></span></div><div><small>Hover, focus and disabled states</small><span class="bs"><span class="b k hov" data-t="Save" aria-hidden="true">Save</span><span class="b k foc" data-t="Save" aria-hidden="true">Save</span><span class="b k dis" data-t="Save" aria-hidden="true">Save</span></span></div><div><small>Options</small><span class="bs"><span class="b k" data-t="filled">filled</span><span class="b gh">ghost</span><span class="b tx">text</span><span class="b ln">link</span><span class="b da">dashed</span></span></div></li></ul></div>
+        <div><h3>Old library, Ant Design</h3><p>In several places</p><ul><li style="--t:.3s">Ant Design's button</li><li style="--t:1.1s">Our styles on top</li><li style="--t:1.9s">Changes made on one screen</li></ul></div>
+        <div><h3>New library, shadcn and Radix</h3><p>In one place</p><ul><li style="--t:.3s">Our button<small>Colours, spacing, states and options</small></li></ul></div>
       </div>
     </div></figure>
     <div class="prose reveal">
@@ -514,12 +488,11 @@ addEventListener("resize",wire);document.fonts&&document.fonts.ready.then(wire);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});$$(".nds-mark").forEach(m=>io.observe(m));
 $("#bars").innerHTML=BARS.map((b,i)=>`<path class="nds-seg-p" style="--fx:${b[1]};--fy:${b[2]};--i:${i}" fill="${b[0]}" d="${b[3]}"/>`).join("");
-/* Library comparison: the loop itself is css; this only runs it while it is on screen, and pauses it */
+/* Library comparison: each place lights up in turn when the figure comes into view, then stays lit */
 {
-const lib=$("#lib"),play=$("#lplay");let on=true,seen=false;
-const run=()=>lib.classList.toggle("run",on&&seen);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;run()},{threshold:.4}).observe(lib);
-play.onclick=()=>{on=!on;play.classList.toggle("off",!on);play.setAttribute("aria-label",on?"Pause animation":"Play animation");run()};
+const lib=$("#lib");
+if(calm)lib.classList.add("go");
+else new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6)lib.classList.add("go");else if(!e.isIntersecting)lib.classList.remove("go")},{threshold:[0,.6]}).observe(lib);
 }
 /* Theme tabs: the highlight slides, and the screens fade in place because they line up exactly */
 {
