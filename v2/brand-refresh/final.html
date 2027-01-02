@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applying Everstage's new brand to the product · Madhumitha</title>
+  <meta name="description" content="Adapted the new brand for the web app and built it in code, covering colours, shared components and the sidebar.">
+  <!-- Draft: don't publish while anything marked "Confirm" or "Image to add" is left on this page -->
+  <meta name="theme-color" content="#ffffff">
+  <!-- Dark mode is off for now. To bring it back, restore: try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-mode", "dark"); } catch (e) {} -->
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="../final-case.css">
+  <style>
+    /* Brand refresh: the demos on this page are live components using the old and new product colours */
+    body.blog mark.todo { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 5px; font: 500 12px/18px "Geist", system-ui, sans-serif; color: #8a3208; background: #fdeee3; vertical-align: 1px; }
+    .slot { display: grid; place-items: center; margin: 24px 0 0; padding: 24px; min-height: 180px; border: 1px dashed #d4d4d4; border-radius: 4px; background: #f7f7f7; text-align: center; }
+    .slot p { margin: 0; max-width: 36em; font: 400 14px/21px "Geist", system-ui, sans-serif; color: #737373; }
+    .slot b { display: block; font-weight: 500; color: #0a0a0a; }
+    .slots { display: grid; gap: 16px; margin-top: 24px; }
+    .slots .slot { margin: 0; }
+    @media (min-width: 761px) { .slots.two { grid-template-columns: 1fr 1fr; } .slots.three { grid-template-columns: repeat(3, 1fr); } }
+
+    .kit { --p: #F89650; --p-h: #FAA76C; --p-a: #FBB584; --p-t: #2A101D; --link-c: #1E55F9; --on: #202020; --side: #341424; font-family: "Geist", system-ui, sans-serif; color: #202020; }
+    .kit.old, .kit .old { --p: #1E55F9; --p-h: #1946CF; --p-a: #1438A6; --p-t: #FFFFFF; --on: #1E55F9; --side: #091862; }
+    .k-btn { appearance: none; border: 0; border-radius: 8px; padding: 0 16px; height: 40px; font: 500 14px/1 "Geist", system-ui, sans-serif; color: var(--p-t); background: var(--p); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+    .k-btn:hover { background: var(--p-h); } .k-btn:active { background: var(--p-a); }
+    .kit :is(button, input, a):focus-visible { outline: 2px solid var(--on); outline-offset: 3px; }
+    .k-link { color: var(--link-c); font: 500 14px/1.4 "Geist", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+    .live-kit { margin: 40px 0 0; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    .lk-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 20px; border-bottom: 1px solid rgba(0,0,0,.08); }
+    .lk-top p { margin: 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #737373; }
+    .ba { display: inline-flex; padding: 3px; border-radius: 8px; background: #f1f1f1; }
+    .ba button { appearance: none; border: 0; border-radius: 6px; padding: 0 14px; height: 30px; background: none; font: 500 13px/1 "Geist", system-ui, sans-serif; color: #737373; cursor: pointer; }
+    .ba button[aria-pressed="true"] { background: #fff; color: #0a0a0a; box-shadow: 0 1px 2px rgba(0,0,0,.14); }
+    .lk-in { display: grid; grid-template-columns: 76px 1fr; }
+    .k-side { padding: 20px 16px; display: grid; gap: 14px; align-content: start; background: var(--side); transition: background-color .25s ease; }
+    .k-side i { display: block; height: 8px; border-radius: 4px; background: rgba(255,255,255,.26); } .k-side i:first-child { width: 24px; height: 24px; border-radius: 7px; margin-bottom: 10px; } .k-side i.on { background: rgba(255,255,255,.85); }
+    .k-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .k-cell { padding: 20px 24px 24px; min-height: 124px; box-sizing: border-box; border-bottom: 1px solid rgba(0,0,0,.06); } .k-cell:nth-child(odd) { border-right: 1px solid rgba(0,0,0,.06); } .k-cell:nth-last-child(-n+2) { border-bottom: 0; }
+    .k-cell > p { margin: 0 0 14px; font: 400 13px/18px "Geist", system-ui, sans-serif; color: #737373; }
+    .k-tabs { display: flex; gap: 20px; border-bottom: 1px solid #e6e6e6; }
+    .k-tabs button { appearance: none; border: 0; background: none; padding: 0 0 10px; margin-bottom: -1px; border-bottom: 2px solid transparent; font: 500 14px/20px "Geist", system-ui, sans-serif; color: #737373; cursor: pointer; transition: color .15s ease, border-color .15s ease; }
+    .k-tabs button[aria-pressed="true"] { color: var(--on); border-color: var(--on); }
+    .k-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+    .k-ctl label { display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px "Geist", system-ui, sans-serif; cursor: pointer; }
+    .k-ctl input { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid #b8b8b8; background: #fff center / 12px no-repeat; transition: background-color .15s ease, border-color .15s ease; cursor: pointer; }
+    .k-ctl input[type=checkbox] { border-radius: 5px; } .k-ctl input[type=radio] { border-radius: 50%; }
+    .k-ctl input:checked { border-color: var(--on); background-color: var(--on); }
+    .k-ctl input[type=checkbox]:not(.k-sw):checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3 5 8.6 9.5 3.6'/%3E%3C/svg%3E"); }
+    .k-ctl input[type=radio]:checked { box-shadow: inset 0 0 0 4px var(--on), inset 0 0 0 9px #fff; }
+    .k-ctl .k-sw { position: relative; width: 32px; border-radius: 9px; border-color: #b8b8b8; background: #b8b8b8; }
+    .k-ctl .k-sw::after { content: ""; position: absolute; left: 1px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: #fff; transition: translate .18s ease; } .k-ctl .k-sw:checked::after { translate: 14px 0; }
+    .k-rows { display: grid; gap: 6px; }
+    .k-rows button { appearance: none; text-align: left; border: 1px solid #e6e6e6; border-radius: 7px; background: #fff; padding: 0 12px; height: 34px; font: 400 14px/1 "Geist", system-ui, sans-serif; color: #202020; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+    .k-rows button[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 1px var(--on); font-weight: 500; }
+    .cap-s { margin: 12px 0 0; font: 400 13px/20px "Geist", system-ui, sans-serif; color: #737373; }
+
+    .diff { width: 100%; margin: 28px 0 0; border-collapse: separate; border-spacing: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.08); background: #fff; font: 400 14px/20px "Geist", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    .diff :is(th, td) { padding: 11px 16px; text-align: left; border-top: 1px solid rgba(0,0,0,.06); font-weight: 400; } .diff thead th { border-top: 0; color: #737373; font-size: 13px; } .diff tbody th { color: #0a0a0a; }
+    .diff td { width: 27%; color: #202020; white-space: nowrap; } .diff em { display: inline-block; width: 16px; font-style: normal; }
+    .diff .del { background: #fdf3f2; } .diff .del em { color: #b3372a; } .diff .add { background: #f1f8f3; } .diff .add em { color: #22744a; } .diff .same { padding-left: 32px; } .diff .same span { margin-left: 12px; color: #737373; }
+    .sw { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+
+    .hue-split { display: grid; grid-template-columns: 200px 96px 1fr; align-items: stretch; margin: 32px 0 0; padding: 32px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    .hue-split p { margin: 0; font: 400 13px/19px "Geist", system-ui, sans-serif; color: #737373; } .hue-split b { display: block; font-weight: 500; font-size: 14px; color: #0a0a0a; }
+    .sp-from { align-self: center; } .sp-chip { height: 72px; border-radius: 8px; margin-bottom: 12px; background: #1E55F9; }
+    .sp-lines { width: 100%; height: 100%; fill: none; stroke: #c9c9c9; stroke-width: 1.5; } .sp-lines path { vector-effect: non-scaling-stroke; }
+    .sp-to { display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px; } .sp-to > div { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 14px; min-height: 60px; } .sp-to > div > i { width: 36px; height: 36px; border-radius: 8px; }
+    .sp-eg { display: flex; align-items: center; gap: 12px; } .sp-eg .box { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #202020; } .sp-eg .box svg { width: 12px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sp-eg .tab { padding-bottom: 4px; border-bottom: 2px solid #202020; font: 500 14px/20px "Geist", system-ui, sans-serif; } .sp-eg .k-fake { display: inline-grid; place-items: center; height: 34px; padding: 0 14px; border-radius: 8px; background: #F89650; color: #2A101D; font: 500 14px/1 "Geist", system-ui, sans-serif; } .sp-eg .lk { color: #1E55F9; font: 500 14px/20px "Geist", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+    .btns { margin: 32px 0 0; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    .btns .pair { display: grid; grid-template-columns: 1fr 1fr; } .btns .pair + .pair { border-top: 1px solid rgba(0,0,0,.08); }
+    .btns .pair > div { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 32px 20px; } .btns .pair > div + div { border-left: 1px solid rgba(0,0,0,.08); }
+    .btns p { margin: 0; font: 400 13px/18px "Geist", system-ui, sans-serif; color: #737373; text-align: center; } .btns p b { font-weight: 500; color: #0a0a0a; }
+    .btns .demo { display: inline-grid; place-items: center; height: 40px; padding: 0 16px; border-radius: 8px; background: #F89650; font: 500 14px/1 "Geist", system-ui, sans-serif; }
+    .states { display: none; flex-wrap: wrap; justify-content: center; gap: 10px; } .states span { display: grid; gap: 6px; justify-items: center; font: 400 12px/16px "Geist", system-ui, sans-serif; color: #737373; } .states i { display: grid; place-items: center; height: 34px; padding: 0 12px; border-radius: 8px; font: 500 13px/1 "Geist", system-ui, sans-serif; font-style: normal; color: var(--p-t); }
+    @media (hover: none) { .states { display: flex; } .btns .k-btn, .try-hint { display: none; } }
+
+    .looks { list-style: none; margin: 8px 0 0; padding: 0; }
+    @media (max-width: 700px) {
+      .live-kit { margin-top: 28px; } .lk-in { grid-template-columns: 44px 1fr; } .k-side { padding: 16px 10px; } .k-grid { grid-template-columns: 1fr; } .k-cell { min-height: 0; padding: 16px 16px 20px; } .k-cell:nth-child(odd) { border-right: 0; } .k-cell:nth-last-child(2) { border-bottom: 1px solid rgba(0,0,0,.06); }
+      .lk-top { padding-left: 16px; }
+      .diff thead { display: none; } .diff tr { display: grid; grid-template-columns: 1fr 1fr; } .diff tbody th { grid-column: 1 / -1; padding: 12px 14px 8px; } .diff td { width: auto; border-top: 0; padding: 8px 14px; } .diff .same { grid-column: 1 / -1; padding-left: 14px; padding-bottom: 12px; }
+      .hue-split { grid-template-columns: 1fr; padding: 20px; } .sp-lines { height: 40px; } .sp-lines .d { display: none; } .sp-chip { height: 48px; } .sp-to > div { grid-template-columns: 32px 1fr auto; gap: 12px; }
+      .btns .pair > div { padding: 24px 10px; }
+    }
+    @media (min-width: 701px) { .sp-lines .m { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .kit, .kit * { transition: none !important; } }
+  </style>
+</head>
+<body class="case blog neel">
+<div class="topbar">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../final.html#work"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Back</a></nav>
+  <!-- TODO: add your resume as assets/Madhumitha-Resume.pdf -->
+  <div class="top-actions"><button class="theme-btn" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg></button><nav class="top-links" aria-label="Contact"><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:hello@example.com">Email</a></nav><a class="resume-btn" href="../../assets/Madhumitha-Resume.pdf" download>Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v7.5M4.75 6.75 8 10l3.25-3.25M2.75 10.25v1.5c0 .83.67 1.5 1.5 1.5h7.5c.83 0 1.5-.67 1.5-1.5v-1.5"/></svg></a></div>
+</div>
+
+<nav class="sidenav" aria-label="On this page">
+  <a href="#top" class="on">Overview</a>
+  <a href="#problem">The problem</a>
+  <a href="#directions">Directions explored</a>
+  <a href="#code">Building it in code</a>
+  <a href="#colour">Changing how colour is used</a>
+  <a href="#buttons">Orange buttons</a>
+  <a href="#details">Sidebar, loader and controls</a>
+  <a href="#qa">Design QA</a>
+  <a href="#outcome">Outcome</a>
+  <a href="#learned">What I learned</a>
+</nav>
+
+<main class="page" id="top">
+  <header class="hero">
+    <h1>Applying Everstage's new brand to the product</h1>
+    <dl class="cs-facts">
+      <div><dt>My role</dt><dd>Design and front-end build, with engineering <mark class="todo">Confirm</mark></dd></div>
+      <div><dt>Team</dt><dd>Mrinmoy Roy (Engineer) <mark class="todo">Confirm title, add others</mark></dd></div>
+      <div><dt>Timeline</dt><dd>June to December 2026 <mark class="todo">Confirm</mark></dd></div>
+      <div><dt>Platform</dt><dd>Web app</dd></div>
+    </dl>
+    <div class="prose intro">
+      <p>Everstage's website had moved to a new maroon and orange brand, but the product was still navy and blue. I adapted the brand for the product and built the changes in code.</p>
+    </div>
+    <!-- Image A (hero): swap in matching before and after screens here once they exist -->
+    <figure class="live-kit kit reveal" id="kit">
+      <div class="lk-top"><p>Live components</p><div class="ba" role="group" aria-label="Compare the old and new design"><button type="button" aria-pressed="false" data-v="old">Before</button><button type="button" aria-pressed="true" data-v="new">After</button></div></div>
+      <div class="lk-in">
+        <div class="k-side" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="k-grid">
+          <div class="k-cell"><p>Primary button</p><button class="k-btn" type="button">Save changes</button></div>
+          <div class="k-cell"><p>Link</p><a class="k-link" href="#colour">See how colour is used</a></div>
+          <div class="k-cell"><p>Tabs</p><div class="k-tabs pick"><button type="button" aria-pressed="true">Details</button><button type="button" aria-pressed="false">People</button><button type="button" aria-pressed="false">History</button></div></div>
+          <div class="k-cell"><p>Controls</p><div class="k-ctl"><label><input type="checkbox" checked>Checkbox</label><label><input type="radio" checked>Radio</label><label><input type="checkbox" role="switch" class="k-sw" checked>Switch</label></div></div>
+          <div class="k-cell"><p>Selected row</p><div class="k-rows pick"><button type="button" aria-pressed="false">Row one</button><button type="button" aria-pressed="true">Row two</button></div></div>
+          <div class="k-cell"><p>Sidebar</p><p style="margin:0;color:#202020" id="sideHex"><i class="sw" style="background:var(--side)" aria-hidden="true"></i><span>#341424</span></p></div>
+        </div>
+      </div>
+    </figure>
+    <p class="cap-s reveal">These are working components, simplified for this page, using the product's old and new colours. Switch between before and after, or click around.</p>
+  </header>
+
+  <section class="sec" id="problem" aria-labelledby="problem-h">
+    <h2 class="cs-h2 reveal" id="problem-h">The problem</h2>
+    <div class="prose reveal">
+      <p>Everstage is a data-heavy product. Admins spend most of their time in tables, forms and reports, so the website's colours couldn't be used in the same way. The product had to match the brand and stay easy to read.</p>
+    </div>
+    <div class="slots two"><figure class="slot reveal "><p><b>Image to add</b>Everstage's website (01-website.png)</p></figure><figure class="slot reveal "><p><b>Image to add</b>The old app (02-old-app.png)</p></figure></div>
+  </section>
+
+  <section class="sec" id="directions" aria-labelledby="directions-h">
+    <h2 class="cs-h2 reveal" id="directions-h">Directions explored</h2>
+    <div class="prose reveal">
+      <p>I designed three variations on the same product screen to compare how much of the brand colour to use and where.</p>
+    </div>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">01</span>Light with blue</h3>
+      <div class="prose">
+        <p>A light grey sidebar and top bar, with the existing blue for selected states and the full-colour logo. This was the smallest change from the old design.</p>
+      </div>
+    </div>
+    <figure class="slot reveal "><p><b>Image to add</b>03-variation-light-blue.png</p></figure>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">02</span>Light with maroon</h3>
+      <div class="prose">
+        <p>The same light layout, with maroon replacing blue for tabs, selected rows and icons.</p>
+      </div>
+    </div>
+    <figure class="slot reveal "><p><b>Image to add</b>04-variation-light-maroon.png</p></figure>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">03</span>Maroon sidebar</h3>
+      <div class="prose">
+        <p>A dark maroon sidebar and top bar with a warm gradient at the bottom. Tables and forms stayed on a white background.</p>
+      </div>
+    </div>
+    <figure class="slot reveal "><p><b>Image to add</b>05-variation-maroon-sidebar.png</p></figure>
+    <div class="prose reveal" style="margin-top:40px">
+      <p>The team chose the maroon sidebar, paired with orange for the primary buttons. Together, they matched Everstage's refreshed website most closely. <mark class="todo">Confirm who made the choice</mark></p>
+    </div>
+    <figure class="slot reveal "><p><b>Image to add</b>The final product screen, with an orange primary button visible</p></figure>
+  </section>
+
+  <section class="sec" id="code" aria-labelledby="code-h">
+    <h2 class="cs-h2 reveal" id="code-h">Building it in code</h2>
+    <div class="prose reveal">
+      <p>I used Storybook, which shows our components and their states in one place, as my reference. I reviewed the components there, then used Claude Code to make the changes in the product's codebase.</p>
+      <p>Most of the changes were to shared colours and components, so they applied across many screens. I also removed the blue tint from the greys and updated the success, warning and error colours.</p>
+      <p>Some screens didn't use the shared colours. In my first version, I found and replaced 36 hardcoded blue values.</p>
+      <p>I documented the old value, new value and affected areas for each change, for engineers to refer to.</p>
+    </div>
+    <div class="reveal"><table class="diff"><thead><tr><th scope="col">Used for</th><th scope="col">Old value</th><th scope="col">New value</th></tr></thead><tbody><tr><th scope="row">Primary button</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#1E55F9" aria-hidden="true"></i>#1E55F9</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#F89650" aria-hidden="true"></i>#F89650</td></tr><tr><th scope="row">Primary button, hover</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#1946CF" aria-hidden="true"></i>#1946CF</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#FAA76C" aria-hidden="true"></i>#FAA76C</td></tr><tr><th scope="row">Primary button, pressed</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#1438A6" aria-hidden="true"></i>#1438A6</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#FBB584" aria-hidden="true"></i>#FBB584</td></tr><tr><th scope="row">Primary button text</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#FFFFFF" aria-hidden="true"></i>#FFFFFF</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#2A101D" aria-hidden="true"></i>#2A101D</td></tr><tr><th scope="row">Links</th><td class="same" colspan="2"><i class="sw" style="background:#1E55F9" aria-hidden="true"></i>#1E55F9<span>Unchanged</span></td></tr><tr><th scope="row">Selected and active states</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#1E55F9" aria-hidden="true"></i>#1E55F9</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#202020" aria-hidden="true"></i>#202020</td></tr><tr><th scope="row">Sidebar</th><td class="del"><em aria-hidden="true">−</em><i class="sw" style="background:#091862" aria-hidden="true"></i>#091862</td><td class="add"><em aria-hidden="true">+</em><i class="sw" style="background:#341424" aria-hidden="true"></i>#341424</td></tr></tbody></table>
+    <p class="cap-s">Some of the changes, with their old and new values.</p></div>
+    <div class="prose reveal" style="margin-top:32px">
+      <p>While I was working on the refresh, engineering was moving the product to a new component library. I first built the changes on the existing components, then adapted them for the new ones. The new library used code as its design reference, so at this stage I worked from Storybook and the codebase instead of Figma. <mark class="todo">Confirm wording with Mrinmoy</mark></p>
+    </div>
+    <figure class="slot reveal "><p><b>Image to add</b>One component in Storybook, before and after</p></figure>
+  </section>
+
+  <section class="sec" id="colour" aria-labelledby="colour-h">
+    <h2 class="cs-h2 reveal" id="colour-h">Changing how colour is used</h2>
+    <div class="prose reveal">
+      <p>The old design used the same blue for buttons, links, tabs, checkboxes and selected rows. Once we'd decided on orange for primary buttons, I had to work out what the other elements should use. I split the blue into three:</p>
+    </div>
+    <figure class="hue-split kit reveal" aria-label="The old design used one blue for everything. It became orange for primary buttons, blue for links, and near-black for selected and active states.">
+      <div class="sp-from"><div class="sp-chip"></div><p><b>One blue</b>Buttons, links, tabs, checkboxes and selected rows</p></div>
+      <svg class="sp-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M8 50C50 50 50 15 92 15M8 50H92M8 50C50 50 50 85 92 85"/></g><g class="m"><path d="M50 10V90"/></g></svg>
+      <div class="sp-to">
+        <div><i style="background:#F89650"></i><p><b>Orange</b>Primary buttons</p><span class="sp-eg" aria-hidden="true"><span class="k-fake">Save</span></span></div>
+        <div><i style="background:#1E55F9"></i><p><b>Blue</b>Links</p><span class="sp-eg" aria-hidden="true"><span class="lk">View details</span></span></div>
+        <div><i style="background:#202020"></i><p><b>Near-black</b>Selected and active states</p><span class="sp-eg" aria-hidden="true"><span class="tab">Details</span><span class="box"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span></span></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="sec" id="buttons" aria-labelledby="buttons-h">
+    <h2 class="cs-h2 reveal" id="buttons-h">Orange buttons</h2>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">01</span>Text contrast</h3>
+      <div class="prose">
+        <p>White text on the orange had a contrast ratio of 2.2:1, below the 4.5:1 accessibility guideline. I used dark maroon text instead, which is about 8:1.</p>
+      </div>
+    </div>
+    <div class="case-row stack lite appr reveal">
+      <h3 class="case-t"><span class="pn">02</span>Hover state</h3>
+      <div class="prose">
+        <p>Our buttons usually get darker on hover. Darkening this orange made it look brown, so the hover state is lighter.</p>
+      </div>
+    </div>
+    <figure class="btns kit reveal">
+      <div class="pair">
+        <div class="old"><p><b>Before</b></p><button class="k-btn" type="button">Save changes</button><div class="states " aria-hidden="true"><span><i style="background:var(--p)">Save</i>Default</span><span><i style="background:var(--p-h)">Save</i>Hover</span><span><i style="background:var(--p-a)">Save</i>Pressed</span></div></div>
+        <div><p><b>After</b></p><button class="k-btn" type="button">Save changes</button><div class="states " aria-hidden="true"><span><i style="background:var(--p)">Save</i>Default</span><span><i style="background:var(--p-h)">Save</i>Hover</span><span><i style="background:var(--p-a)">Save</i>Pressed</span></div></div>
+      </div>
+      <div class="pair">
+        <div><span class="demo" style="color:#fff">Save changes</span><p><b>2.2:1</b> with white text</p></div>
+        <div><span class="demo" style="color:#2A101D">Save changes</span><p><b>About 8:1</b> with maroon text</p></div>
+      </div>
+    </figure>
+    <p class="cap-s try-hint reveal">Hover over, press or tab to the top two buttons to see their states.</p>
+  </section>
+
+  <section class="sec" id="details" aria-labelledby="details-h">
+    <h2 class="cs-h2 reveal" id="details-h">Sidebar, loader and controls</h2>
+    <div class="prose reveal">
+      <p><b class="lead">Sidebar:</b> Maroon, with a warm gradient and fine lines at the bottom.</p>
+      <p><b class="lead">Loader:</b> An animated version of the Everstage logo, used for larger loading states.</p>
+      <p><b class="lead">Controls:</b> Updated checkboxes, radios, switches, steppers and the calendar.</p>
+    </div>
+    <div class="slots three"><figure class="slot reveal "><p><b>Image to add</b>Short loop of the sidebar</p></figure><figure class="slot reveal "><p><b>Image to add</b>Short loop of the loader</p></figure><figure class="slot reveal "><p><b>Image to add</b>Short loop of the controls</p></figure></div>
+  </section>
+
+  <section class="sec" id="qa" aria-labelledby="qa-h">
+    <h2 class="cs-h2 reveal" id="qa-h">Design QA</h2>
+    <div class="prose reveal">
+      <p>After the main changes were in, I went through the product one area at a time and fixed issues with borders, spacing, hover states and contrast. I logged about 100 changes, most with before and after screenshots.</p>
+    </div>
+    <figure class="slot reveal "><p><b>Image to add</b>6 to 8 before and after pairs, picked by you</p></figure>
+  </section>
+
+  <section class="sec" id="outcome" aria-labelledby="outcome-h">
+    <h2 class="cs-h2 reveal" id="outcome-h">Outcome</h2>
+    <div class="prose reveal">
+      <p>The refresh was merged in December 2026 as part of Everstage's new interface, which is being rolled out gradually. <mark class="todo">Confirm rollout</mark></p>
+      <p><mark class="todo" style="margin-left:0">Add feedback from a teammate or customer, or remove this line</mark></p>
+    </div>
+  </section>
+
+  <section class="sec" id="learned" aria-labelledby="learned-h">
+    <h2 class="cs-h2 reveal" id="learned-h">What I learned</h2>
+    <div class="prose reveal">
+      <p>Deciding where to use orange took more thought than choosing the palette. Limiting it to primary buttons made the other colour decisions easier.</p>
+      <p>Working in code also let me check changes on real screens, where I found issues I would have missed in a mockup. <mark class="todo">Confirm this section reflects your view</mark></p>
+    </div>
+  </section>
+
+  <footer class="cs-foot">
+    <div class="cs-foot-top">
+      <div class="cs-foot-sign">
+        <p class="foot-quote">That's all for this one.</p>
+        <a class="cs-foot-more" href="../final.html#work">See what else I've been up to<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+      </div>
+      <nav class="foot-col" aria-label="Elsewhere">
+        <p class="foot-h">Elsewhere</p>
+        <!-- TODO: replace with your real email and LinkedIn -->
+        <a href="mailto:hello@example.com">Email</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="../../assets/Madhumitha-Resume.pdf" download>Resume</a>
+      </nav>
+    </div>
+    <div class="cs-foot-next">
+      <p class="foot-h">Up next</p>
+      <a href="../peek-and-poke/final.html">Making it easier to design directly in code<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    </div>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = document.querySelectorAll(".reveal");
+    if (still || !("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); }
+    else {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+  })();
+
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".sidenav a"));
+    function onScroll() {
+      var y = window.innerHeight * 0.4, cur = links[0];
+      links.forEach(function (a) {
+        var t = document.querySelector(a.getAttribute("href"));
+        if (t && t.getBoundingClientRect().top < y) cur = a;
+      });
+      links.forEach(function (a) { a.classList.toggle("on", a === cur); });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+<script>
+  // Live components: switch between the old and new colours, and let tabs and rows be picked
+  (function () {
+    var kit = document.getElementById("kit"), hex = document.querySelector("#sideHex span"), b = kit.querySelectorAll(".ba button");
+    b.forEach(function (x) { x.addEventListener("click", function () {
+      var old = x.dataset.v === "old";
+      kit.classList.toggle("old", old); hex.textContent = old ? "#091862" : "#341424";
+      b.forEach(function (y) { y.setAttribute("aria-pressed", y === x ? "true" : "false"); });
+    }); });
+    kit.querySelectorAll(".pick").forEach(function (g) { g.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t) return;
+      g.querySelectorAll("button").forEach(function (y) { y.setAttribute("aria-pressed", y === t ? "true" : "false"); });
+    }); });
+  })();
+</script>
+<script>
+  // Light / dark toggle, remembered in this browser
+  (function () {
+    var root = document.documentElement, btn = document.querySelector(".theme-btn");
+    if (!btn) return;
+    function sync() { var dark = root.getAttribute("data-mode") === "dark"; btn.setAttribute("aria-pressed", dark ? "true" : "false"); }
+    btn.addEventListener("click", function () {
+      var dark = root.getAttribute("data-mode") !== "dark";
+      if (dark) root.setAttribute("data-mode", "dark"); else root.removeAttribute("data-mode");
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+<script src="../../assets/js/cursor.js" defer></script>
+</body>
+</html>

@@ -903,3 +903,27 @@ html[data-mode="dark"] { --ink: #f0efe9; --d-ink: #f0efe9; --text: #a8a3a3; --bo
 /* Intro chips: lighter and a touch smaller, so they sit in the line instead of standing out of it */
 body .intro .bio a.co { height: 22px; padding: 0 6px 0 5px; gap: 5px; font-size: 15px; margin: 0 1px; vertical-align: -0.5px; border-color: rgba(0, 0, 0, .07); border-radius: 6px; }
 body .intro .bio a.co .co-mark { height: 12px; }
+
+/* Brand refresh card: live components that change from the old colours to the new ones and back */
+@property --rf-p { syntax: "<color>"; inherits: true; initial-value: #F89650; }
+@property --rf-t { syntax: "<color>"; inherits: true; initial-value: #2A101D; }
+@property --rf-on { syntax: "<color>"; inherits: true; initial-value: #202020; }
+@property --rf-s { syntax: "<color>"; inherits: true; initial-value: #341424; }
+body .tile .art.refresh { container-type: inline-size; align-content: center; gap: 0; background: #f4ece6; animation: rf-hues 9s ease-in-out infinite; }
+.refresh .rf { display: grid; grid-template-columns: 9cqw 1fr; width: 54cqw; border-radius: 1.6cqw; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(52, 20, 36, .08), 0 3cqw 5cqw -3cqw rgba(52, 20, 36, .28); font: 500 2cqw/1 "Geist", system-ui, sans-serif; color: #737373; }
+.rf-side { display: grid; align-content: start; gap: 1.5cqw; padding: 2.6cqw 2cqw; background: var(--rf-s); }
+.rf-side i { height: 1cqw; border-radius: 1cqw; background: rgba(255, 255, 255, .28); } .rf-side i:first-child { width: 3.2cqw; height: 3.2cqw; margin-bottom: 1cqw; } .rf-side i:nth-child(2) { background: rgba(255, 255, 255, .9); }
+.rf-main { display: grid; justify-items: start; gap: 3.2cqw; padding: 3cqw 3.6cqw 3.6cqw; }
+.rf-tabs { display: flex; gap: 3cqw; justify-self: stretch; border-bottom: 1px solid #e8e6e5; }
+.rf-tabs span { padding-bottom: 1.5cqw; margin-bottom: -1px; border-bottom: .3cqw solid transparent; } .rf-tabs span:first-child { color: var(--rf-on); border-color: var(--rf-on); }
+.rf-ctl { display: flex; align-items: center; gap: 2.4cqw; } .rf-ctl i { box-sizing: border-box; display: block; width: 3cqw; height: 3cqw; background: var(--rf-on); }
+.rf-box { border-radius: .8cqw; } .rf-box svg { display: block; width: 2cqw; margin: .5cqw; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rf-ctl .rf-radio { border-radius: 50%; background: radial-gradient(#fff 0 34%, var(--rf-on) 38%); } .rf-ctl .rf-sw { width: 5.2cqw; border-radius: 3cqw; background: radial-gradient(circle at 3.7cqw 50%, #fff 0 1.05cqw, transparent 1.15cqw) var(--rf-on); }
+.rf-btn { padding: 1.9cqw 3cqw; border-radius: 1.2cqw; font-size: 2.2cqw; color: var(--rf-t); background: var(--rf-p); }
+.rf-code { display: flex; align-items: center; gap: 2cqw; margin-top: 3cqw; padding: 1.5cqw 2.4cqw; border-radius: 4cqw; background: #fff; box-shadow: 0 1cqw 2.6cqw -1cqw rgba(52, 20, 36, .22); font: 400 2cqw/1 "Geist", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #737373; }
+.rf-code b { display: grid; font-weight: 500; color: #202020; } .rf-code b i { grid-area: 1 / 1; font-style: normal; animation: rf-new 9s ease-in-out infinite; } .rf-code b i:first-child { opacity: 0; animation-name: rf-old; }
+.rf-code b::before { content: none; }
+@keyframes rf-hues { 0%, 34%, 100% { --rf-p: #1E55F9; --rf-t: #FFFFFF; --rf-on: #1E55F9; --rf-s: #091862; background-color: #e9ecf5; } 42%, 92% { --rf-p: #F89650; --rf-t: #2A101D; --rf-on: #202020; --rf-s: #341424; background-color: #f4ece6; } }
+@keyframes rf-old { 0%, 35%, 100% { opacity: 1; } 39%, 95% { opacity: 0; } }
+@keyframes rf-new { 0%, 37%, 97%, 100% { opacity: 0; } 41%, 93% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body .tile .art.refresh, .rf-code b i { animation: none; } }
