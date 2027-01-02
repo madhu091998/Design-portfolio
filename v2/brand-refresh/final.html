@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bringing Everstage's new brand into the product, directly in code · Madhumitha</title>
-  <meta name="description" content="Adapted the new brand for the web app and built it in code, covering colours, shared components and the sidebar.">
-  <!-- Draft: don't publish while anything marked "Confirm" or "Image to add" is left on this page -->
+  <title>Updating the design system for Everstage's three products · Madhumitha</title>
+  <meta name="description" content="Designing one new look for Everstage's three products, and using AI agents to make the changes in code.">
+  <!-- Draft: don't publish while any orange note is left on this page -->
   <meta name="theme-color" content="#ffffff">
   <!-- Dark mode is off for now. To bring it back, restore: try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-mode", "dark"); } catch (e) {} -->
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -13,64 +13,149 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../case.css">
   <link rel="stylesheet" href="../final-case.css">
   <style>
-    /* Brand refresh: the demos on this page are live components using the old and new product colours */
-    body.blog mark.todo { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 5px; font: 500 12px/18px "Geist", system-ui, sans-serif; color: #8a3208; background: #fdeee3; vertical-align: 1px; }
-    .slot { display: grid; place-items: center; margin: 24px 0 0; padding: 24px; min-height: 180px; border: 1px dashed #d4d4d4; border-radius: 4px; background: #f7f7f7; text-align: center; }
-    .slot p { margin: 0; max-width: 36em; font: 400 14px/21px "Geist", system-ui, sans-serif; color: #737373; }
-    .slot b { display: block; font-weight: 500; color: #0a0a0a; }
-    .slots { display: grid; gap: 16px; margin-top: 24px; }
-    .slots .slot { margin: 0; }
-    @media (min-width: 761px) { .slots.two { grid-template-columns: 1fr 1fr; } .slots.three { grid-template-columns: repeat(3, 1fr); } }
-
-    .kit { --p: #F89650; --p-h: #FAA76C; --p-a: #FBB584; --p-t: #2A101D; --link-c: #1E55F9; --on: #202020; --side: #341424; font-family: "Geist", system-ui, sans-serif; color: #202020; }
-    .kit.old, .kit .old { --p: #1E55F9; --p-h: #1946CF; --p-a: #1438A6; --p-t: #FFFFFF; --on: #1E55F9; --side: #091862; }
-    .k-btn { appearance: none; border: 0; border-radius: 8px; padding: 0 16px; height: 40px; font: 500 14px/1 "Geist", system-ui, sans-serif; color: var(--p-t); background: var(--p); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
-    .k-btn:hover { background: var(--p-h); } .k-btn:active { background: var(--p-a); }
-    .kit :is(button, input, a):focus-visible { outline: 2px solid var(--on); outline-offset: 3px; }
-    .k-link { color: var(--link-c); font: 500 14px/1.4 "Geist", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-
-    .live-kit { margin: 40px 0 0; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
-    .lk-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 20px; border-bottom: 1px solid rgba(0,0,0,.08); }
-    .lk-top p { margin: 0; font: 400 14px/20px "Geist", system-ui, sans-serif; color: #737373; }
-    .ba { display: inline-flex; padding: 3px; border-radius: 8px; background: #f1f1f1; }
-    .ba button { appearance: none; border: 0; border-radius: 6px; padding: 0 14px; height: 30px; background: none; font: 500 13px/1 "Geist", system-ui, sans-serif; color: #737373; cursor: pointer; }
-    .ba button[aria-pressed="true"] { background: #fff; color: #0a0a0a; box-shadow: 0 1px 2px rgba(0,0,0,.14); }
-    .lk-in { display: grid; grid-template-columns: 76px 1fr; }
-    .k-side { padding: 20px 16px; display: grid; gap: 14px; align-content: start; background: var(--side); transition: background-color .25s ease; }
-    .k-side i { display: block; height: 8px; border-radius: 4px; background: rgba(255,255,255,.26); } .k-side i:first-child { width: 24px; height: 24px; border-radius: 7px; margin-bottom: 10px; } .k-side i.on { background: rgba(255,255,255,.85); }
-    .k-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .k-cell { padding: 20px 24px 24px; min-height: 124px; box-sizing: border-box; border-bottom: 1px solid rgba(0,0,0,.06); } .k-cell:nth-child(odd) { border-right: 1px solid rgba(0,0,0,.06); } .k-cell:nth-last-child(-n+2) { border-bottom: 0; }
-    .k-cell > p { margin: 0 0 14px; font: 400 13px/18px "Geist", system-ui, sans-serif; color: #737373; }
-    .k-tabs { display: flex; gap: 20px; border-bottom: 1px solid #e6e6e6; }
-    .k-tabs button { appearance: none; border: 0; background: none; padding: 0 0 10px; margin-bottom: -1px; border-bottom: 2px solid transparent; font: 500 14px/20px "Geist", system-ui, sans-serif; color: #737373; cursor: pointer; transition: color .15s ease, border-color .15s ease; }
-    .k-tabs button[aria-pressed="true"] { color: var(--on); border-color: var(--on); }
-    .k-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-    .k-ctl label { display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px "Geist", system-ui, sans-serif; cursor: pointer; }
-    .k-ctl input { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid #b8b8b8; background: #fff center / 12px no-repeat; transition: background-color .15s ease, border-color .15s ease; cursor: pointer; }
-    .k-ctl input[type=checkbox] { border-radius: 5px; } .k-ctl input[type=radio] { border-radius: 50%; }
-    .k-ctl input:checked { border-color: var(--on); background-color: var(--on); }
-    .k-ctl input[type=checkbox]:not(.k-sw):checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3 5 8.6 9.5 3.6'/%3E%3C/svg%3E"); }
-    .k-ctl input[type=radio]:checked { box-shadow: inset 0 0 0 4px var(--on), inset 0 0 0 9px #fff; }
-    .k-ctl .k-sw { position: relative; width: 32px; border-radius: 9px; border-color: #b8b8b8; background: #b8b8b8; }
-    .k-ctl .k-sw::after { content: ""; position: absolute; left: 1px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: #fff; transition: translate .18s ease; } .k-ctl .k-sw:checked::after { translate: 14px 0; }
-    .k-rows { display: grid; gap: 6px; }
-    .k-rows button { appearance: none; text-align: left; border: 1px solid #e6e6e6; border-radius: 7px; background: #fff; padding: 0 12px; height: 34px; font: 400 14px/1 "Geist", system-ui, sans-serif; color: #202020; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
-    .k-rows button[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 1px var(--on); font-weight: 500; }
-    .cap-s { margin: 12px 0 0; font: 400 13px/20px "Geist", system-ui, sans-serif; color: #737373; }
-
-    .sw { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
-
-
-
-    @media (max-width: 700px) {
-      .live-kit { margin-top: 28px; } .lk-in { grid-template-columns: 44px 1fr; } .k-side { padding: 16px 10px; } .k-grid { grid-template-columns: 1fr; } .k-cell { min-height: 0; padding: 16px 16px 20px; } .k-cell:nth-child(odd) { border-right: 0; } .k-cell:nth-last-child(2) { border-bottom: 1px solid rgba(0,0,0,.06); }
-      .lk-top { padding-left: 16px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .kit, .kit * { transition: none !important; } }
+    /* Brand refresh: layout */
+    .ds { --line: #e8e8e8; --panel: #f5f5f5; --mid: #737373; --mark: #d53e09; }
+    .blog .ds figure { margin: 32px 0 0; }
+    .ds figure, .ds figure *, .nds-hero, .nds-hero * { box-sizing: border-box; }
+    .blog .ds figure p { margin: 0; color: var(--mid); }
+    .blog .ds figcaption { margin: 12px 0 0; text-align: left; font: 400 13px/1.5 "Geist", system-ui, sans-serif; color: var(--mid); }
+    .ds button { cursor: pointer; }
+    .ds :is(button, pre):focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
+    .blog .ds .todo { display: inline-block; padding: 1px 8px; border-radius: 4px; font: 500 13px/1.5 "Geist", system-ui, sans-serif; color: #8a3a12; background: #feeadc; }
+    .blog .ds .phase { margin-top: 24px; } .blog .ds .phase strong { display: block; font-weight: 500; color: #0a0a0a; } .blog .ds .phase p { margin: 2px 0 0; }
+    .blog .ds .sub { margin-top: 44px; } .blog .ds .sub .cs-h3 { margin: 0 0 10px; display: block; } .blog .ds .sub .pn { margin-right: 12px; font: 400 13px/1 "Geist", system-ui, sans-serif; color: var(--mid); }
+    .blog .ds .cs-facts { margin-top: 32px; }
+    .blog .ds figure + .prose, .blog .ds pre + .prose { margin-top: 28px; }
+    .ds pre { margin: 20px 0 0; padding: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: 13px/1.7 "Geist Mono", ui-monospace, monospace; color: #303030; }
+    .ds pre i { font-style: normal; color: #757575; } .ds pre .del { color: #a3281c; } .ds pre .add { color: #187146; }
+    .ds code { font: .88em "Geist Mono", ui-monospace, monospace; color: #0a0a0a; }
+    .blog .ds .learn { margin: 20px 0 0; padding: 0 0 0 20px; display: grid; gap: 16px; list-style: disc; } .blog .ds .learn li { padding-left: 4px; font: 400 16px/1.6 "Geist", system-ui, sans-serif; color: var(--mid); } .blog .ds .learn strong { font-weight: 500; color: #0a0a0a; }
+    .blog .ds .credit p { font-size: 14px; }
+    /* Brand refresh: figures */
+.blog .ds .old { --rail:#091862;--rail-on:#35427e;--rail-tx:#babed3;--cta:#1e55f9;--cta-h:#1946cf;--cta-p:#1438a6;--cta-tx:#fff;--link:#1e55f9;--pri:#1e55f9;--lite:#f2f5fe;--b:#d9dce6;--head:#f0f1f5;--tx:#1a2131;--tx2:#525968;--ok:#237a3f;--okb:#edf9f1;--warn:#b45416;--warnb:#fdf1d6 }
+.blog .ds .new { --rail:#341424;--rail-on:#502a3c;--rail-tx:#cdc0c5;--cta:#f89650;--cta-h:#faa76c;--cta-p:#fbb584;--cta-tx:#2a101d;--link:#1e55f9;--pri:#202020;--lite:#f5f5f5;--b:#e8e8e7;--head:#f7f7f7;--tx:#202020;--tx2:#636363;--ok:#187146;--okb:#f2f8f4;--warn:#8b5403;--warnb:#fef6ed }
+.blog .ds .nds-panel { background:var(--panel);border-radius:12px;padding:24px;font-family:"IBM Plex Sans",sans-serif }
+.blog .ds .nds-bar { display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px;font-family:Geist,sans-serif }
+.blog .ds .nds-seg { display:inline-flex;background:#e8e8e8;border-radius:8px;padding:2px }
+.blog .ds .nds-seg button { border:0;background:none;padding:6px 12px;border-radius:6px;font:500 13px/18px Geist,sans-serif;color:#595959 }
+.blog .ds .nds-seg button[aria-pressed=true] { background:#fff;color:var(--ink) }
+.blog .ds .nds-seg button:hover { color:var(--ink) }
+.blog .ds .nds-hero { margin:0;container-type:inline-size;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line) }
+.blog .ds .nds-app { font:400 1.7cqw/1.4 "IBM Plex Sans",sans-serif;height:58cqw;display:flex;background:var(--rail);color:var(--tx);position:relative }
+.blog .ds .nds-app.after { position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%)) }
+.blog .ds .nds-rail { width:12em;padding:1.4em .8em;color:var(--rail-tx);position:relative;flex:none }
+.blog .ds .nds-rail>* { position:relative;z-index:1 }
+.blog .ds .new .nds-rail { background-image:linear-gradient(180deg,#341424 0%,#341424 80%,#351b29 88%,#3f1f28 92%,#4d2220 95.5%,#622a1a 98%,#77300d 100%) }
+.blog .ds .new .nds-rail::after { content:"";position:absolute;inset:auto 0 0;height:20%;background-image:radial-gradient(130% 80% at 50% 112%,rgba(214,122,178,.16),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.11) 0 1px,transparent 1px 4px);-webkit-mask-image:radial-gradient(125% 100% at 50% 100%,#000 34%,transparent 78%);mask-image:radial-gradient(125% 100% at 50% 100%,#000 34%,transparent 78%) }
+.blog .ds .nds-rail svg { height:1.9em;display:block;margin:0 0 1.6em .7em }
+.blog .ds .nds-rail span { display:block;padding:.5em .8em;border-radius:.4em;margin-bottom:.2em }
+.blog .ds .nds-rail .on { background:var(--rail-on);color:#fff }
+.blog .ds .nds-sheet { flex:1;background:#fff;margin:.7em .7em 0 0;border-radius:.8em .8em 0 0;padding:1.6em 1.8em;min-width:0 }
+.blog .ds .nds-row { display:flex;align-items:center;justify-content:space-between }
+.blog .ds .nds-app b { font-weight:600;font-size:1.3em }
+.blog .ds .nds-cta { display:inline-block;background:var(--cta);color:var(--cta-tx);font-weight:500;border-radius:.4em;padding:.5em 1em }
+.blog .ds .nds-tabs { display:flex;gap:1.6em;border-bottom:1px solid var(--b);margin:1.2em 0;color:var(--tx2) }
+.blog .ds .nds-tabs span { padding:.5em 0;margin-bottom:-1px;border-bottom:2px solid transparent }
+.blog .ds .nds-tabs .on { color:var(--pri);border-color:var(--pri);font-weight:500 }
+.blog .ds .nds-tb { border:1px solid var(--b);border-radius:.5em;overflow:hidden }
+.blog .ds .nds-tr { display:grid;grid-template-columns:1.1em 2.1fr 1.4fr 1.2fr 1fr;gap:1em;padding:.72em 1em;border-top:1px solid var(--b);align-items:center;white-space:nowrap }
+.blog .ds .nds-tr:first-child { border:0;background:var(--head);font-weight:500 }
+.blog .ds .nds-tr.sel { background:var(--lite) }
+.blog .ds .nds-ck { width:1.1em;height:1.1em;border:1px solid #b5b5b5;border-radius:.25em;background:#fff }
+.blog .ds .sel .nds-ck { background:var(--pri);border-color:var(--pri) }
+.blog .ds .nds-lk { color:var(--link) }
+.blog .ds .nds-tag { justify-self:start;padding:.1em .6em;border-radius:.3em;font-size:.9em }
+.blog .ds .nds-ok { color:var(--ok);background:var(--okb) }
+.blog .ds .nds-wn { color:var(--warn);background:var(--warnb) }
+.blog .ds .nds-hero input { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:4;touch-action:pan-y }
+.blog .ds .nds-cutline { position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:#fff;z-index:3;pointer-events:none }
+.blog .ds .nds-cutline::after { content:"";position:absolute;top:50%;left:50%;width:32px;height:32px;margin:-16px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23202020' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 12l-4 4 4 4M19 12l4 4-4 4'/%3E%3C/svg%3E");border:1px solid #c8c8c7 }
+.blog .ds .nds-hero:focus-within .nds-cutline::after { outline:2px solid #202020;outline-offset:2px }
+.blog .ds .nds-ends { display:flex;justify-content:space-between;font-size:13px;color:var(--mid);margin-top:10px }
+.blog .ds .nds-panel pre { margin-top:12px }
+.blog .ds .nds-vari img { width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line) }
+.blog .ds .nds-vari p { margin-top:16px;font:15px/1.6 Geist,sans-serif }
+.blog .ds .nds-stage { background:#fff;border:1px solid var(--line);border-radius:8px;min-height:180px;display:grid;place-items:center;padding:24px }
+.blog .ds .nds-loader svg { height:88px;overflow:visible }
+.blog .ds .nds-seg-p { animation:nds-asm var(--dur,1.9s) cubic-bezier(.4,0,.2,1) infinite backwards;animation-delay:calc(var(--i)*var(--dur,1.9s)/38) }
+@keyframes nds-asm{0%{transform:translate(calc(var(--fx)*1px),calc(var(--fy)*1px));opacity:0}40%,65%{transform:none;opacity:1}88%,100%{transform:translate(0,-46px);opacity:0}}
+.blog .ds .nds-map { position:relative;display:grid;grid-template-columns:150px 260px;justify-content:space-between;align-items:center;padding:8px 32px;font-size:14px;color:var(--tx) }
+.blog .ds .nds-map>svg { position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none }
+.blog .ds .nds-map path { fill:none;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s cubic-bezier(.3,0,.1,1) calc(var(--n)*60ms),stroke .45s ease }
+.blog .ds .nds-map circle { transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .3s cubic-bezier(.2,0,0,1) calc(.5s + var(--n)*60ms),fill .45s ease }
+.blog .ds .nds-map.drawn path { stroke-dashoffset:0 }
+.blog .ds .nds-map.drawn circle { transform:none }
+.blog .ds .nds-map .nds-card * { transition:background-color .45s ease .15s,border-color .45s ease .15s,color .45s ease .15s }
+.blog .ds .nds-pills { display:grid;gap:36px;justify-items:start }
+.blog .ds .nds-pill { position:relative;transition:background-color .45s ease,color .45s ease;will-change:transform }
+.blog .ds .nds-pill[data-k=primary] { z-index:1 }
+.blog .ds .nds-pill { font:13px/1 "Geist Mono",ui-monospace,monospace;padding:9px 12px;border-radius:8px }
+.blog .ds .nds-map .nds-card { background:#fff;border:1px solid var(--b);border-radius:12px;padding:16px;display:grid;gap:12px }
+.blog .ds .nds-map .nds-row b { font-weight:600;font-size:16px }
+.blog .ds .nds-map .nds-cta { border-radius:6px;padding:6px 12px }
+.blog .ds .nds-map .nds-tabs { margin:0;gap:16px }
+.blog .ds .nds-map .nds-ln { display:flex;gap:10px;align-items:center;padding:6px 8px;margin:0 -8px;border-radius:6px }
+.blog .ds .nds-map .sel { background:var(--lite) }
+.blog .ds .nds-map .nds-ck { width:16px;height:16px;border-radius:4px;border:0;flex:none }
+.blog .ds .nds-map .nds-inp { border:1px solid var(--pri);border-radius:6px;padding:7px 10px;color:#6a6a6a }
+.blog .ds .nds-duo { display:grid;grid-template-columns:1fr 1fr;gap:12px }
+.blog .ds .nds-duo img, .blog .ds .nds-shot { display:block;width:100%;aspect-ratio:100/62;height:auto;object-fit:cover;border-radius:8px;overflow:hidden }
+.blog .ds .nds-shot { container-type:inline-size;box-shadow:inset 0 0 0 1px var(--line) }
+.blog .ds .nds-shot .nds-app { font-size:2.9cqw;height:62cqw }
+.blog .ds .nds-shot .nds-rail { width:9.5em }
+.blog .ds .nds-shot .nds-tr { grid-template-columns:1.1em 2fr 1fr }
+.blog .ds .nds-shot .nds-tr>:nth-child(3), .blog .ds .nds-shot .nds-tr>:nth-child(4) { display:none }
+.blog .ds .nds-ills { list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px }
+.blog .ds .nds-ills li { position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;aspect-ratio:1;overflow:hidden }
+.blog .ds .nds-ills img { position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;transition:opacity .35s ease }
+.blog .ds .nds-ills .b, .blog .ds .nds-ills.on .a { opacity:0 }
+.blog .ds .nds-ills.on .b { opacity:1 }
+.blog .ds .nds-lib { display:grid;grid-template-columns:1fr 1fr;gap:24px }
+.blog .ds .nds-lib>div { display:flex;flex-direction:column }
+.blog .ds .nds-lib h3 { font:500 14px/1.5 Geist,sans-serif;margin:0 0 12px;color:var(--ink) }
+.blog .ds .nds-lib p { font:400 14px/1.5 Geist,sans-serif;margin:12px 0 0 }
+.blog .ds .nds-lib ul { list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1 }
+.blog .ds .nds-lib li { background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.5;color:var(--ink);display:flex;flex-direction:column;justify-content:center }
+.blog .ds .nds-lib .own b { font-weight:500 }
+.blog .ds .nds-lib .own span { color:var(--mid) }
+.blog .ds .nds-calls { list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-family:Geist,sans-serif }
+.blog .ds .nds-calls li { background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px }
+.blog .ds .nds-calls strong { display:block;margin:20px 0 4px;color:var(--ink);font-weight:500;font-size:16px }
+.blog .ds .nds-calls p { margin:0;font-size:14px;line-height:1.5 }
+.blog .ds .nds-tiles { display:grid;grid-template-columns:repeat(3,28px);gap:5px }
+.blog .ds .nds-tiles i { height:20px;border-radius:3px;background:#ededec }
+.blog .ds .nds-tiles .on { background:#f89650 }
+.blog .ds .nds-mark { position:relative;display:inline-block;white-space:nowrap;color:var(--ink);font-weight:500 }
+.blog .ds .nds-mark svg { position:absolute;overflow:visible;pointer-events:none;clip-path:inset(-10px 110% -10px -10px);transition:clip-path .6s cubic-bezier(.4,0,.2,1) .25s }
+.blog .ds .nds-mark.in svg { clip-path:inset(-10px -10px -10px -10px) }
+.blog .ds .nds-mark path { fill:none;stroke:var(--mark);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke }
+.blog .ds .nds-mark.line svg { left:0;bottom:-4px;width:100%;height:7px }
+@media(max-width:640px) {
+  .blog .ds .nds-panel { padding:16px }
+  .blog .ds .nds-app { font-size:2.7cqw;height:82cqw }
+  .blog .ds .nds-rail { width:3.6em;padding:1.2em .5em }
+  .blog .ds .nds-rail span { font-size:0;height:2em;border-radius:5px }
+  .blog .ds .nds-rail svg { margin-left:.4em;height:1.7em }
+  .blog .ds .nds-tr { grid-template-columns:1.1em 2fr 1fr }
+  .blog .ds .nds-tr>:nth-child(3), .blog .ds .nds-tr>:nth-child(4) { display:none }
+  .blog .ds .nds-map { grid-template-columns:72px minmax(0,190px);padding:0 }
+  .blog .ds .nds-pill { padding:8px;font-size:12px }
+  .blog .ds .nds-map .nds-row b { display:none }
+  .blog .ds .nds-calls, .blog .ds .nds-duo, .blog .ds .nds-lib { grid-template-columns:1fr }
+  .blog .ds .nds-ills { grid-template-columns:1fr 1fr }
+  .blog .ds .nds-shot .nds-rail { width:3.6em }
+}
+@media(prefers-reduced-motion:reduce) {
+  .blog .ds .nds-seg-p { animation:none }
+  .blog .ds .nds-mark svg { clip-path:none }
+}
+    .blog .ds .nds-lib h3, .blog .ds .nds-lib h3 { letter-spacing: 0; }
+    @media (prefers-reduced-motion: reduce) { .ds * { transition: none !important; } }
   </style>
 </head>
 <body class="case blog neel">
@@ -81,109 +166,164 @@
 </div>
 
 <nav class="sidenav" aria-label="On this page">
-  <a href="#top" class="on">Overview</a>
-  <a href="#problem">The problem</a>
-  <a href="#direction">The direction</a>
-  <a href="#versions">From v2 to v3</a>
-  <a href="#code">How I worked</a>
-  <a href="#outcome">Outcome</a>
+  <a href="#top" class="on">Summary</a>
+  <a href="#brand">The challenge</a>
+  <a href="#direction">Approach</a>
+  <a href="#library">New library</a>
+  <a href="#components">Tokens and components</a>
+  <a href="#illustrations">Illustrations</a>
+  <a href="#outcome">Now</a>
   <a href="#learned">What I learned</a>
 </nav>
 
-<main class="page" id="top">
+<main class="page ds" id="top">
   <header class="hero">
-    <h1>Bringing Everstage's new brand into the product, directly in code</h1>
-    <dl class="cs-facts">
-      <div><dt>My role</dt><dd>Design and front-end build, with engineering <mark class="todo">Confirm</mark></dd></div>
-      <div><dt>Team</dt><dd>Mrinmoy Roy (Engineer) <mark class="todo">Confirm title, add others</mark></dd></div>
-      <div><dt>Timeline</dt><dd>June to December 2026 <mark class="todo">Confirm</mark></dd></div>
-      <div><dt>Platform</dt><dd>Web app</dd></div>
-    </dl>
+    <h1>Updating the design system for Everstage's three products</h1>
     <div class="prose intro">
-      <p>Everstage's website had moved to a new maroon and orange brand, but the product was still navy and blue. I adapted the brand for the product and built the changes in code, first on our v2 components and then on v3.</p>
+      <p>Everstage has three products: ICM for commissions, CPQ for quotes, and TQM for territories and quotas. I designed a new look they can all share, and used AI agents to make the changes in code.</p>
     </div>
-    <!-- Image A (hero): swap in matching before and after screens here once they exist -->
-    <figure class="live-kit kit reveal" id="kit">
-      <div class="lk-top"><p>Live components</p><div class="ba" role="group" aria-label="Compare the old and new design"><button type="button" aria-pressed="false" data-v="old">Before</button><button type="button" aria-pressed="true" data-v="new">After</button></div></div>
-      <div class="lk-in">
-        <div class="k-side" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></div>
-        <div class="k-grid">
-          <div class="k-cell"><p>Primary button</p><button class="k-btn" type="button">Save changes</button></div>
-          <div class="k-cell"><p>Link</p><a class="k-link" href="#versions">From v2 to v3</a></div>
-          <div class="k-cell"><p>Tabs</p><div class="k-tabs pick"><button type="button" aria-pressed="true">Details</button><button type="button" aria-pressed="false">People</button><button type="button" aria-pressed="false">History</button></div></div>
-          <div class="k-cell"><p>Controls</p><div class="k-ctl"><label><input type="checkbox" checked>Checkbox</label><label><input type="radio" checked>Radio</label><label><input type="checkbox" role="switch" class="k-sw" checked>Switch</label></div></div>
-          <div class="k-cell"><p>Selected row</p><div class="k-rows pick"><button type="button" aria-pressed="false">Row one</button><button type="button" aria-pressed="true">Row two</button></div></div>
-          <div class="k-cell"><p>Sidebar</p><p style="margin:0;color:#202020" id="sideHex"><i class="sw" style="background:var(--side)" aria-hidden="true"></i><span>#341424</span></p></div>
-        </div>
+    <div class="reveal" style="margin-top:32px">
+      <div class="nds-hero" id="cmp">
+        <div class="nds-app old" data-app></div>
+        <div class="nds-app new after" data-app></div>
+        <div class="nds-cutline"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the old and new design">
       </div>
-    </figure>
-    <p class="cap-s reveal">These are working components, simplified for this page, using the product's old and new colours. Switch between before and after, or click around.</p>
+      <div class="nds-ends"><span>Before</span><span>After</span></div>
+    </div>
   </header>
 
-  <section class="sec" id="problem" aria-labelledby="problem-h">
-    <h2 class="cs-h2 reveal" id="problem-h">The problem</h2>
+  <section id="short" aria-label="Summary" style="margin-top:48px">
     <div class="prose reveal">
-      <p>Everstage is a data-heavy product. Admins spend most of their time in tables, forms and reports, so the website's colours couldn't be used in the same way. The product had to match the brand and stay easy to read.</p>
+      <p><strong>The problem:</strong> Everstage had rebranded, and its website was now maroon and orange. All three products were still navy and blue, so the website and the products no longer looked like they came from the same company.</p>
+      <p>The products also had their own inconsistencies. Some features had built their own versions of the same components, so buttons, spacing and colours could change from page to page. To update the look, we would have had to fix many of these one by one.</p>
+      <p>We couldn't just swap the old blue for the new brand colour either. The same blue was used for buttons, links, tabs and selected items, so all of them would have changed together.</p>
     </div>
-    <div class="slots two"><figure class="slot reveal "><p><b>Image to add</b>Everstage's website (01-website.png)</p></figure><figure class="slot reveal "><p><b>Image to add</b>The old app (02-old-app.png)</p></figure></div>
+    <dl class="cs-facts reveal">
+      <div><dt>My role</dt><dd>Product design and front-end build</dd></div>
+      <div><dt>Team</dt><dd>Mrinmoy Roy, Engineers</dd></div>
+      <div><dt>Timeline</dt><dd>June to December 2026</dd></div>
+      <div><dt>Worked in</dt><dd>Figma, Storybook, Claude Code, React</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="brand" aria-labelledby="brand-h">
+    <h2 class="cs-h2 reveal" id="brand-h">The brand was made for marketing</h2>
+    <div class="prose reveal">
+      <p>The new brand was created for the website, with a dark maroon background, large headlines and bright accents. That made it <strong>hard to apply directly to our products</strong>, where people are reading tables, comparing numbers and filling in forms.</p>
+      <p>So before changing any screens, I <strong>explored how the brand should work inside the product</strong>: how much of it to use, and where it would get in the way of the data.</p>
+    </div>
+    <figure class="reveal"><div class="nds-duo">
+      <div><img src="../../assets/brand-refresh/website.webp" width="900" height="558" alt="Everstage website with a full maroon background, a large headline and one orange button"><figcaption>Marketing website</figcaption></div>
+      <div><div class="nds-shot"><div class="nds-app new" data-app></div></div><figcaption>Product, simplified</figcaption></div>
+    </div></figure>
   </section>
 
   <section class="sec" id="direction" aria-labelledby="direction-h">
-    <h2 class="cs-h2 reveal" id="direction-h">The direction</h2>
+    <h2 class="cs-h2 reveal" id="direction-h">How I approached it</h2>
     <div class="prose reveal">
-      <p>I designed three variations on the same product screen to compare how much of the brand colour to use and where.</p>
-      <p>The team chose the maroon sidebar, paired with orange for the primary buttons. Together, they matched Everstage's refreshed website most closely. <mark class="todo">Confirm who made the choice</mark></p>
+      <p>There were two parts to this: finding a theme that worked inside the product, and then fitting our components into it.</p>
     </div>
-    <figure class="slot reveal "><p><b>Image to add</b>The three variations side by side (images 03 to 05)</p></figure>
+    <div class="sub reveal">
+      <h3 class="cs-h3"><span class="pn">01</span>Finding the theme</h3>
+    </div>
+    <div class="prose phase reveal"><strong>Exploring options</strong><p>I made three themes based on the marketing website, each using the brand in a different way. I also tried different colours for the main buttons. <span class="todo">Add your button colour screenshot</span></p></div>
+    <figure class="reveal"><div class="nds-panel nds-vari">
+      <div class="nds-bar"><div class="nds-seg" id="vseg" role="group" aria-label="Choose a theme"><button type="button" aria-pressed="false">Light with blue</button><button type="button" aria-pressed="false">Light with maroon</button><button type="button" aria-pressed="true">Maroon sidebar</button></div></div>
+      <img id="vimg" src="../../assets/brand-refresh/theme-maroon-sidebar.webp" width="1440" height="900" alt="Product screen with a maroon sidebar and top bar"><p id="vtxt" aria-live="polite">A dark maroon sidebar and top bar, with a warm gradient at the bottom. I added the orange buttons after this version.</p>
+    </div></figure>
+    <div class="prose phase reveal"><strong>Design critiques</strong><p>I took the options to the other designers on the team. We discussed them in critique sessions and narrowed it down to one theme.</p></div>
+    <div class="prose phase reveal"><strong>Testing on the busiest screens</strong><p>A theme can look fine on a simple page, so I tried it on the modules with the most UI: lots of tables, filters, tabs and forms on one screen. <span class="todo">Name 2 or 3 modules</span></p></div>
+    <div class="prose phase reveal"><strong>Leadership reviews</strong><p>I then took it to leadership for review. We settled on the maroon sidebar with orange buttons, which also went well with the website.</p></div>
+    <div class="sub reveal">
+      <h3 class="cs-h3"><span class="pn">02</span>Fitting the components into the theme</h3>
+      <div class="prose"><p>The theme was only one part. The website doesn't have most of what a product needs, like tables, dropdowns, date pickers and status tags, so there was nothing to copy for those.</p><p>I used Storybook to see every component we had. I went through them one by one and worked out what had to change for each one to fit the theme. I also fixed things that didn't match, like border colours, spacing and sizes.</p></div>
+    </div>
   </section>
 
-  <section class="sec" id="versions" aria-labelledby="versions-h">
-    <h2 class="cs-h2 reveal" id="versions-h">From v2 to v3</h2>
+  <section class="sec" id="library" aria-labelledby="library-h">
+    <h2 class="cs-h2 reveal" id="library-h">Why the component library was changing</h2>
     <div class="prose reveal">
-      <p>While I was working on the refresh, engineering was moving the product from its existing components (v2) to a new component library (v3). They were separate efforts that overlapped. <mark class="todo">Confirm wording with Mrinmoy</mark></p>
+      <p>While I was working on this, engineering was moving our products from a component library based on <strong>Ant Design</strong> to a new one based on <strong>shadcn and Radix</strong>.</p>
+      <p>Most of the old components were Ant Design components with our styles added on top. The look of one button could be set in several places, so it was hard to know where to change it.</p>
+      <p>This also affected how we worked with <strong>AI agents</strong>. We were using them to design screens, and they often got our components wrong. <span class="todo">Confirm this reason with Mrinmoy</span></p>
     </div>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">01</span>Starting on v2</h3>
-      <div class="prose">
-        <p>I first built the changes on the existing components. Most of them were to shared colours and components, so they applied across many screens. Some screens didn't use the shared colours, so I found and replaced 36 hardcoded blue values.</p>
-      </div>
+    <figure class="reveal"><div class="nds-panel nds-lib">
+      <div><h3>Old library, Ant Design</h3><ul><li>Ant Design's button</li><li>Our styles on top</li><li>Changes made on one screen</li></ul><p>The look is set in several places.</p></div>
+      <div><h3>New library, shadcn and Radix</h3><ul><li class="own"><b>Our button</b><span>Colours and spacing</span><span>Hover, focus and disabled states</span><span>Options: filled, ghost, text, link, dashed</span></li></ul><p>The look is set in one place.</p></div>
+    </div></figure>
+    <div class="prose reveal">
+      <p>With shadcn, the components are in our own code, and Radix handles behaviour like opening menus and keyboard use. Each component has its styles and a fixed list of options in one place, so <strong>people and agents have clear rules to follow</strong>.</p>
+      <p>Engineering led the move. My part was making sure the new components had the right look and states.</p>
     </div>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">02</span>Why we moved to v3</h3>
-      <div class="prose">
-        <p><mark class="todo" style="margin-left:0">Add the reason for the move, in your words</mark></p>
-      </div>
-    </div>
-    <div class="case-row stack lite appr reveal">
-      <h3 class="case-t"><span class="pn">03</span>Adapting it for v3</h3>
-      <div class="prose">
-        <p>I then adapted the changes for the new components. The new library used code as its design reference, so at this stage I worked from Storybook and the codebase instead of Figma.</p>
-      </div>
-    </div>
-    <figure class="slot reveal "><p><b>Image to add</b>The same component in v2 and v3, from Storybook</p></figure>
   </section>
 
-  <section class="sec" id="code" aria-labelledby="code-h">
-    <h2 class="cs-h2 reveal" id="code-h">How I worked</h2>
+  <section class="sec" id="components" aria-labelledby="components-h">
+    <h2 class="cs-h2 reveal" id="components-h">Updating the tokens and components</h2>
     <div class="prose reveal">
-      <p>I used Storybook, which shows our components and their states in one place, as my reference. I reviewed the components there, then used Claude Code to make the changes in the product's codebase.</p>
-      <p>After the main changes were in, I went through the product one area at a time and fixed what was off. I logged about 100 changes, and documented the old value, new value and affected areas for engineers to refer to.</p>
+      <p>I made the changes in two places: the tokens, which set the colours, and the components that use them.</p>
+    </div>
+    <div class="sub reveal">
+      <h3 class="cs-h3">Tokens</h3>
+      <div class="prose"><p>Buttons, links, tabs, checkboxes and input focus all used <span class="nds-mark line">one token<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4C25 2 45 6 62 4s28-1 37 0"/></svg></span>, <code>primary</code>. If I changed it to orange, everything would turn orange.</p><p>So I split it into three: one for main buttons, one for links, and one for selected states.</p></div>
+    </div>
+    <figure class="reveal"><div class="nds-panel new" id="tok"><div class="nds-bar"><div class="nds-seg" role="group" aria-label="Compare the tokens before and after"><button type="button" aria-pressed="false">Before</button><button type="button" aria-pressed="true">After</button></div></div>
+      <div class="nds-map" id="map"><svg aria-hidden="true"></svg><div class="nds-pills"></div>
+        <div class="nds-card"><div class="nds-row"><b>Plans</b><span class="nds-cta" data-t="cta">Create plan</span></div><div class="nds-tabs"><span class="on" data-t="primary">Active</span><span>Drafts</span></div><div class="nds-ln sel"><i class="nds-ck" data-t="primary"></i><span>Enterprise AE plan</span></div><div class="nds-inp" data-t="primary">Search plans</div><div class="nds-ln"><span class="nds-lk" data-t="link">View contract</span></div></div>
+      </div></div>
+      <figcaption id="tokt" aria-live="polite"></figcaption></figure>
+    <div class="prose reveal">
+      <p>Then I updated the shared components to use the new tokens. Screens already using those components picked up the change.</p>
+    </div>
+    <pre class="reveal" tabindex="0" aria-label="Simplified code change"><i>// Button, primary action</i>
+<span class="del">- filled: "bg-primary text-primary-content"</span>
+<span class="add">+ filled: "bg-cta text-cta-content"</span></pre>
+    <div class="sub reveal">
+      <h3 class="cs-h3">Components</h3>
+      <div class="prose"><p>When something looked off, I checked if it was happening on other screens too. That decided where I fixed it.</p></div>
+    </div>
+    <figure class="reveal"><div class="nds-panel"><ul class="nds-calls">
+      <li><span class="nds-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span><strong>Only on one screen</strong><p>A label in the upload flow was wrapping onto two lines because of that page's layout. I fixed it there.</p></li>
+      <li><span class="nds-tiles" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><strong>On many screens</strong><p>Nine drawers had 8px between their footer buttons and the rest had 16px. I made them all 16px.</p></li>
+      <li><span class="nds-tiles" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i></span><strong>Missing from the library</strong><p>Three features had made their own dashed "add" button. I added one to the library and replaced them.</p></li>
+    </ul></div><figcaption>Orange shows how many places had the issue.</figcaption></figure>
+    <div class="sub reveal">
+      <h3 class="cs-h3">Loader</h3>
+      <div class="prose"><p>I also made a new loader using the logo.</p></div>
+    </div>
+    <figure class="reveal"><div class="nds-panel"><div class="nds-stage nds-loader"><svg viewBox="0 0 138 150" role="img" aria-label="Animated Everstage logo"><g id="bars"></g></svg></div></div></figure>
+  </section>
+
+  <section class="sec" id="illustrations" aria-labelledby="illustrations-h">
+    <h2 class="cs-h2 reveal" id="illustrations-h">Rebranding the illustrations</h2>
+    <div class="prose reveal">
+      <p>The products use illustrations for things like empty pages and error messages. They were all in the old blue, so they didn't fit the new theme. I recoloured <strong>94 illustrations</strong> to match it. <span class="todo">Confirm these are live</span></p>
+    </div>
+    <figure class="reveal"><div class="nds-panel"><div class="nds-bar"><div class="nds-seg" id="iseg" role="group" aria-label="Compare the illustrations before and after"><button type="button" aria-pressed="false">Before</button><button type="button" aria-pressed="true">After</button></div></div><ul class="nds-ills on" id="ills"><li><img class="a" src="../../assets/brand-refresh/illustration-1-old.svg" alt="A large document with an add button" loading="lazy"><img class="b" src="../../assets/brand-refresh/illustration-1-new.svg" alt="" loading="lazy"></li><li><img class="a" src="../../assets/brand-refresh/illustration-2-old.svg" alt="An astronaut reading" loading="lazy"><img class="b" src="../../assets/brand-refresh/illustration-2-new.svg" alt="" loading="lazy"></li><li><img class="a" src="../../assets/brand-refresh/illustration-3-old.svg" alt="A television on fire showing 404" loading="lazy"><img class="b" src="../../assets/brand-refresh/illustration-3-new.svg" alt="" loading="lazy"></li><li><img class="a" src="../../assets/brand-refresh/illustration-4-old.svg" alt="A cat in an open box" loading="lazy"><img class="b" src="../../assets/brand-refresh/illustration-4-new.svg" alt="" loading="lazy"></li><li><img class="a" src="../../assets/brand-refresh/illustration-5-old.svg" alt="A workflow diagram with a robot" loading="lazy"><img class="b" src="../../assets/brand-refresh/illustration-5-new.svg" alt="" loading="lazy"></li><li><img class="a" src="../../assets/brand-refresh/illustration-6-old.svg" alt="A person looking at a board of connected cards" loading="lazy"><img class="b" src="../../assets/brand-refresh/illustration-6-new.svg" alt="" loading="lazy"></li><li><img class="a" src="../../assets/brand-refresh/illustration-7-old.svg" alt="A target above a folder" loading="lazy"><img class="b" src="../../assets/brand-refresh/illustration-7-new.svg" alt="" loading="lazy"></li><li><img class="a" src="../../assets/brand-refresh/illustration-8-old.svg" alt="A melting ice cream with a sad face" loading="lazy"><img class="b" src="../../assets/brand-refresh/illustration-8-new.svg" alt="" loading="lazy"></li></ul></div><figcaption>8 of the 94 illustrations.</figcaption></figure>
+    <div class="prose reveal">
+      <p>I did this <strong>with the help of AI agents</strong>. First I set the rules: a palette of ten colours, what each colour is used for, and one dark red accent in each illustration. The agents recoloured the files using those rules. I checked the results, and when something was hard to see, I fixed it and updated the rules.</p>
+      <p>I saved the rules as a skill that agents can use again, so new illustrations can follow the same style.</p>
     </div>
   </section>
 
   <section class="sec" id="outcome" aria-labelledby="outcome-h">
-    <h2 class="cs-h2 reveal" id="outcome-h">Outcome</h2>
+    <h2 class="cs-h2 reveal" id="outcome-h">Where it is now</h2>
     <div class="prose reveal">
-      <p>The refresh was merged in December 2026 as part of Everstage's new interface, which is being rolled out gradually. <mark class="todo">Confirm rollout</mark></p>
-      <p><mark class="todo" style="margin-left:0">Add feedback from a teammate or customer, or remove this line</mark></p>
+      <p>Engineering merged the work, and I'm credited as a co-author. The new look is now part of the component library. Anything still on the old components will get it when it moves over. <span class="todo">Confirm rollout</span></p>
+      <p><span class="todo">Add a quote from Mrinmoy, your manager or a customer, or remove this line</span></p>
     </div>
   </section>
 
   <section class="sec" id="learned" aria-labelledby="learned-h">
     <h2 class="cs-h2 reveal" id="learned-h">What I learned</h2>
-    <div class="prose reveal">
-      <p>Working in code let me check changes on real screens, where I found issues I would have missed in a mockup. <mark class="todo">Confirm this reflects your view</mark></p>
-    </div>
+    <ul class="learn reveal">
+<li><strong>Applying a brand is different from creating one.</strong> I was working with a brand made for marketing, so a lot was already decided. The number of screens, the existing components and the move to a new library all affected the final design.</li>
+<li><strong>The product team needs time to explore.</strong> I couldn't just update the colours in our components. I first had to understand the new brand and try it on real screens, and that time should be planned for.</li>
+<li><strong>Handling three products on my own was new for me.</strong> I had to keep them consistent and decide what to work on first. Starting with the shared components helped, because one change covered many screens.</li>
+<li><strong>Regular feedback helped a lot.</strong> I was the only designer on the project, so critiques with the other designers and leadership reviews helped me see what I had missed.</li>
+<li><strong>Agents let me fix things myself.</strong> I'm not a developer, but I could describe a change, see it in the product and correct it, without writing it up for someone else.</li>
+</ul>
+    <div class="prose credit reveal" style="margin-top:40px"><p>The new library was built by Mrinmoy Roy and the engineering team. The brand and website were designed by <span class="todo">Add name or team</span>.</p></div>
   </section>
 
   <footer class="cs-foot">
@@ -235,19 +375,43 @@
   })();
 </script>
 <script>
-  // Live components: switch between the old and new colours, and let tabs and rows be picked
-  (function () {
-    var kit = document.getElementById("kit"), hex = document.querySelector("#sideHex span"), b = kit.querySelectorAll(".ba button");
-    b.forEach(function (x) { x.addEventListener("click", function () {
-      var old = x.dataset.v === "old";
-      kit.classList.toggle("old", old); hex.textContent = old ? "#091862" : "#341424";
-      b.forEach(function (y) { y.setAttribute("aria-pressed", y === x ? "true" : "false"); });
-    }); });
-    kit.querySelectorAll(".pick").forEach(function (g) { g.addEventListener("click", function (e) {
-      var t = e.target.closest("button"); if (!t) return;
-      g.querySelectorAll("button").forEach(function (y) { y.setAttribute("aria-pressed", y === t ? "true" : "false"); });
-    }); });
-  })();
+{
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const BARS=[["#b2755a",58,-48,"M137.5 0H45.83V33.33H137.5V0Z"],["#f89650",-50,-22,"M45.83 33.33H0V58.33H45.83V33.33Z"],["#1eaa91",66,6,"M137.5 58.33H45.83V91.66H137.5V58.33Z"],["#5f7ff4",-46,32,"M45.83 91.66H0V116.66H45.83V91.66Z"],["#dc466e",52,56,"M137.5 116.66H45.83V149.99H137.5V116.66Z"]];
+const seg=(el,fn)=>{const b=$$("button",el);b.forEach((x,i)=>{x.type="button";x.onclick=()=>{b.forEach(y=>y.setAttribute("aria-pressed",y===x));fn(i)}})};
+
+const rows=[["Enterprise AE plan","Alex Rivera","FY26","Active"],["Mid-market plan","Jordan Lee","FY26","Active",1],["SDR bonus plan","Sam Carter","Q3 2026","Draft"],["Partner plan","Priya Nair","FY26","Active"],["Renewals plan","Chris Morgan","Q4 2026","Draft"],["Team lead plan","Taylor Kim","FY26","Active"],["Solutions plan","Robin Shah","FY26","Active"]];
+$$("[data-app]").forEach((a,n)=>{if(n)a.setAttribute("aria-hidden","true");a.innerHTML=`<div class="nds-rail"><svg viewBox="0 0 138 150" fill="#fff" aria-hidden="true">${BARS.map(b=>`<path d="${b[3]}"/>`).join("")}</svg>${["Dashboard","Plans","Payouts","Quotas","Contracts","Reports"].map((t,i)=>`<span class="${i==1?"on":""}">${t}</span>`).join("")}</div><div class="nds-sheet"><div class="nds-row"><b>Commission plans</b><span class="nds-cta">Create plan</span></div><div class="nds-tabs"><span class="on">All plans</span><span>Active</span><span>Drafts</span></div><div class="nds-tb"><div class="nds-tr"><i class="nds-ck"></i><span>Plan</span><span>Owner</span><span>Period</span><span>Status</span></div>${rows.map(r=>`<div class="nds-tr ${r[4]?"sel":""}"><i class="nds-ck"></i><span class="nds-lk">${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span><span class="nds-tag ${r[3]=="Active"?"nds-ok":"nds-wn"}">${r[3]}</span></div>`).join("")}</div></div>`});
+$("#cmp input").oninput=e=>$("#cmp").style.setProperty("--cut",e.target.value+"%");
+
+const TK={primary:["#202020","#fff"],cta:["#f89650","#2a101d"],link:["#1e55f9","#fff"]};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,tk=$("#map"),tkSvg=tk.querySelector("svg"),tkEnds=$$("[data-t]",tk),NS="http://www.w3.org/2000/svg";
+tk.querySelector(".nds-pills").innerHTML=["cta","primary","link"].map(k=>`<span class="nds-pill" data-k="${k}">${k}</span>`).join("");
+const pill=k=>tk.querySelector(`[data-k=${k}]`);
+const wires=tkEnds.map((e,i)=>{const p=document.createElementNS(NS,"path"),c=document.createElementNS(NS,"circle");p.setAttribute("pathLength",1);c.setAttribute("r",4);[p,c].forEach(x=>{x.style.setProperty("--n",i);tkSvg.append(x)});return{k:e.dataset.t,e,p,c}});
+let tkT=0,tkRaf,tkGeo,tkTimers=[];
+// Layout is measured without transforms, so it stays right at any point in the animation.
+const measure=()=>{const o=tk.getBoundingClientRect(),P={};$$(".nds-pill",tk).forEach(p=>{p.style.transform="none";const r=p.getBoundingClientRect();P[p.dataset.k]={x:r.right-o.left+2,y:r.top+r.height/2-o.top,cx:r.left+r.width/2-o.left}});const x=tk.querySelector(".nds-card").getBoundingClientRect().left-o.left;tkGeo={P,x,y:tkEnds.map(e=>{const r=e.getBoundingClientRect();return r.top+r.height/2-o.top})}};
+// t = 0: everything sits behind "primary". t = 1: each token is in its own place.
+const draw=t=>{tkT=t;const{P,x,y}=tkGeo,m=P.primary,at=k=>({x:m.x+(P[k].x-m.x)*t,y:m.y+(P[k].y-m.y)*t});["cta","link"].forEach(k=>{const p=pill(k);p.style.transform=`translateY(${(m.y-P[k].y)*(1-t)}px) scale(${.92+.08*t})`;p.style.opacity=Math.min(1,t*2.5)});pill("primary").style.transform="none";wires.forEach((w,i)=>{const s=at(w.k),d=(x-s.x)*.55;w.p.setAttribute("d",`M${s.x} ${s.y}C${s.x+d} ${s.y} ${x-d} ${y[i]} ${x} ${y[i]}`);w.c.setAttribute("cx",x);w.c.setAttribute("cy",y[i])})};
+const wire=()=>{measure();draw(tkT)};
+const tok=(i,now)=>{$("#tok").className="nds-panel "+(i?"new":"old");["cta","primary","link"].forEach(k=>{const c=i?TK[k]:["#1e55f9","#fff"],p=pill(k);p.style.background=c[0];p.style.color=c[1];p.setAttribute("aria-hidden",String(!i&&k!=="primary"))});wires.forEach(w=>{const c=i?TK[w.k][0]:"#1e55f9";w.p.style.stroke=c;w.c.style.fill=c});$("#tokt").textContent=i?"After: three tokens.":"Before: everything used the same token.";cancelAnimationFrame(tkRaf);if(calm||now)return draw(i);const from=tkT,t0=performance.now(),step=n=>{const q=Math.min(1,Math.max(0,(n-t0)/800)),e=1-Math.pow(1-q,4);draw(from+(i-from)*e);if(q<1)tkRaf=requestAnimationFrame(step)};tkRaf=requestAnimationFrame(step)};
+const tokBtn=$$("#tok .nds-seg button"),tokStop=()=>{tkTimers.forEach(clearTimeout);tk.classList.add("drawn")};
+seg($("#tok .nds-seg"),i=>{tokStop();tok(i)});
+measure();tok(calm?1:0,true);tokBtn.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===(calm?1:0))));
+if(calm)tk.classList.add("drawn");
+else{const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();if(tk.classList.contains("drawn"))return;tk.classList.add("drawn");tkTimers.push(setTimeout(()=>tokBtn[1].click(),1700))},{threshold:.6});o.observe(tk)}
+addEventListener("resize",wire);document.fonts&&document.fonts.ready.then(wire);
+
+const V=[["../../assets/brand-refresh/theme-light-blue.webp","A light grey sidebar and top bar, with the existing blue for selected states and the full-colour logo. This was the closest to the old design.","Product screen with a light sidebar and blue selected states"],
+  ["../../assets/brand-refresh/theme-light-maroon.webp","The same light layout, with maroon replacing blue for tabs, selected rows and icons.","Product screen with a light sidebar and maroon selected states"],
+  ["../../assets/brand-refresh/theme-maroon-sidebar.webp","A dark maroon sidebar and top bar, with a warm gradient at the bottom. I added the orange buttons after this version.","Product screen with a maroon sidebar and top bar"]];
+const vs=i=>{$("#vimg").src=V[i][0];$("#vimg").alt=V[i][2];$("#vtxt").textContent=V[i][1]};seg($("#vseg"),vs);addEventListener("load",()=>V.forEach(v=>{new Image().src=v[0]}));
+
+seg($("#iseg"),i=>$("#ills").classList.toggle("on",!!i));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -15% 0px"});$$(".nds-mark").forEach(m=>io.observe(m));
+$("#bars").innerHTML=BARS.map((b,i)=>`<path class="nds-seg-p" style="--fx:${b[1]};--fy:${b[2]};--i:${i}" fill="${b[0]}" d="${b[3]}"/>`).join("");
+}
 </script>
 <script>
   // Light / dark toggle, remembered in this browser
