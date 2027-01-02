@@ -159,17 +159,29 @@
     .libx-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .libx-play .p2, .libx-play.off .p1 { display: none; }
     .libx-play.off .p2 { display: inline; fill: currentColor; }
-    /* Components: three fixes, each with its before and after */
-    .blog .ds .fixes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .blog .ds .fixes > li { min-width: 0; margin: 0; padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .07); }
-    .blog .ds .fixes strong { display: block; margin: 0 0 4px; font: 500 16px/24px "Geist", system-ui, sans-serif; color: #0a0a0a; }
-    .blog .ds .fixes p { margin: 0; font: 400 14px/21px "Geist", system-ui, sans-serif; color: #737373; }
-    .fix-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
-    .fix-pair.col { grid-template-columns: 1fr; }
-    .fix-pair span { display: block; margin-bottom: 8px; font: 400 13px/18px "Geist", system-ui, sans-serif; color: #737373; }
-    .blog .ds .fix-pair img { display: block; box-sizing: border-box; width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .09); }
-    @media (max-width: 560px) { .blog .ds .fixes > li { padding: 18px 16px; } .fix-pair { grid-template-columns: 1fr; } }
+    /* Components: one screen before and after, with an arrow to each change */
+    .blog .ds .chg-shot + .chg-shot { margin-top: 32px; }
+    .blog .ds .chg-shot > p { margin: 0 0 10px; font: 500 14px/20px "Geist", system-ui, sans-serif; color: #0a0a0a; }
+    .chg-shot > div { position: relative; container-type: inline-size; --w: .755; --c: #d53e09; }
+    .chg-shot.before > div { --c: #737373; }
+    .blog .ds .chg-shot img { display: block; width: calc(var(--w) * 100%); height: auto; margin: 0; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .09); }
+    .blog .ds .chg-shot ol { list-style: none; margin: 0; padding: 0; counter-reset: chg; }
+    .blog .ds .chg-shot li { counter-increment: chg; position: absolute; left: calc(var(--x) * var(--w) * 100%); right: 0; top: calc(var(--y) * var(--w) * 1cqw); display: grid; grid-template-columns: 1fr 160px; gap: 10px; align-items: center; margin: 0; padding: 0; transform: translateY(-50%); font: 400 14px/19px "Geist", system-ui, sans-serif; color: #0a0a0a; }
+    .blog .ds .chg-shot.before li { color: #737373; }
+    .chg-shot li i { position: relative; height: 1.5px; margin-left: 3px; border-radius: 1px; background: var(--c); }
+    .chg-shot li i::before { content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; border: solid var(--c); border-width: 0 0 1.5px 1.5px; transform: translateY(-50%) rotate(45deg); }
+    @container (max-width: 600px) {
+      .blog .ds .chg-shot img { width: 100%; }
+      .blog .ds .chg-shot ol { display: grid; gap: 6px; margin-top: 14px; }
+      .blog .ds .chg-shot li { position: static; display: block; padding-left: 28px; transform: none; }
+      .blog .ds .chg-shot li::before { content: counter(chg); float: left; margin-left: -28px; }
+      .blog .ds .chg-shot li::before, .chg-shot li i::before { box-sizing: border-box; width: 19px; height: 19px; border: 0; border-radius: 50%; background: var(--c); color: #fff; font: 500 11px/19px "Geist", system-ui, sans-serif; text-align: center; }
+      .chg-shot li i { position: absolute; left: min(calc(var(--x) * 100cqw + 12px), calc(100cqw - 14px)); top: calc(var(--y) * 1cqw); width: 0; height: 0; margin: 0; background: none; }
+      .chg-shot li i::before { content: counter(chg); left: 0; top: 0; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; }
+    }
     .blog .ds figure > img.shot { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+    .chg-shot li span { text-wrap: balance; }
+    .blog .ds .chg figcaption { margin-top: 20px; }
     /* Theme tabs: plain text labels, a line under the chosen one */
     .th-tabs { display: flex; gap: 28px; border-bottom: 1px solid #e5e5e5; }
     .th-tabs button { margin: 0 0 -1px; padding: 10px 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: none; font: 400 15px/22px "Geist", system-ui, sans-serif; color: #737373; white-space: nowrap; transition: color .2s ease, border-color .2s ease; }
@@ -342,11 +354,10 @@
       <h3 class="cs-h3">Components</h3>
       <div class="prose"><p>I fixed things that didn't match, like border colours, spacing and sizes. When something looked off, I checked if it was happening on other screens too. That decided where I fixed it.</p></div>
     </div>
-    <figure class="reveal"><div class="nds-panel"><ul class="fixes">
-      <li><strong>Only on one screen</strong><p>In the datasheet column search, every column had the same icon and the rows were squeezed together. I fixed it there.</p><div class="fix-pair"><div><span>Before</span><img src="../../assets/brand-refresh/columns-before.webp" width="600" height="694" loading="lazy" decoding="async" alt="Column search with the same icon on every row and tight rows"></div><div><span>After</span><img src="../../assets/brand-refresh/columns-after.webp" width="600" height="694" loading="lazy" decoding="async" alt="Column search with date and text icons and taller rows"></div></div></li>
-      <li><strong>On many screens</strong><p>Eva is our AI assistant, and her suggestions show on several pages. The banner was tall and pushed the page down. I redesigned it as one slim bar, and every page picked it up.</p><div class="fix-pair col"><div><span>Before</span><img src="../../assets/brand-refresh/eva-before.webp" width="1400" height="800" loading="lazy" decoding="async" alt="Commission Plans with a navy side nav and a tall blue Eva banner"></div><div><span>After</span><img src="../../assets/brand-refresh/eva-after.webp" width="1400" height="716" loading="lazy" decoding="async" alt="Commission Plans with a maroon side nav and a slim Eva bar"></div></div></li>
-      <li><strong>Missing from the library</strong><p>Three features had made their own dashed "add" button. I added one to the library and replaced them.</p><div class="fix-pair col"><div><span>Before</span><img src="../../assets/brand-refresh/add-before.webp" width="1400" height="360" loading="lazy" decoding="async" alt="Old Add Quota button in blue"></div><div><span>After</span><img src="../../assets/brand-refresh/add-after.webp" width="1400" height="414" loading="lazy" decoding="async" alt="New Add Quota button in neutral colours"></div></div></li>
-    </ul></div></figure>
+    <figure class="reveal chg">
+      <div class="chg-shot before"><p>Before</p><div><img src="../../assets/brand-refresh/eva-before.webp" width="1400" height="800" loading="lazy" decoding="async" alt="Commission Plans with a navy side nav and a tall blue Eva banner"><ol><li style="--x:1.0000;--y:3.21"><i aria-hidden="true"></i><span>Navy navigation</span></li><li style="--x:1.0000;--y:18.71"><i aria-hidden="true"></i><span>Tall banner that pushed the page down</span></li><li style="--x:0.4679;--y:27.71"><i aria-hidden="true"></i><span>Tabs under the banner</span></li><li style="--x:0.9914;--y:45.71"><i aria-hidden="true"></i><span>Cards with a shadow</span></li></ol></div></div>
+      <div class="chg-shot after"><p>After</p><div><img src="../../assets/brand-refresh/eva-after.webp" width="1400" height="716" loading="lazy" decoding="async" alt="Commission Plans with a maroon side nav and a slim Eva bar"><ol><li style="--x:1.0000;--y:3.21"><i aria-hidden="true"></i><span>Maroon navigation</span></li><li style="--x:0.4357;--y:14.43"><i aria-hidden="true"></i><span>Tabs moved up, with simpler counts</span></li><li style="--x:1.0000;--y:23.36"><i aria-hidden="true"></i><span>Banner is now one slim bar</span></li><li style="--x:0.9900;--y:40.00"><i aria-hidden="true"></i><span>Cards without the shadow</span></li></ol></div></div>
+      <figcaption>Eva is our AI assistant, and her suggestions show on several pages. I redesigned the banner once, and every page picked it up.</figcaption></figure>
     <div class="sub reveal">
       <h3 class="cs-h3">Loader</h3>
       <div class="prose"><p>I also made a new loader using the logo.</p></div>
